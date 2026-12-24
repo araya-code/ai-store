@@ -54,13 +54,15 @@ NATIVE: dict[str, dict[str, Any]] = {
         "repo": "0xShug0/audio.cpp",
         "license": "Apache-2.0",
         "exe": "audiocpp_cli",
+        # Only the "portable" builds: the regular Vulkan build needs AVX-512 and crashes with
+        # "Illegal instruction" on most CPUs (audio.cpp issue #908; seen on a Ryzen 5000 with ACE-Step).
+        # There is no portable CUDA build yet, so NVIDIA cards use Vulkan too (also a 59 MB download
+        # instead of 1.1 GB). Add CUDA back once testers confirm it runs on CPUs without AVX-512.
         "pinned": {"tag": "v0.9.9", "win32": {
-            "cuda": ["audio-v0.9.9-bin-windows-x64-cuda12.4.zip", "audio-v0.9.9-cudart-windows-x64-cuda12.4.zip"],
-            "vulkan": ["audio-v0.9.9-bin-windows-x64-vulkan.zip"],
+            "vulkan": ["audio-v0.9.9-bin-windows-x64-vulkan-portable.zip"],
             "cpu": ["audio-v0.9.9-bin-windows-x64-cpu-portable.zip"]}},
         "assets": {"win32": {
-            "cuda": [r"^audio-v.*-bin-windows-x64-cuda12\.4\.zip$", r"^audio-v.*-cudart-windows-x64-cuda12\.4\.zip$"],
-            "vulkan": [r"^audio-v.*-bin-windows-x64-vulkan\.zip$"],
+            "vulkan": [r"^audio-v.*-bin-windows-x64-vulkan-portable\.zip$"],
             "cpu": [r"^audio-v.*-bin-windows-x64-cpu-portable\.zip$"],
         }},
     },
