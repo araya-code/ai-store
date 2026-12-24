@@ -23,7 +23,7 @@ _reload_lock = Lock()
 _log = logging.getLogger(__name__)
 REMOTE_BASE = "https://raw.githubusercontent.com/araya-code/ai-store/main/catalog"
 # Keep in sync with openRoute in ModelDetail.tsx.
-_APPS = {"chat", "image", "video", "voice-clone", "image-tool", "image-edit", "speak", "transcribe"}
+_APPS = {"chat", "image", "video", "voice-clone", "image-tool", "image-edit", "speak", "transcribe", "music"}
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 _FILE_FLAGS = {
     "llamacpp": {"-m", "--model", "--mmproj"},

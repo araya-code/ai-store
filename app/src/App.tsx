@@ -1,10 +1,11 @@
-import { AudioLines, Clapperboard, Cpu, Eraser, House, Image as ImageIcon, LayoutGrid, Library, MessageSquare, Settings as SettingsIcon, Workflow } from 'lucide-react'
+import { AudioLines, Clapperboard, Cpu, Eraser, House, Image as ImageIcon, LayoutGrid, Library, MessageSquare, Music, Settings as SettingsIcon, Workflow } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { api, useFetch, type AppUpdate, type Hardware, type Model, type Settings } from './api'
 import ChatPage from './pages/Chat'
 import HomePage from './pages/Home'
 import ImagePage from './pages/ImageStudio'
 import ImageToolsPage from './pages/ImageTools'
+import MusicStudio from './pages/MusicStudio'
 import ImageEditPanel from './pages/ImageEdit'
 import LibraryPage from './pages/Library'
 import ModelPage from './pages/ModelDetail'
@@ -42,6 +43,7 @@ const NAV = [
   { page: 'image-tools', label: 'Image Tools', icon: Eraser },
   { page: 'video', label: 'Video Studio', icon: Clapperboard },
   { page: 'voice', label: 'Voice Studio', icon: AudioLines },
+  { page: 'music', label: 'Music Studio', icon: Music },
   { page: 'pipelines', label: 'Pipelines', icon: Workflow },
   { page: 'settings', label: 'Settings', icon: SettingsIcon },
 ]
@@ -117,6 +119,9 @@ export default function App() {
       break
     case 'video':
       page = <VideoPage />
+      break
+    case 'music':
+      page = <MusicStudio />
       break
     case 'voice':
       page = <VoicePage key={route.id ?? ''} initialTab={route.id} />
