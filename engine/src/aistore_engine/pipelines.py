@@ -216,12 +216,17 @@ async def run(pipe: dict[str, Any], inputs: dict[str, Any], job: jobs.Job) -> di
             voiceclone.validate_input(args["text"], args["reference_audio"], consent)
             out = await voiceclone.clone(mid, args["text"], args["reference_audio"], job, p0=p0, p1=p1)
         elif uses == "export":
-            out = export_file(args["file"], args.get("target"))
+            if not str(args.get("target") or "").strip() and not state.settings.load().get("export_targets"):
+                # No game/3D project set up yet: keep the result in AI Store instead of failing the whole run.
+                out = {"path": args["file"], "skipped": "No export target set, so the file stays in AI Store's "
+                       "outputs. Add your Unity / Godot / Blender project in Settings to export it automatically."}
+            else:
+                out = export_file(args["file"], args.get("target"))
         else:
             raise RuntimeError(f"Unknown step type {uses}")
         out["model"] = mid
         ctx["steps"][step["id"]] = out
-        job.meta["steps"][i]["status"] = "done"
+        job.meta["steps"][i]["status"] = "skipped" if out.get("skipped") else "done"
         job.meta["steps"][i]["output"] = {k: v for k, v in out.items() if k != "segments"}
         job.update(p1)
     final = ctx["steps"].get(pipe.get("output") or pipe["steps"][-1]["id"])

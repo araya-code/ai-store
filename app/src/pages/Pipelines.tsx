@@ -182,7 +182,9 @@ function StepChain({ p, statuses }: { p: Pipeline; statuses?: Record<string, str
                 'flex items-center gap-1 rounded-md border px-2 py-1 text-[11px]',
                 st === 'done'
                   ? 'border-good/40 text-good'
-                  : st === 'running'
+                  : st === 'skipped'
+                    ? 'border-line text-muted line-through'
+                    : st === 'running'
                     ? 'border-accent text-text'
                     : chk && !chk.ready
                       ? 'border-warn/40 text-warn'
@@ -598,7 +600,11 @@ function Outputs({ result }: { result: { steps: Record<string, any> } }) {
           {out.url && out.video && <video src={out.url} controls loop className="max-h-80 rounded-lg" />}
           {out.url && out.audio && <audio controls src={out.url} className="w-full" />}
           {out.text && <p className="max-h-60 overflow-auto whitespace-pre-wrap text-[13px] leading-relaxed">{out.text}</p>}
-          {out.path && !out.url && <p className="text-xs text-good">Exported to {out.path}</p>}
+          {out.skipped ? (
+            <p className="text-xs text-muted">Skipped: {out.skipped}</p>
+          ) : (
+            out.path && !out.url && <p className="text-xs text-good">Exported to {out.path}</p>
+          )}
           {(out.image || out.audio || out.video) && (
             <div className="mt-2">
               <ExportButton file={out.image || out.audio || out.video} />
