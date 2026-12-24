@@ -10,6 +10,7 @@ import asyncio
 import fnmatch
 import shutil
 import time
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,22 @@ def _dir_size(p: Path) -> int:
             except OSError:
                 pass
     return total
+
+
+def _model_path(model_id: str, *parts: str) -> Path:
+    """Resolve install and removal targets inside this model's own directory."""
+    if not catalog.safe_id(model_id):
+        raise RuntimeError(f"Unsafe model directory for {model_id!r}")
+    try:
+        root = paths.MODELS.parent.resolve() / paths.MODELS.name
+        base = root / model_id
+        resolved = base.resolve()
+        target = base.joinpath(*parts).resolve()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise RuntimeError(f"Could not resolve model directory for {model_id!r}") from exc
+    if resolved != base or resolved.name != model_id or not target.is_relative_to(base):
+        raise RuntimeError(f"Unsafe model directory for {model_id!r}")
+    return target
 
 
 def resolve_files(model: dict[str, Any], variant: dict[str, Any]) -> list[dict[str, Any]]:
@@ -75,16 +92,22 @@ def resolve_files(model: dict[str, Any], variant: dict[str, Any]) -> list[dict[s
 
 
 async def install(model_id: str, variant_id: str | None, job: jobs.Job) -> dict[str, Any]:
-    model = catalog.get(model_id)
+    _model_path(model_id)
+    model = catalog.get_current(model_id)
     if not model:
         raise RuntimeError(f"Unknown model {model_id}")
+    if not model.get("available"):
+        raise RuntimeError(f"{model['name']} is not available to install")
+    variant = catalog.find_variant(model, variant_id) if variant_id is not None else None
+    if variant_id is not None and not variant:
+        raise RuntimeError(f"Variant '{variant_id}' of {model['name']} is no longer available. Choose a variant again.")
     hw = hardware.detect()
-    variant = next((v for v in model["variants"] if v["id"] == variant_id), None) if variant_id else None
+    variant = variant or catalog.pick_variant(model, hw)
     if not variant:
-        picked = catalog.pick_variant(model, hw)
-        if not picked:
-            raise RuntimeError("This model has no variants")
-        variant = next(v for v in model["variants"] if v["id"] == picked["id"])
+        raise RuntimeError("This model has no variants")
+    if not catalog.safe_id(variant["id"]):
+        raise RuntimeError(f"Unsafe variant directory for {variant['id']!r}")
+    base = _model_path(model_id, variant["id"])
 
     # 1. runtime (llama.cpp / sd.cpp binaries, or a Python environment)
     job.update(0.01, f"Preparing {model['runtime']} runtime")
@@ -94,7 +117,6 @@ async def install(model_id: str, variant_id: str | None, job: jobs.Job) -> dict[
     job.update(0.15, "Checking files on Hugging Face")
     parts = await asyncio.to_thread(resolve_files, model, variant)
     total = sum(p["bytes"] for p in parts) or 1
-    base = paths.MODELS / model_id / variant["id"]
     base.mkdir(parents=True, exist_ok=True)
     start_bytes = _dir_size(base)
     # A resumed download only needs the bytes that are still missing.
@@ -132,10 +154,25 @@ async def install(model_id: str, variant_id: str | None, job: jobs.Job) -> dict[
     resolved: dict[str, str] = {}
     try:
         for p in parts:
-            local = base / p["role"]
+            role = p["role"]
+            if not catalog.safe_id(role):
+                raise RuntimeError(f"Unsafe model file role {role!r}")
+            local = _model_path(model_id, variant["id"], role)
+            main = p.get("main")
+            if main and not catalog.safe_repo_path(main):
+                raise RuntimeError(f"Unsafe main model file {main!r}")
+            if main:
+                _model_path(model_id, variant["id"], role, main)
             for f in p["files"]:
                 if job.cancel_requested:
                     raise jobs.Cancelled()
+                if not catalog.safe_repo_path(f):
+                    raise RuntimeError(f"Unsafe model file path {f!r}")
+                _model_path(model_id, variant["id"], role, f)
+                _model_path(model_id, variant["id"], role, ".cache", "huggingface", "download", f + ".metadata")
+                _model_path(model_id, variant["id"], role, ".cache", "huggingface", "download", f + ".lock")
+                _model_path(model_id, variant["id"], role, ".cache", "huggingface", ".gitignore")
+                _model_path(model_id, variant["id"], role, ".cache", "huggingface", ".gitignore.lock")
                 job.log(f"Downloading {p['repo']}/{f}")
                 await asyncio.to_thread(hf_hub_download, p["repo"], f, revision=p["revision"],
                                         local_dir=local, token=_token())
@@ -154,20 +191,33 @@ async def install(model_id: str, variant_id: str | None, job: jobs.Job) -> dict[
         "runtime": model["runtime"], "backend": rt.get("backend", "cpu"),
         "files": resolved, "sources": [{"repo": p["repo"], "revision": p["revision"]} for p in parts],
         "bytes": _dir_size(base), "installed_at": time.time(),
+        "manifest": deepcopy(model),
     }
-    inst = state.installed.load()
-    inst[model_id] = record
-    state.installed.save(inst)
+
+    def register(inst: dict[str, Any]) -> bool:
+        inst[model_id] = record
+        return True
+
+    state.installed.update(register)
     job.update(1.0, "Installed")
     return record
 
 
 def uninstall(model_id: str) -> bool:
-    inst = state.installed.load()
-    rec = inst.pop(model_id, None)
-    shutil.rmtree(paths.MODELS / model_id, ignore_errors=True)
-    state.installed.save(inst)
-    return rec is not None
+    base = _model_path(model_id)
+    try:
+        shutil.rmtree(base)
+    except FileNotFoundError:
+        pass
+    removed = False
+
+    def unregister(inst: dict[str, Any]) -> bool:
+        nonlocal removed
+        removed = inst.pop(model_id, None) is not None
+        return removed
+
+    state.installed.update(unregister)
+    return removed
 
 
 def installed(model_id: str) -> dict[str, Any] | None:

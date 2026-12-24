@@ -61,9 +61,21 @@ export default function App() {
   const [dismissed, setDismissed] = useState(() => localStorage.getItem('dismissedUpdate'))
 
   useEffect(() => {
-    api.checkUpdates().then((info) => setUpdate((existing) => existing ?? info)).catch(() => {
-      // Startup is silent if the engine is unavailable. Settings can retry.
-    })
+    const delays = [1000, 2000, 4000, 8000]
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout>
+    function check(attempt: number) {
+      api.checkUpdates().then((info) => {
+        if (!cancelled) setUpdate((existing) => existing ?? info)
+      }).catch(() => {
+        if (!cancelled && attempt < delays.length) timer = setTimeout(() => check(attempt + 1), delays[attempt])
+      })
+    }
+    check(0)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
   }, [])
 
   useEffect(() => {

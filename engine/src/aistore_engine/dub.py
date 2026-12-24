@@ -33,7 +33,7 @@ def _model(uses: str, requested: str | None, label: str) -> str:
         return model["runtime"] == "llamacpp"
 
     if not requested and uses == "llm":  # a dedicated translation model beats a general chat model
-        best = next((m["id"] for m in catalog.raw()["models"] if m.get("category") == "translate"
+        best = next((m["id"] for m in catalog.models() if m.get("category") == "translate"
                      and compatible(m) and installer.installed(m["id"])), None)
         if best:
             return best
@@ -41,7 +41,7 @@ def _model(uses: str, requested: str | None, label: str) -> str:
     if mid and compatible(catalog.get(mid)) and installer.installed(mid):
         return mid
     if not requested and mid:
-        for model in catalog.raw()["models"]:
+        for model in catalog.models():
             if compatible(model) and installer.installed(model["id"]):
                 return model["id"]
     detail = f" ({requested})" if requested else ""

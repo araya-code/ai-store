@@ -40,8 +40,8 @@ function Updates() {
           await api.resetCatalog()
           setMessage('Using the built-in list.')
         } else {
-          const { added } = await api.updateCatalog()
-          setMessage(`${added.length} new ${added.length === 1 ? 'model' : 'models'}`)
+          const { added, message } = await api.updateCatalog()
+          setMessage(message ?? `${added.length} new ${added.length === 1 ? 'model' : 'models'}`)
         }
         reloadCatalog()
       }
