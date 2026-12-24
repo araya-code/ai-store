@@ -22,6 +22,56 @@ function Snippet({ title, code }: { title: string; code: string }) {
   )
 }
 
+function Updates() {
+  const { update, setUpdate, reloadCatalog } = useApp()
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+
+  async function run(action: 'check' | 'update' | 'reset') {
+    setBusy(true)
+    setMessage('')
+    try {
+      if (action === 'check') {
+        const info = await api.checkUpdates(true)
+        setUpdate(info)
+        if (!info.error && !info.update_available) setMessage('AI Store is up to date.')
+      } else {
+        if (action === 'reset') {
+          await api.resetCatalog()
+          setMessage('Using the built-in list.')
+        } else {
+          const { added } = await api.updateCatalog()
+          setMessage(`${added.length} new ${added.length === 1 ? 'model' : 'models'}`)
+        }
+        reloadCatalog()
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card className="space-y-3 p-5">
+      <h2 className="font-semibold">Updates</h2>
+      <p className="text-sm text-muted">
+        Current version {update?.current_version ?? '—'}
+        {update?.update_available && update.url && (
+          <a className="ml-3 text-text underline" href={update.url} target="_blank" rel="noreferrer">Download AI Store {update.latest_version}</a>
+        )}
+      </p>
+      {update?.error && <p className="text-xs text-muted">Couldn’t check for updates. {update.error}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button disabled={busy} onClick={() => run('check')}>Check for updates</Button>
+        <Button disabled={busy} onClick={() => run('update')}>Update model list</Button>
+        <button disabled={busy} className="text-xs text-muted underline hover:text-text" onClick={() => run('reset')}>Use the built-in list</button>
+      </div>
+      <p role="status" className="text-sm text-muted empty:hidden">{busy ? 'Please wait…' : message}</p>
+    </Card>
+  )
+}
+
 export default function SettingsPage() {
   const { settings, reloadSettings, hw } = useApp()
   const [token, setToken] = useState('')
@@ -41,6 +91,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-8 py-7">
       <h1 className="text-2xl font-semibold">Settings</h1>
+      <Updates />
 
       <Card className="space-y-3 p-5">
         <h2 className="font-semibold">Hugging Face account</h2>
