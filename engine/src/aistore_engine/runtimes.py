@@ -155,19 +155,44 @@ async def _release_assets(repo: str, patterns: list[str]) -> tuple[str, list[dic
     raise RuntimeError(f"No release of {repo} has assets matching {patterns}")
 
 
-async def _download(url: str, dest: Path, job: Job, label: str, p0: float, p1: float) -> None:
+async def _download(url: str, dest: Path, job: Job, label: str, p0: float, p1: float, attempts: int = 6) -> None:
+    """Download with automatic retry: a dropped connection resumes where it stopped (HTTP Range)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    async with httpx.AsyncClient(timeout=None, follow_redirects=True) as c:
-        async with c.stream("GET", url) as r:
-            r.raise_for_status()
-            total = int(r.headers.get("content-length", 0)) or 1
-            done = 0
-            with open(dest, "wb") as f:
-                async for chunk in r.aiter_bytes(1 << 20):
-                    f.write(chunk)
-                    done += len(chunk)
-                    job.update(p0 + (p1 - p0) * done / total,
-                               f"Downloading {label}: {done / 1e6:.0f} / {total / 1e6:.0f} MB")
+    dest.unlink(missing_ok=True)
+    total = 0
+    for attempt in range(attempts):
+        done = dest.stat().st_size if dest.exists() else 0
+        headers = {"Range": f"bytes={done}-"} if done else {}
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(60, connect=30), follow_redirects=True) as c:
+                async with c.stream("GET", url, headers=headers) as r:
+                    if r.status_code == 416 and total and done >= total:
+                        return  # already complete
+                    r.raise_for_status()
+                    if done and r.status_code != 206:
+                        done = 0  # server ignored the Range header: start over
+                    length = int(r.headers.get("content-length", 0))
+                    total = done + length if length else total
+                    with open(dest, "ab" if done else "wb") as f:
+                        async for chunk in r.aiter_bytes(1 << 20):
+                            f.write(chunk)
+                            done += len(chunk)
+                            job.update(p0 + (p1 - p0) * done / max(total, 1),
+                                       f"Downloading {label}: {done / 1e6:.0f} / {total / 1e6:.0f} MB")
+            if total and dest.stat().st_size < total:
+                raise httpx.ReadError("connection closed before the download finished")
+            return
+        except (httpx.TransportError, httpx.HTTPStatusError) as e:
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if isinstance(e, httpx.HTTPStatusError) and status not in (408, 429) and (status or 0) < 500:
+                raise  # 404 and similar will not fix themselves
+            if attempt == attempts - 1:
+                raise RuntimeError(f"Download of {label} kept failing ({type(e).__name__}). "
+                                   "Check your internet connection and try again; it will resume.") from e
+            wait = min(60, 2 ** attempt * 2)
+            job.update(p0 + (p1 - p0) * (dest.stat().st_size if dest.exists() else 0) / max(total, 1),
+                       f"Connection dropped while downloading {label}; retrying in {wait} s")
+            await asyncio.sleep(wait)
 
 
 async def install_native(name: str, backend: str, job: Job, p0: float = 0.0, p1: float = 1.0) -> dict[str, Any]:
