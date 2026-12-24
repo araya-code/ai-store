@@ -1,0 +1,41 @@
+name: Model review
+description: Share how a model runs on your PC
+labels: ["review"]
+title: "[Review] "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "Qwen2.5-7B-Instruct (qwen2.5-7b)"
+    validations:
+      required: true
+  - type: dropdown
+    id: stars
+    attributes:
+      label: Rating (1-5 stars)
+      options:
+        - "5"
+        - "4"
+        - "3"
+        - "2"
+        - "1"
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Review
+      description: "How well did it work? Quality, speed, any issues?"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware (GPU, backend, tier)
+      placeholder: "RTX 4070 (12 GB VRAM), cuda, high tier"
+  - type: input
+    id: speed
+    attributes:
+      label: Generation speed (optional)
+      placeholder: "e.g. 42 tok/s or 8s per image"

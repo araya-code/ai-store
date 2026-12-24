@@ -1,6 +1,7 @@
 import {
   AudioLines,
   Box,
+  Bug,
   CircleCheck,
   Code,
   Eye,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Job, Level, Model, Tier } from './api'
+import { reportJobError } from './report'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -131,6 +133,17 @@ export function JobBox({ job, onCancel }: { job: Job | null; onCancel?: () => vo
         )}
       </div>
       {job.error && <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded bg-bad/10 p-2 text-xs text-bad">{job.error}</pre>}
+      {job.status === 'error' && (
+        <div className="mt-2 flex justify-end">
+          <button
+            type="button"
+            onClick={() => void reportJobError(job)}
+            className="inline-flex items-center gap-1.5 rounded border border-bad/40 px-2.5 py-1 text-xs font-medium text-bad transition hover:bg-bad/10"
+          >
+            <Bug size={13} /> Report this problem
+          </button>
+        </div>
+      )}
     </div>
   )
 }
