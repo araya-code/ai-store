@@ -34,6 +34,15 @@ async def local_only(request: Request, call_next):
     return await call_next(request)
 
 
+@app.on_event("startup")
+def _clean_up_leftovers() -> None:
+    try:
+        if killed := backends.kill_orphans():
+            print(f"Stopped {len(killed)} model server(s) left over from an earlier run: {killed}")
+    except Exception as e:  # never block startup on cleanup
+        print(f"Leftover cleanup skipped: {e}")
+
+
 @app.on_event("shutdown")
 def _stop_model_servers() -> None:
     backends.stop_all()

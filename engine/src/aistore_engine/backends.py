@@ -90,6 +90,36 @@ def stop_all() -> None:
         stop_server(mid)
 
 
+def kill_orphans() -> list[int]:
+    """Stop llama-server / sd-cli processes left behind by an engine that crashed or was killed.
+
+    Windows does not stop child processes with their parent, and a leftover server keeps
+    gigabytes of graphics memory, so the next big model fails. Only processes started from
+    AI Store's own runtimes folder whose parent engine is gone are stopped.
+    """
+    import psutil
+
+    root = str(paths.RUNTIMES.resolve()).lower()
+    killed = []
+    for p in psutil.process_iter(["pid", "name", "exe", "ppid", "create_time"]):
+        try:
+            if (p.info["name"] or "").lower() not in ("llama-server.exe", "sd-cli.exe", "llama-server", "sd-cli"):
+                continue
+            if not str(p.info["exe"] or "").lower().startswith(root):
+                continue
+            try:
+                parent = psutil.Process(p.info["ppid"])
+                alive = parent.is_running() and parent.create_time() <= p.info["create_time"]
+            except psutil.NoSuchProcess:
+                alive = False
+            if not alive:
+                p.kill()
+                killed.append(p.info["pid"])
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    return killed
+
+
 async def start_llm(model_id: str) -> dict[str, Any]:
     model, rec = _require(model_id)
     if model["runtime"] != "llamacpp":
@@ -175,7 +205,15 @@ async def _run_sd(model: dict[str, Any], rec: dict[str, Any], extra: list[str], 
         await _kill(proc)
         raise
     if code != 0 or not out.exists():
-        raise RuntimeError(f"{what} failed:\n" + "\n".join(job.logs[-15:]))
+        tail = "\n".join(job.logs[-15:])
+        hint = ""
+        if code != 0 and not re.search(r"\[E\]|error", tail, re.I):
+            # sd-cli sometimes exits without a message when the graphics card runs out of memory.
+            hint = ("\n\nThe generator stopped without an error message (exit code "
+                    f"{code}). This usually means the graphics card ran out of memory. Close other "
+                    "programs that use the GPU (games, browsers with many tabs, other AI apps) and try again, "
+                    "or use a smaller model.")
+        raise RuntimeError(f"{what} failed (exit code {code}):\n" + tail + hint)
 
 
 async def _kill(proc: asyncio.subprocess.Process) -> None:

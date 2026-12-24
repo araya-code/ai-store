@@ -31,9 +31,11 @@ def filter_remote(data: dict[str, Any]) -> list[str]:
         if (not isinstance(m, dict) or not isinstance(m.get("variants"), list)
                 or not all(isinstance(m.get(k), str) and m[k] for k in ("id", "name"))):
             raise ValueError("Each model needs an id, name and variants list")
-        if m.get("runtime") not in runtimes.RUNTIME_FOR or m.get("app") not in _APPS:
+        if m.get("available") and (m.get("runtime") not in runtimes.RUNTIME_FOR or m.get("app") not in _APPS):
+            # Keep it visible, but this app version cannot run it: show it like "Coming soon".
+            m["available"] = False
+            m["needs_newer_app"] = True
             dropped.append(m["id"])
-            continue
         for v in m["variants"]:
             if not isinstance(v, dict) or not isinstance(v.get("id"), str) or not isinstance(v.get("tier", ""), str):
                 raise ValueError(f"Invalid variant for {m['id']}")
@@ -61,20 +63,27 @@ def _media_urls(value: Any) -> Any:
     return value
 
 
+def _load_bundled() -> dict[str, Any] | None:
+    built = paths.CATALOG_DIR / "dist" / "catalog.json"
+    return json.loads(built.read_text(encoding="utf-8")) if built.exists() else None
+
+
 def _load_raw() -> dict[str, Any]:
+    bundled = _load_bundled()
     try:
         remote = json.loads((paths.STATE / "catalog-remote.json").read_text(encoding="utf-8"))
-        filter_remote(remote)
-        for model in remote["models"]:
-            if "media" in model:
-                model["media"] = _media_urls(model["media"])
-        return remote
-    except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+        # After an app update the bundled list can be newer than an old downloaded one: use the newest.
+        if bundled is None or str(remote.get("built", "")) >= str(bundled.get("built", "")):
+            filter_remote(remote)
+            for model in remote["models"]:
+                if "media" in model:
+                    model["media"] = _media_urls(model["media"])
+            return remote
+    except (OSError, ValueError, TypeError, OverflowError, RecursionError, AttributeError):
         pass
 
-    built = paths.CATALOG_DIR / "dist" / "catalog.json"
-    if built.exists():
-        return json.loads(built.read_text(encoding="utf-8"))
+    if bundled is not None:
+        return bundled
     models = []
     for f in sorted((paths.CATALOG_DIR / "models").glob("*.json")):
         models.append(json.loads(f.read_text(encoding="utf-8")))

@@ -101,7 +101,7 @@ export default function ModelPage({ id }: { id: string }) {
             </Button>
           ) : (
             <Button disabled variant="outline">
-              Coming soon
+              {m.needs_newer_app ? 'Needs a newer AI Store' : 'Coming soon'}
             </Button>
           )}
           <a href={m.homepage} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-1.5 text-xs text-muted hover:text-text">

@@ -52,6 +52,7 @@ export interface Model {
   app: string
   runtime: string
   available: boolean
+  needs_newer_app?: boolean
   summary: string
   description: string
   tags: string[]
