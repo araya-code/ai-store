@@ -84,6 +84,9 @@ What I saw / error text:
 3. **Pass** if the edited picture keeps the subject and adds snow. Write down the time and your VRAM.
    On our AMD RX 9060 XT 16 GB it took about 6 minutes.
    If you see `ErrorOutOfDeviceMemory` or `out of memory`, paste the full error.
+   This model also needs about 20 GB of **free** memory (RAM + page file) while it runs, because parts
+   of it are kept in normal memory. Close browsers and other big programs first. If AI Store says
+   there is not enough free memory, write down how much it says is free.
 
 ### T6: Translate
 1. Home → **Translate** → **Set up**.

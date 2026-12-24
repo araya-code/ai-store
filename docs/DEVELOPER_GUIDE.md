@@ -63,6 +63,15 @@ The development engine and the installed app share the same data folder,
 `%LOCALAPPDATA%\AIStore` (models, runtimes, outputs). Close the installed app before running the
 engine yourself, because both use port 47860.
 
+**Do not keep the code in a OneDrive, Dropbox or Google Drive folder.** Builds write thousands of
+files, and the sync program then uses a lot of memory (we saw OneDrive use 10 GB of RAM, which made
+big models crash) and breaks uv's file links (`os error 396`). Use a plain folder such as
+`C:\dev\ai-store`. If you must, set `UV_LINK_MODE=copy`.
+
+Tests (no GPU or internet needed): `uv run --project engine --group dev pytest engine/tests -q`.
+If the engine is running from `engine/.venv`, Windows locks that folder; run the tests in a second
+environment by setting `UV_PROJECT_ENVIRONMENT` to another folder first.
+
 ## 3. Where everything is
 
 ### Engine (`engine/src/aistore_engine/`)
