@@ -9,6 +9,26 @@ export function formatHardware(hw?: Hardware | null): string {
   return `${gpu}, ${hw.ram_gb} GB RAM, ${hw.backend} backend, ${hw.tier} tier, ${hw.os}`
 }
 
+/**
+ * Reports go to a PUBLIC GitHub issue, so remove what could identify the user before sending:
+ * the Windows account name in paths, Hugging Face tokens, and what the user typed (prompts,
+ * lyrics, text to speak) inside logged command lines.
+ */
+export function scrubPrivateData(text: string): string {
+  return text
+    .replace(/([A-Za-z]:[\\/]+Users[\\/]+)[^\\/\s"':]+/gi, '$1<user>')
+    // The user's own files (Pictures, Desktop, ...) can have personal names: keep only AI Store's folders.
+    .replace(/(<user>[\\/]+)(?!AppData[\\/]+Local[\\/]+AIStore)[^\s"']+/gi, '$1<private file>')
+    .replace(/(\/(?:home|Users)\/)[^/\s"':]+/g, '$1<user>')
+    .replace(/\bhf_[A-Za-z0-9]{20,}\b/g, 'hf_<hidden>')
+    .replace(
+      /(\s(?:-p|--prompt|-n|--negative-prompt|--text|--lyrics|--input-text)\s).*?(?=\s--?[A-Za-z][\w-]*(?:\s|$)|$)/gm,
+      '$1<your text, hidden>',
+    )
+}
+
+const isLowSurrogate = (c: number) => c >= 0xdc00 && c <= 0xdfff
+
 function buildUrlWithTrimmedField(
   baseParams: Record<string, string>,
   fieldKey: string,
@@ -30,7 +50,9 @@ function buildUrlWithTrimmedField(
 
   while (lo <= hi) {
     const mid = (lo + hi) >> 1
-    const candidate = make(mid > 0 ? prefix + fullText.slice(-mid) : '')
+    let tail = mid > 0 ? fullText.slice(-mid) : ''
+    if (tail && isLowSurrogate(tail.charCodeAt(0))) tail = tail.slice(1) // never split an emoji
+    const candidate = make(tail ? prefix + tail : '')
     if (candidate.length < maxLength) {
       best = candidate
       lo = mid + 1
@@ -47,21 +69,19 @@ export function buildBugReportUrl(opts: {
   version?: string
 }): string {
   const { job, hw, version } = opts
-  const label = job.title || job.kind || 'Task'
-  const what =
-    job.title && job.kind && job.title !== job.kind
-      ? `${job.title} (${job.kind}) failed`
-      : `${label} failed`
+  // job.title can contain the user's prompt or file name, so the public title uses only the job type.
+  const label = (job.kind || 'Task').slice(0, 60)
+  const what = `A "${label}" job failed`
 
   const parts: string[] = []
   if (job.logs?.length) parts.push(job.logs.join('\n'))
   if (job.error) parts.push(job.error)
-  const rawLogs = parts.join('\n').trim() || job.message || 'No error details'
+  const rawLogs = scrubPrivateData(parts.join('\n').trim() || job.message || 'No error details')
 
   return buildUrlWithTrimmedField(
     {
       template: 'bug-report.yml',
-      title: `[Bug] ${label.slice(0, 100)} failed`,
+      title: `[Bug] ${label} failed`,
       what,
       gpu: formatHardware(hw),
       version: version || 'unknown',

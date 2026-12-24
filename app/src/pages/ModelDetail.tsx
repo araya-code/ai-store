@@ -307,7 +307,8 @@ function Reviews({ m }: { m: Model }) {
           <div className="flex justify-end gap-2">
             <Button
               variant="outline"
-              disabled={!stars}
+              disabled={!stars || !text.trim()}
+              title={!text.trim() ? 'Write a few words first' : undefined}
               onClick={() => void openExternalUrl(buildModelReviewUrl({ model: m, stars, review: text, hw }))}
             >
               <ExternalLink size={14} /> Share on GitHub
