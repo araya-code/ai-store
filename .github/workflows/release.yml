@@ -44,7 +44,8 @@ jobs:
           $installer = "AI-Store_${version}_x64-setup.exe"
           Copy-Item -LiteralPath "$bundle/AI Store_${version}_x64-setup.exe" -Destination $installer
           $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
-          Set-Content -LiteralPath "$installer.sha256" -Value "$hash  $installer" -Encoding ascii
+          # LF line ending so `sha256sum -c` works on Linux, macOS and Git Bash too.
+          [IO.File]::WriteAllText("$PWD/$installer.sha256", "$hash  $installer`n")
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
