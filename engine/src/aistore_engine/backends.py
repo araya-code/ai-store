@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import secrets
 import socket
@@ -88,6 +89,30 @@ def stop_server(model_id: str) -> bool:
 def stop_all() -> None:
     for mid in list(_servers):
         stop_server(mid)
+
+
+def free_memory_gb() -> float | None:
+    """Memory a new process can still commit (free RAM + free page file), in GB. None if unknown."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+            st = MEMORYSTATUSEX()
+            st.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
+                return st.ullAvailPageFile / 1024**3  # "commit" still available
+        import psutil
+
+        return (psutil.virtual_memory().available + psutil.swap_memory().free) / 1024**3
+    except Exception:
+        return None
 
 
 def kill_orphans() -> list[int]:
@@ -186,9 +211,20 @@ async def _run_sd(model: dict[str, Any], rec: dict[str, Any], extra: list[str], 
     exe = runtimes.native_exe("sdcpp", rec["backend"])
     cmd = [str(exe), *_file_args(model, rec), *extra, "-o", str(out), *[str(x) for x in run.get("args", [])]]
     hw = hardware.detect()
-    need = float(next(v for v in model["variants"] if v["id"] == rec["variant"]).get("vram_gb", 0))
+    variant = next((v for v in model["variants"] if v["id"] == rec["variant"]), {})
+    need = float(variant.get("vram_gb", 0))
     if hw["vram_gb"] < need or run.get("mode") == "video":
         cmd.append("--offload-to-cpu")  # video models swap parts in and out; keeps peak VRAM low
+    if "--offload-to-cpu" in cmd:
+        # Offloaded weights live in normal memory. Without enough free memory sd-cli crashes
+        # minutes later with no message, so check first and say what to do.
+        need_ram = float(variant.get("disk_gb") or 0) + 1.5
+        free = free_memory_gb()
+        if free is not None and need_ram > 2 and free < need_ram:
+            raise RuntimeError(
+                f"{model['name']} needs about {need_ram:.0f} GB of free memory (RAM + page file), but only "
+                f"{free:.1f} GB is free right now. Close other programs (browsers, games, other AI apps), "
+                "pause OneDrive or Dropbox syncing if it is busy, then try again.")
     job.log("$ " + " ".join(cmd))
     proc = await asyncio.create_subprocess_exec(*cmd, stdout=asyncio.subprocess.PIPE,
                                                 stderr=asyncio.subprocess.STDOUT,
@@ -210,8 +246,8 @@ async def _run_sd(model: dict[str, Any], rec: dict[str, Any], extra: list[str], 
         if code != 0 and not re.search(r"\[E\]|error", tail, re.I):
             # sd-cli sometimes exits without a message when the graphics card runs out of memory.
             hint = ("\n\nThe generator stopped without an error message (exit code "
-                    f"{code}). This usually means the graphics card ran out of memory. Close other "
-                    "programs that use the GPU (games, browsers with many tabs, other AI apps) and try again, "
+                    f"{code}). This usually means the graphics card or the computer ran out of memory. Close other "
+                    "programs that use the GPU or a lot of memory (games, browsers with many tabs, other AI apps) and try again, "
                     "or use a smaller model.")
         raise RuntimeError(f"{what} failed (exit code {code}):\n" + tail + hint)
 
