@@ -120,7 +120,7 @@ def free_memory_gb() -> float | None:
 
 
 def kill_orphans() -> list[int]:
-    """Stop llama-server / sd-cli processes left behind by an engine that crashed or was killed.
+    """Stop llama-server / sd-cli / audiocpp_cli processes left behind by an engine that crashed or was killed.
 
     Windows does not stop child processes with their parent, and a leftover server keeps
     gigabytes of graphics memory, so the next big model fails. Only processes started from
@@ -132,7 +132,7 @@ def kill_orphans() -> list[int]:
     killed = []
     for p in psutil.process_iter(["pid", "name", "exe", "ppid", "create_time"]):
         try:
-            if (p.info["name"] or "").lower() not in ("llama-server.exe", "sd-cli.exe", "llama-server", "sd-cli"):
+            if (p.info["name"] or "").lower() not in ("llama-server.exe", "sd-cli.exe", "audiocpp_cli.exe", "llama-server", "sd-cli", "audiocpp_cli"):
                 continue
             if not str(p.info["exe"] or "").lower().startswith(root):
                 continue

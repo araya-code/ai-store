@@ -11,6 +11,33 @@ from . import backends, catalog, hardware, jobs, runtimes, state
 
 router = APIRouter()
 
+MAX_PROMPT, MAX_LYRICS = 2000, 8000  # keeps the command line far below Windows' 32k limit
+MAX_SECONDS = {"stable_audio": 120, "ace_step": 240}  # audio.cpp cuts Stable Audio at ~120 s
+# (log marker, progress, label): ACE-Step prints these session phases; Stable Audio is done in ~1 s.
+_PHASES = (("ensure_planner", .08, "Writing the song plan"), ("ensure_pre_dit", .45, "Making music"),
+           ("ensure_diffusion", .5, "Making music"), ("ensure_vae_decoder", .85, "Decoding audio"),
+           ("session.wall_ms", .97, "Saving"))
+_NOISE = ("[TRACE", "[TIMING", "text_output=", "audio_out", "audio_output")  # also keeps prompts out of reports
+
+
+def check_request(prompt: str, lyrics: str, seed: int) -> None:
+    if len(prompt) > MAX_PROMPT:
+        raise ValueError(f"The description is too long (at most {MAX_PROMPT} characters).")
+    if len(lyrics) > MAX_LYRICS:
+        raise ValueError(f"The lyrics are too long (at most {MAX_LYRICS} characters).")
+    if not -1 <= seed < 2 ** 32:
+        raise ValueError("Seed must be -1 (random) or a whole number from 0 to 4294967295.")
+
+
+def _failure(code: int | None, logs: list[str]) -> str:
+    useful = [line for line in logs if line and not line.startswith(_NOISE)]
+    key = [line for line in useful if "fail" in line.lower() or "error" in line.lower()]
+    text = " ".join((key or useful)[-3:])[-500:]
+    if "outofdevicememory" in text.lower().replace(" ", "") or "out of memory" in text.lower():
+        text += (" The graphics card ran out of memory: close other programs that use the GPU, "
+                 "or make a shorter piece.")
+    return f"audio.cpp failed (exit {code}). {text}".strip()
+
 
 class MusicReq(BaseModel):
     prompt: str
@@ -50,9 +77,11 @@ def _command(model, rec, prompt, lyrics, seconds, seed, out: Path) -> list[str]:
            "--seed", str(secrets.randbits(31) if seed == -1 else seed), "--log", "--load-progress", "1", "--out", str(out)]
     if family == "ace_step":
         cmd += ["--task-route", "text2music", "--lyrics", lyrics or "[Instrumental]"]
-        # Without the memory saver ACE-Step's VAE runs out of memory even on a 16 GB card,
-        # and with it a 30 s song still takes under a minute, so it is always on.
-        cmd += ["--session-option", "ace_step.mem_saver=true"]
+        # Without these ACE-Step's VAE decode runs out of memory even on a 16 GB card (it asked for
+        # one 3.5 GB buffer for a 20 s song). Smaller decode tiles give bit-identical audio.
+        cmd += ["--session-option", "ace_step.mem_saver=true",
+                "--session-option", "ace_step.vae_tile_frames=256",
+                "--session-option", "ace_step.vae_tile_overlap_frames=32"]
     return cmd
 
 
@@ -60,7 +89,8 @@ async def generate(mid, prompt, lyrics, seconds, seed, job, p0=0.0, p1=1.0) -> d
     model, rec = backends._require(mid)
     if model.get("app") != "music" or model.get("runtime") != "audiocpp":
         raise ValueError("Choose a music model.")
-    seconds = max(5, min(240, seconds))
+    check_request(prompt, lyrics, seed)
+    seconds = max(5, min(MAX_SECONDS.get((model.get("run") or {}).get("family"), 120), seconds))
     out = backends._out_path("audio", "wav", prompt)
     note = ""
     if lyrics and (model.get("run") or {}).get("family") != "ace_step":
@@ -86,11 +116,10 @@ async def generate(mid, prompt, lyrics, seconds, seed, job, p0=0.0, p1=1.0) -> d
             line = raw.decode(errors="replace").strip()
             job.log(line)
             if "runtime.load.phase" in line or "weights.upload_progress" in line:
-                job.update(p0 + progress * (p1 - p0), "Loading model ? " + line[-80:])
+                job.update(p0 + progress * (p1 - p0), "Loading model…")
                 continue
-            for word, fraction, label in (("encod", .12, "Encoding prompt"), ("diffusion", .35, "Making music"),
-                                          ("decod", .85, "Decoding audio"), ("writing", .97, "Saving WAV")):
-                if word in line.lower() and fraction > progress:
+            for marker, fraction, label in _PHASES:
+                if marker in line and fraction > progress:
                     progress = fraction
                     job.update(p0 + progress * (p1 - p0), label)
             match = re.search(r"step\s+(\d+)\s*/\s*([1-9]\d*)", line, re.I)
@@ -100,7 +129,7 @@ async def generate(mid, prompt, lyrics, seconds, seed, job, p0=0.0, p1=1.0) -> d
         code = await proc.wait()
         job.update()
         if code or not out.is_file() or out.stat().st_size <= 44:
-            raise RuntimeError(f"audio.cpp failed (exit {code}). " + " ".join(job.logs[-3:])[-500:])
+            raise RuntimeError(_failure(code, job.logs))
         job.update(p1, note or "Music ready")
     except BaseException:
         await backends._kill(proc)
@@ -121,6 +150,10 @@ async def make_music(req: MusicReq) -> dict:
     choices = [m for m in models() if not req.model_id or m["id"] == req.model_id]
     if not choices:
         raise HTTPException(400, "Choose an installed music model.")
+    try:
+        check_request(prompt, req.lyrics.strip(), req.seed)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
     mid = choices[0]["id"]
     return jobs.start("music", f"Music: {prompt[:40]}",
                       lambda job: generate(mid, prompt, req.lyrics.strip(), req.seconds, req.seed, job),

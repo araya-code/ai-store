@@ -119,7 +119,7 @@ def _valid_args(args: Any, runtime: str) -> bool:
 def _valid_run(run: Any, runtime: str) -> bool:
     if not isinstance(run, dict) or not _valid_args(run.get("args", []), runtime):
         return False
-    if runtime == "audiocpp" and run.get("family") not in MUSIC_FAMILIES:
+    if runtime == "audiocpp" and not (isinstance(run.get("family"), str) and run["family"] in MUSIC_FAMILIES):
         return False
     defaults = run.get("defaults", {})
     if not isinstance(defaults, dict) or not all(

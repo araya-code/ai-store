@@ -49,7 +49,7 @@ def test_models_folder_may_be_a_junction(tmp_path, monkeypatch):
         installer._model_path("..")
 
 
-@pytest.mark.parametrize("run", [{}, {"family": "--weird"}, {"family": "yue"}])
+@pytest.mark.parametrize("run", [{}, {"family": "--weird"}, {"family": "yue"}, {"family": []}, {"family": {}}])
 def test_music_entries_need_a_known_family(run):
     assert not catalog._valid_run(run, "audiocpp")
 

@@ -206,7 +206,7 @@ async def run(pipe: dict[str, Any], inputs: dict[str, Any], job: jobs.Job) -> di
             out = {"text": text}
         elif uses == "music":
             out = await music.generate(mid, args["prompt"], args.get("lyrics") or "",
-                                       int(args.get("seconds") or 30), -1, job, p0, p1)
+                                       _int(args.get("seconds") or 30), -1, job, p0, p1)
         elif uses == "image":
             num = lambda k, f=int: f(args[k]) if str(args.get(k) or "").strip() else None  # noqa: E731
             out = await backends.generate_image(mid, args["prompt"], job, width=num("width", _int),

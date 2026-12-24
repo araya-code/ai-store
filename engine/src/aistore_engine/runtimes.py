@@ -190,16 +190,26 @@ async def _download(url: str, dest: Path, job: Job, label: str, p0: float, p1: f
                 raise  # 404 and similar will not fix themselves
             if attempt == attempts - 1:
                 raise RuntimeError(f"Download of {label} kept failing ({type(e).__name__}). "
-                                   "Check your internet connection and try again; it will resume.") from e
+                                   "Check your internet connection and try again.") from e
             wait = min(60, 2 ** attempt * 2)
             job.update(p0 + (p1 - p0) * (dest.stat().st_size if dest.exists() else 0) / max(total, 1),
                        f"Connection dropped while downloading {label}; retrying in {wait} s")
             await asyncio.sleep(wait)
 
 
+_native_locks: dict[tuple[str, str], asyncio.Lock] = {}
+
+
 async def install_native(name: str, backend: str, job: Job, p0: float = 0.0, p1: float = 1.0) -> dict[str, Any]:
-    spec = NATIVE[name]
+    """Download a prebuilt runtime. Two installs that need the same one (e.g. two music models)
+    wait for each other instead of sharing one half-downloaded folder."""
     b = native_backend(name, backend)
+    async with _native_locks.setdefault((name, b), asyncio.Lock()):
+        return await _install_native(name, b, job, p0, p1)
+
+
+async def _install_native(name: str, b: str, job: Job, p0: float, p1: float) -> dict[str, Any]:
+    spec = NATIVE[name]
     st = native_status(name, b)
     if st["installed"]:
         return st
