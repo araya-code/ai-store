@@ -63,7 +63,23 @@
     }
   ],
   "media": {
-    "images": []
+    "images": [],
+    "demos": [
+      {
+        "type": "audio",
+        "src": "/catalog-media/stable-audio-3-small-music/demo-1.mp3",
+        "caption": "Lo-fi beat",
+        "prompt": "uplifting lo-fi hip hop beat with warm piano chords, vinyl crackle",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio",
+        "src": "/catalog-media/stable-audio-3-small-music/demo-2.mp3",
+        "caption": "Orchestral",
+        "prompt": "epic orchestral trailer music, big drums, soaring strings",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
   },
   "run": {
     "family": "stable_audio"

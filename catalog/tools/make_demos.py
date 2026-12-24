@@ -77,9 +77,8 @@ def keep(model_id: str, src: str, name: str) -> str:
 
 def keep_small(model_id: str, src: str, name: str, max_px: int = 2048) -> str:
     """Store a big result (e.g. a 4x upscale) as a <= max_px JPEG so the installer stays small."""
-    import glob, os, subprocess
-    ff = next(iter(glob.glob(os.path.expandvars(
-        r"%LOCALAPPDATA%\AIStore\envs\speech\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg*.exe"))), None)
+    import subprocess
+    ff = _ffmpeg()
     if not ff:
         return keep(model_id, src, name)
     d = ROOT / "media" / model_id
@@ -89,6 +88,40 @@ def keep_small(model_id: str, src: str, name: str, max_px: int = 2048) -> str:
                     f"scale='min({max_px},iw)':'min({max_px},ih)':force_original_aspect_ratio=decrease",
                     "-q:v", "3", str(d / jpg)], check=True)
     return f"/catalog-media/{model_id}/{jpg}"
+
+
+def _ffmpeg() -> str | None:
+    import glob, os
+    return next(iter(glob.glob(os.path.expandvars(
+        r"%LOCALAPPDATA%\AIStore\envs\speech\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg*.exe"))), None)
+
+
+def keep_mp3(model_id: str, src: str, name: str) -> str:
+    """Store a long result (e.g. a 30 s song) as a 160 kbps MP3 so the installer stays small."""
+    import subprocess
+    ff = _ffmpeg()
+    if not ff:
+        return keep(model_id, src, name)
+    d = ROOT / "media" / model_id
+    d.mkdir(parents=True, exist_ok=True)
+    mp3 = name.rsplit(".", 1)[0] + ".mp3"
+    subprocess.run([ff, "-y", "-v", "error", "-i", src, "-c:a", "libmp3lame", "-b:a", "160k", str(d / mp3)], check=True)
+    return f"/catalog-media/{model_id}/{mp3}"
+
+
+# (description, lyrics or None, seconds, seed, caption). Fixed seeds so the demos can be made again.
+MUSIC = {
+    "stable_audio": [
+        ("uplifting lo-fi hip hop beat with warm piano chords, vinyl crackle", None, 20, 7, "Lo-fi beat"),
+        ("epic orchestral trailer music, big drums, soaring strings", None, 20, 11, "Orchestral"),
+    ],
+    "ace_step": [
+        ("upbeat indie pop, female vocals, bright guitars, catchy chorus",
+         "[Verse]\nMorning light on the window pane\nCoffee cups and the sound of rain\n"
+         "[Chorus]\nWe are singing, we are free\nEvery road leads home to me", 30, 42, "Indie pop song with lyrics"),
+        ("chill synthwave, retro 80s drums, dreamy pads, instrumental", None, 30, 5, "Synthwave instrumental"),
+    ],
+}
 
 
 def demos_for(m: dict, gpu: str) -> list[dict]:
@@ -150,6 +183,16 @@ def demos_for(m: dict, gpu: str) -> list[dict]:
                         "made_on": made_on})
             out.append({"type": "text", "caption": "Transcript", "prompt": "Transcribe the recording above",
                         "output": r["text"].strip(), "made_on": made_on})
+    elif app == "music":
+        family = (m.get("run") or {}).get("family")
+        for i, (prompt, lyrics, seconds, seed, cap) in enumerate(MUSIC.get(family, []), 1):
+            r = wait(call("POST", "/api/music", json={"model_id": mid, "prompt": prompt, "lyrics": lyrics or "",
+                                                      "seconds": seconds, "seed": seed}))
+            demo = {"type": "audio", "src": keep_mp3(mid, r["audio"], f"demo-{i}.wav"), "caption": cap,
+                    "prompt": prompt, "made_on": made_on}
+            if lyrics:
+                demo["prompt"] = f"{prompt}\n\nLyrics:\n{lyrics}"
+            out.append(demo)
     elif app == "chat":
         for prompt in CHAT_PROMPTS:
             r = call("POST", "/api/chat", json={"model_id": mid, "messages": [{"role": "user", "content": prompt}],

@@ -1,6 +1,6 @@
 {
  "version": "2026.12.24",
- "built": "2026-12-24T23:28:45",
+ "built": "2026-12-24T23:44:19",
  "models": [
   {
    "id": "ace-step-1.5",
@@ -69,7 +69,23 @@
     }
    ],
    "media": {
-    "images": []
+    "images": [],
+    "demos": [
+     {
+      "type": "audio",
+      "src": "/catalog-media/ace-step-1.5/demo-1.mp3",
+      "caption": "Indie pop song with lyrics",
+      "prompt": "upbeat indie pop, female vocals, bright guitars, catchy chorus\n\nLyrics:\n[Verse]\nMorning light on the window pane\nCoffee cups and the sound of rain\n[Chorus]\nWe are singing, we are free\nEvery road leads home to me",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio",
+      "src": "/catalog-media/ace-step-1.5/demo-2.mp3",
+      "caption": "Synthwave instrumental",
+      "prompt": "chill synthwave, retro 80s drums, dreamy pads, instrumental",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
    },
    "run": {
     "family": "ace_step"
@@ -1153,7 +1169,7 @@
     "images": []
    },
    "stats": {
-    "likes": 2156,
+    "likes": 2157,
     "downloads": 3189147,
     "updated": "2026-11-03"
    }
@@ -3851,7 +3867,23 @@
     }
    ],
    "media": {
-    "images": []
+    "images": [],
+    "demos": [
+     {
+      "type": "audio",
+      "src": "/catalog-media/stable-audio-3-small-music/demo-1.mp3",
+      "caption": "Lo-fi beat",
+      "prompt": "uplifting lo-fi hip hop beat with warm piano chords, vinyl crackle",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio",
+      "src": "/catalog-media/stable-audio-3-small-music/demo-2.mp3",
+      "caption": "Orchestral",
+      "prompt": "epic orchestral trailer music, big drums, soaring strings",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
    },
    "run": {
     "family": "stable_audio"
@@ -4351,7 +4383,7 @@
    },
    "gated": false,
    "stats": {
-    "likes": 1303,
+    "likes": 1304,
     "downloads": 23312,
     "updated": "2025-08-07"
    }

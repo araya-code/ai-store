@@ -63,7 +63,23 @@
     }
   ],
   "media": {
-    "images": []
+    "images": [],
+    "demos": [
+      {
+        "type": "audio",
+        "src": "/catalog-media/ace-step-1.5/demo-1.mp3",
+        "caption": "Indie pop song with lyrics",
+        "prompt": "upbeat indie pop, female vocals, bright guitars, catchy chorus\n\nLyrics:\n[Verse]\nMorning light on the window pane\nCoffee cups and the sound of rain\n[Chorus]\nWe are singing, we are free\nEvery road leads home to me",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio",
+        "src": "/catalog-media/ace-step-1.5/demo-2.mp3",
+        "caption": "Synthwave instrumental",
+        "prompt": "chill synthwave, retro 80s drums, dreamy pads, instrumental",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
   },
   "run": {
     "family": "ace_step"
