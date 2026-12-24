@@ -96,8 +96,9 @@ def best_model(key: str, hw: dict[str, Any] | None = None) -> dict[str, Any] | N
                 "license": restrictive["license"], "homepage": None}
     need = _need(key)
     cands = []
+    installed = state.installed.load()
     for m in catalog.raw()["models"]:
-        if not _match(m, need) or not m.get("available") or m.get("gated"):
+        if m["id"] in installed or not _match(m, need) or not m.get("available") or m.get("gated"):
             continue
         v = catalog.pick_variant(m, hw)
         if not v or v["verdict"]["level"] == "no":

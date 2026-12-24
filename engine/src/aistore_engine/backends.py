@@ -31,17 +31,21 @@ def _free_port() -> int:
 
 
 def _require(model_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
-    model = catalog.get(model_id)
+    if not catalog.safe_id(model_id):
+        raise RuntimeError(f"Invalid model id {model_id!r}")
+    rec = installer.installed(model_id)
+    model = catalog.installed_manifest(model_id, rec) if rec else catalog.get_current(model_id)
     if not model:
         raise RuntimeError(f"Unknown model '{model_id}'")
-    rec = installer.installed(model_id)
     if not rec:
         raise RuntimeError(f"'{model['name']}' is not installed yet. Install it from the store first.")
     return model, rec
 
 
 def _file_args(model: dict[str, Any], rec: dict[str, Any]) -> list[str]:
-    variant = next(v for v in model["variants"] if v["id"] == rec["variant"])
+    variant = catalog.find_variant(model, rec["variant"])
+    if not variant:
+        raise RuntimeError(f"The installed variant '{rec['variant']}' of {model['name']} is missing from the model list.")
     args: list[str] = []
     for spec in variant["files"]:
         if spec.get("arg") and spec.get("role") in rec["files"]:
@@ -211,7 +215,7 @@ async def _run_sd(model: dict[str, Any], rec: dict[str, Any], extra: list[str], 
     exe = runtimes.native_exe("sdcpp", rec["backend"])
     cmd = [str(exe), *_file_args(model, rec), *extra, "-o", str(out), *[str(x) for x in run.get("args", [])]]
     hw = hardware.detect()
-    variant = next((v for v in model["variants"] if v["id"] == rec["variant"]), {})
+    variant = catalog.find_variant(model, rec["variant"]) or {}
     need = float(variant.get("vram_gb", 0))
     if hw["vram_gb"] < need or run.get("mode") == "video":
         cmd.append("--offload-to-cpu")  # video models swap parts in and out; keeps peak VRAM low

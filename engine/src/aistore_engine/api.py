@@ -91,7 +91,7 @@ class InstallReq(BaseModel):
 
 @app.post("/api/models/{model_id}/install")
 async def install_model(model_id: str, req: InstallReq) -> dict[str, Any]:
-    m = catalog.get(model_id)
+    m = catalog.get_current(model_id)
     if not m:
         raise HTTPException(404, "unknown model")
     if not req.accept_license:
@@ -164,7 +164,10 @@ async def setup_run(req: SetupReq) -> dict[str, Any]:
 @app.delete("/api/models/{model_id}")
 def uninstall_model(model_id: str) -> dict[str, Any]:
     backends.stop_server(model_id)
-    return {"removed": installer.uninstall(model_id)}
+    try:
+        return {"removed": installer.uninstall(model_id)}
+    except (OSError, RuntimeError) as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 class ReviewReq(BaseModel):

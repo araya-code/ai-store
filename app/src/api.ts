@@ -149,6 +149,7 @@ interface CatalogUpdate {
   models_after: number
   added: string[]
   dropped: string[]
+  message?: string
 }
 
 export const api = {

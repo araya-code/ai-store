@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 import threading
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from . import paths
 
-_lock = threading.Lock()
+_lock = threading.RLock()
 
 
 class JsonStore:
@@ -31,6 +32,13 @@ class JsonStore:
             tmp = self.path.with_suffix(".tmp")
             tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
             tmp.replace(self.path)
+
+    def update(self, change: Callable[[Any], bool]) -> None:
+        """Save a change to the latest data without losing concurrent writes."""
+        with _lock:
+            data = self.load()
+            if change(data):
+                self.save(data)
 
 
 installed = JsonStore(paths.STATE / "installed.json", {})        # model_id -> install record
