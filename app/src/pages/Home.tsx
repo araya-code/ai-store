@@ -10,6 +10,7 @@ import {
   Mic,
   Film,
   Eraser,
+  Music,
   Wand2,
   Layers,
   Maximize2,
@@ -25,10 +26,11 @@ import { api, useFetch, type Pipeline, type Task } from '../api'
 import { SetupDialog } from '../setup'
 import { Badge, Card, TIER_LABEL, cx } from '../ui'
 
-const ICONS: Record<string, LucideIcon> = { MessageSquare, Image: ImageIcon, Clapperboard, AudioLines, Captions, Code, Languages, ScanText, Mic, Film, Eraser, Wand2, Layers, Maximize2 }
+const ICONS: Record<string, LucideIcon> = { MessageSquare, Image: ImageIcon, Clapperboard, AudioLines, Captions, Code, Languages, ScanText, Mic, Film, Eraser, Music, Wand2, Layers, Maximize2 }
 const TINT: Record<string, string> = {
   chat: 'from-[#2a2468] to-[#151a3a]',
   image: 'from-[#4a1f5c] to-[#1d1532]',
+  music: 'from-[#43316d] to-[#211734]',
   video: 'from-[#5c2a1f] to-[#2a1518]',
   speak: 'from-[#1f4a5c] to-[#14222e]',
   transcribe: 'from-[#1f5c45] to-[#132a22]',

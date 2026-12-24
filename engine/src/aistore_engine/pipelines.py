@@ -9,7 +9,7 @@ A pipeline is JSON (catalog/pipelines/*.json or user-made):
      {"id": "s", "uses": "speak", "model": {"app": "speak"}, "with": {"text": "{{steps.x.text}}"}}],
    "output": "s"}
 
-Step types ("uses"): llm, image, video, transcribe, speak, remove-bg, depth,
+Step types ("uses"): llm, music, image, video, transcribe, speak, remove-bg, depth,
 upscale, edit-image, clone-voice, export.
 Steps run one after another; each model is loaded only for its step, so an
 8 GB card can run a chain of several models.
@@ -23,11 +23,14 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from . import backends, catalog, hardware, imageedit, imagetools, jobs, setup, state, voiceclone
+from . import backends, catalog, hardware, imageedit, imagetools, jobs, music, setup, state, voiceclone
 
 STEP_TYPES = {
     "llm": {"app": "chat", "label": "Write / translate / summarize with a language model",
             "with": {"prompt": "text", "system": "text (optional)"}, "out": {"text": "text"}},
+    "music": {"app": "music", "label": "Make music",
+              "with": {"prompt": "text", "lyrics": "text (optional)", "seconds": "number (optional)"},
+              "out": {"audio": "audio"}},
     "image": {"app": "image", "label": "Generate an image", "with": {"prompt": "text"},
               "out": {"image": "image"}},
     "video": {"app": "video", "label": "Generate a short video (from text, or from an image)",
@@ -134,8 +137,19 @@ def check(pipe: dict[str, Any]) -> dict[str, Any]:
             continue
         mid = choose_model(step)
         best = None if mid else setup.best_model(step_type.get("task") or app)
+        # A pipeline may ship before its preferred model is enabled. Explain the
+        # missing dependency without offering an unavailable download.
+        recommendation = best
+        selector = step.get("model")
+        if uses == "music" and not mid and not best and isinstance(selector, dict):
+            for preferred in selector.get("prefer", []):
+                candidate = catalog.get(preferred)
+                if candidate and candidate["app"] == app and not candidate.get("available"):
+                    recommendation = {"model_id": preferred, "available": False,
+                                      "name": candidate["name"] + " (coming soon)"}
+                    break
         need.append({"step": step["id"], "app": app, "model": mid, "ready": mid is not None,
-                     "recommended": best, "suggestions": [best["model_id"]] if best else []})
+                     "recommended": recommendation, "suggestions": [best["model_id"]] if best else []})
     return {"ready": all(n["ready"] for n in need), "steps": need}
 
 
@@ -190,6 +204,9 @@ async def run(pipe: dict[str, Any], inputs: dict[str, Any], job: jobs.Job) -> di
             text = await backends.chat(mid, msgs, max_tokens=int(args.get("max_tokens", 2048)))
             text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
             out = {"text": text}
+        elif uses == "music":
+            out = await music.generate(mid, args["prompt"], args.get("lyrics") or "",
+                                       int(args.get("seconds") or 30), -1, job, p0, p1)
         elif uses == "image":
             num = lambda k, f=int: f(args[k]) if str(args.get(k) or "").strip() else None  # noqa: E731
             out = await backends.generate_image(mid, args["prompt"], job, width=num("width", _int),
@@ -251,7 +268,7 @@ PLAN_SCHEMA = {
 }
 
 
-MAIN_IN = {"llm": "prompt", "image": "prompt", "video": "prompt", "transcribe": "input", "speak": "text",
+MAIN_IN = {"music": "prompt", "llm": "prompt", "image": "prompt", "video": "prompt", "transcribe": "input", "speak": "text",
            "remove-bg": "image", "depth": "image", "upscale": "image", "edit-image": "image", "clone-voice": "text"}
 MAIN_OUT = {uses: next(iter(spec["out"])) for uses, spec in STEP_TYPES.items()}
 EXTRA_REQUIRED = {"edit-image": ["instruction"], "clone-voice": ["reference_audio"]}

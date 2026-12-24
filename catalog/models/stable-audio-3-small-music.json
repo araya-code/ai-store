@@ -1,0 +1,71 @@
+{
+  "id": "stable-audio-3-small-music",
+  "name": "Stable Audio 3 Small Music",
+  "publisher": "Stability AI",
+  "category": "music",
+  "app": "music",
+  "runtime": "audiocpp",
+  "available": false,
+  "summary": "Make instrumental tracks from a short English description.",
+  "description": "Describe a mood, tempo and instruments in English for a backing track or a short theme. This compact model makes instrumentals only. Powered by Stability AI.",
+  "tags": [
+    "music",
+    "instrumental"
+  ],
+  "license": {
+    "id": "stability-ai-community",
+    "commercial": "conditional",
+    "note": "Free commercial use below USD 1 million in annual revenue. Include \"Powered by Stability AI\". Gemma terms apply to the text encoder."
+  },
+  "homepage": "https://huggingface.co/stabilityai/stable-audio-3-small-music",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 5,
+  "gated": false,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "audio"
+    ]
+  },
+  "variants": [
+    {
+      "id": "q8",
+      "label": "Q8",
+      "tier": "eco",
+      "vram_gb": 3,
+      "ram_gb": 8,
+      "files": [
+        {
+          "role": "model",
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-q8_0.gguf",
+          "arg": "--model"
+        }
+      ]
+    },
+    {
+      "id": "f16",
+      "label": "F16",
+      "tier": "balanced",
+      "vram_gb": 4,
+      "ram_gb": 8,
+      "files": [
+        {
+          "role": "model",
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-f16.gguf",
+          "arg": "--model"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  },
+  "run": {
+    "family": "stable_audio"
+  }
+}

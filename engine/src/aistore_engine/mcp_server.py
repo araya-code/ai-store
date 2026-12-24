@@ -174,6 +174,16 @@ async def generate_image(prompt: str, model_id: str = "", width: int = 1024, hei
 
 
 @mcp.tool()
+async def generate_music(prompt: str, lyrics: str = "", seconds: int = 30, seed: int = -1,
+                         model_id: str = "", ctx: Context | None = None) -> dict[str, Any]:
+    """Make a WAV offline. ACE-Step accepts lyrics. Stable Audio makes instrumentals only."""
+    job = await _call("POST", "/api/music", json={"prompt": prompt, "lyrics": lyrics,
+                      "seconds": seconds, "seed": seed, "model_id": model_id or None})
+    job = await _wait(job, ctx)
+    return job["result"] if job["status"] == "done" else job
+
+
+@mcp.tool()
 async def generate_video(prompt: str, start_image_path: str = "", seconds: float = 2.0, width: int = 0,
                          height: int = 0, model_id: str = "", ctx: Context | None = None) -> dict[str, Any]:
     """Generate a short video clip offline (text-to-video, or image-to-video from start_image_path).

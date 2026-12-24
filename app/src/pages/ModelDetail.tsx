@@ -11,6 +11,7 @@ export function openRoute(m: Model) {
   if (m.app === 'video') return { page: 'video' }
   if (m.app === 'voice-clone') return { page: 'voice', id: 'clone' }
   if (m.app === 'image-tool') return { page: 'image-tools', id: (m.run as { tool?: string } | undefined)?.tool }
+  if (m.app === 'music') return { page: 'music' }
   if (m.app === 'image-edit') return { page: 'image', id: 'edit' }
   if (m.app === 'speak') return { page: 'voice', id: 'speak' }
   if (m.app === 'transcribe' || m.app === 'speak') return { page: 'voice' }

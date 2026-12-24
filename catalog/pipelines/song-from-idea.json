@@ -1,0 +1,17 @@
+{
+  "id": "song-from-idea",
+  "name": "Song from an idea",
+  "category": "music",
+  "description": "Write lyrics and choose a sound for a 30-second song. Instrumental models use only the style description.",
+  "tier": "balanced",
+  "inputs": [{"id": "idea", "type": "text", "label": "Song idea", "default": "The last train home after a summer festival"}],
+  "steps": [
+    {"id": "style", "uses": "llm", "label": "Choose a sound", "model": {"app": "chat"},
+     "with": {"system": "Return only one short English music prompt describing genre, instruments, tempo and mood.", "prompt": "{{inputs.idea}}"}},
+    {"id": "lyrics", "uses": "llm", "label": "Write lyrics", "model": {"app": "chat"},
+     "with": {"system": "Write an original four-line verse and two-line chorus for a 30-second song. Return only lyrics.", "prompt": "{{inputs.idea}}. Style: {{steps.style.text}}"}},
+    {"id": "song", "uses": "music", "label": "Make music", "model": {"app": "music", "prefer": ["ace-step-1.5"]},
+     "with": {"prompt": "{{steps.style.text}}", "lyrics": "{{steps.lyrics.text}}", "seconds": "30"}}
+  ],
+  "output": "song"
+}
