@@ -32,15 +32,33 @@ def isolated(monkeypatch):
         raise AssertionError(f"test tried to use the network or start a program: {args[:1]}")
 
     real_connect = socket.socket.connect
+    real_connect_ex = socket.socket.connect_ex
+
+    def check_loopback(address):
+        # asyncio on Windows only needs loopback: the event loop's self-pipe is a
+        # socket.socketpair() that connects internally (never through these methods).
+        # Everything else - other hosts, and the engine's own port - must not leave
+        # the machine.
+        if (not isinstance(address, tuple) or len(address) < 2
+                or address[0] not in ("127.0.0.1", "::1") or address[1] == 47860):
+            blocked(address)
 
     def loopback_only(sock, address):
-        # asyncio on Windows connects a socket to itself to wake its own event loop
-        if address[0] not in ("127.0.0.1", "::1") or address[1] == 47860:
-            blocked(address)
+        check_loopback(address)
         return real_connect(sock, address)
 
+    def loopback_only_ex(sock, address):
+        # validate only: connect_ex must not perform a real connect first, or it
+        # would report WSAEISCONN instead of its own result code.
+        check_loopback(address)
+        return real_connect_ex(sock, address)
+
     monkeypatch.setattr(socket.socket, "connect", loopback_only)
+    monkeypatch.setattr(socket.socket, "connect_ex", loopback_only_ex)
+    monkeypatch.setattr(socket, "create_connection", blocked)
     monkeypatch.setattr(socket, "getaddrinfo", blocked)
+    monkeypatch.setattr(socket, "gethostbyname", blocked)
+    monkeypatch.setattr(socket, "gethostbyname_ex", blocked)
     monkeypatch.setattr(subprocess, "run", blocked)
     monkeypatch.setattr(subprocess, "Popen", blocked)
 

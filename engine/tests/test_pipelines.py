@@ -20,6 +20,9 @@ def test_shipped_pipeline_passes_check(file):
     pipe = json.loads(file.read_text(encoding="utf-8"))
     result = pipelines.check(pipe)
     assert result["ready"] is False          # nothing is installed
+    # every step that needs a model is reported, in pipeline order (export has no app)
+    expected = [s["id"] for s in pipe["steps"] if pipelines.STEP_TYPES[s["uses"]]["app"]]
+    assert [s["step"] for s in result["steps"]] == expected
     for step in result["steps"]:
         assert step["recommended"], f"no model fits step {step['step']}"
 
