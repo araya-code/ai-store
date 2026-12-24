@@ -111,13 +111,17 @@ What I saw / error text:
 3. **Pass** if it calls `get_hardware` and `generate_image` and the image appears in AI Store's outputs.
 
 ### T10: Make music on NVIDIA and Intel
-1. Sidebar → **Music Studio** → **Set up** (Stable Audio 3 Small, about 1.7 GB, plus the music engine).
+1. Home → **Make music** (or sidebar → **Music Studio**) → **Set up** (Stable Audio 3 Small, about 1.7 GB, plus the music engine).
 2. Describe: `uplifting lo-fi hip hop beat with warm piano chords`. Length 30 seconds. Click **Generate**.
 3. **Pass** if you hear real music (not silence or hiss). Write down the time. On our AMD card it took
    about 6 seconds. `/api/runtimes` should show `audiocpp` with `vulkan` (music uses Vulkan on every
    GPU for now, because audio.cpp's CUDA build may crash on CPUs without AVX-512).
 4. Please also write your **CPU model** in the report. If you see "Illegal instruction", that is the
    CPU problem; tell us.
+5. Optional, songs with singing: in Music Studio pick **ACE-Step 1.5 Turbo** (about 4.5 GB), paste a few
+   lines of lyrics (use `[verse]` and `[chorus]` lines) and generate 30 seconds. **Pass** if you hear
+   singing. The words are not always clear; try another seed if it sounds mumbled. On our AMD card a
+   30-second song took about 30 seconds.
 
 ## Found a bug that is not in a ticket?
 
