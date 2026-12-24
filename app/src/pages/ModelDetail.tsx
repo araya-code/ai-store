@@ -2,6 +2,7 @@ import { ArrowLeft, Download, ExternalLink, HardDrive, Heart, Lock, Play, Shield
 import { useState } from 'react'
 import { useApp } from '../App'
 import { api, gb, useFetch, useJob, type Job, type Model, type Variant, type Demo } from '../api'
+import { buildModelReviewUrl, openExternalUrl } from '../report'
 import { Badge, Button, Card, Cover, Field, JobBox, LicenseBadge, Modal, Stars, TierBadge, VerdictBadge, catIcon, cx, inputCls } from '../ui'
 
 export function openRoute(m: Model) {
@@ -290,7 +291,7 @@ function InstallDialog({ m, onClose, onStarted }: { m: Model; onClose: () => voi
 }
 
 function Reviews({ m }: { m: Model }) {
-  const { reloadCatalog } = useApp()
+  const { hw, reloadCatalog } = useApp()
   const { data, reload } = useFetch<Review[]>(`/api/models/${m.id}/reviews`)
   const [stars, setStars] = useState(0)
   const [text, setText] = useState('')
@@ -303,7 +304,14 @@ function Reviews({ m }: { m: Model }) {
             Your rating <Stars value={stars} onChange={setStars} size={18} />
           </div>
           <textarea className={cx(inputCls, 'h-20')} placeholder="How well did it work on your PC?" value={text} onChange={(e) => setText(e.target.value)} />
-          <div className="flex justify-end">
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="outline"
+              disabled={!stars}
+              onClick={() => void openExternalUrl(buildModelReviewUrl({ model: m, stars, review: text, hw }))}
+            >
+              <ExternalLink size={14} /> Share on GitHub
+            </Button>
             <Button
               disabled={!stars}
               onClick={async () => {
@@ -323,11 +331,20 @@ function Reviews({ m }: { m: Model }) {
         <div className="space-y-2">
           {data.map((r, i) => (
             <Card key={i} className="p-3 text-sm">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <Stars value={r.stars} size={13} />
-                <span className="text-[11px] text-muted">
-                  {r.gpu ?? 'CPU'} {r.vram_gb ? `· ${r.vram_gb} GB` : ''} {r.variant ? `· ${r.variant}` : ''} · {new Date(r.at * 1000).toLocaleDateString()}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] text-muted">
+                    {r.gpu ?? 'CPU'} {r.vram_gb ? `· ${r.vram_gb} GB` : ''} {r.variant ? `· ${r.variant}` : ''} · {new Date(r.at * 1000).toLocaleDateString()}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void openExternalUrl(buildModelReviewUrl({ model: m, stars: r.stars, review: r.text, hw }))}
+                    className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-text"
+                  >
+                    <ExternalLink size={11} /> Share on GitHub
+                  </button>
+                </div>
               </div>
               {r.text && <p className="mt-1.5 text-muted">{r.text}</p>}
             </Card>

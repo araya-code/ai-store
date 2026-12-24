@@ -3,5 +3,8 @@
   "identifier": "default",
   "description": "AI Store window. The UI talks to the local engine over HTTP, so no Tauri commands are exposed.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "remote": {
+    "urls": ["http://127.0.0.1:47860/*"]
+  },
+  "permissions": ["core:default", "opener:default"]
 }
