@@ -181,35 +181,58 @@ When an NVIDIA tester reports a problem, these are the places to look first.
 
 ## 6. Check your change
 
-```powershell
-# Engine: is the catalog valid?
-uv run --project engine python catalog/tools/build.py
+GitHub Actions runs the **Check** workflow on every push to `main` and every pull request.
+A red X means a check failed. Click **Details** beside the failed check to see which step failed and why.
 
-# UI: type check + build, and lint
+Run the same checks from the repo root in PowerShell.
+
+```powershell
+uv sync --project engine
+uv run --project engine python catalog/tools/build.py
+if (Test-Path engine/tests) {
+    uv run --project engine --group dev pytest engine/tests -q
+}
+uv run --project engine python -m compileall -q engine/src
+
 cd app
+npm ci
 npm run build
 npm run lint
-
-# The real check: run the engine, open http://127.0.0.1:47860, and click through what you changed.
+cd ..
 ```
 
-Then test the feature in the app on your own PC, and write in the pull request what GPU you tested on.
+The catalog check needs internet access to reach Hugging Face. Then test the feature in the app on
+your own PC, and write in the pull request what GPU you tested on.
 
 ## 7. Publish a new version
 
-1. Raise the version in **both** `app/src-tauri/tauri.conf.json` and `app/src-tauri/Cargo.toml`
-   (for example `0.1.1`).
-2. Build the installer:
+1. Set the same version in `engine/pyproject.toml`, `app/src-tauri/tauri.conf.json`, and
+   `app/src-tauri/Cargo.toml` (for example `0.1.1`). Commit the changes and get them into `main`.
+2. Create and push the version tag from the updated `main` commit.
    ```powershell
-   .\scripts\package.ps1
+   git tag v0.1.1
+   git push origin v0.1.1
    ```
-   or by hand: `cd app; npm run build; cd ..; uv run --project engine python catalog/tools/build.py; cd app; npx tauri build`.
-   The installer appears in `app/src-tauri/target/release/bundle/nsis/`.
-3. Install it on a clean user account or PC if you can, and check that the first launch works.
-4. Publish it (rename the file so it has no spaces):
-   ```powershell
-   gh release create v0.1.1 "AI-Store_0.1.1_x64-setup.exe" --title "AI Store v0.1.1" --notes "What changed..."
-   ```
+3. The **Release Windows installer** workflow checks the tag against all three files, builds the
+   installer, and publishes it with a SHA-256 checksum on the Releases page. Check the run in the
+   **Actions** tab. If you can, install the release on a clean user account or PC and check the first launch.
+
+### Publish by hand if the workflow is unavailable
+
+Check out the tagged commit and run these commands from the repo root.
+
+```powershell
+npm --prefix app ci
+.\scripts\package.ps1 -VersionTag v0.1.1
+$installer = 'AI-Store_0.1.1_x64-setup.exe'
+Copy-Item 'app/src-tauri/target/release/bundle/nsis/AI Store_0.1.1_x64-setup.exe' $installer
+$hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
+Set-Content -LiteralPath "$installer.sha256" -Value "$hash  $installer" -Encoding ascii
+gh release create v0.1.1 $installer "$installer.sha256" --verify-tag --generate-notes
+```
+
+If the release already exists, use
+`gh release upload v0.1.1 $installer "$installer.sha256" --clobber` to replace the files.
 
 Users then download it from the Releases page. Installing over the old version keeps their models.
 
