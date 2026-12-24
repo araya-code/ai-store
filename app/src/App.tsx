@@ -1,6 +1,6 @@
 import { AudioLines, Clapperboard, Cpu, Eraser, House, Image as ImageIcon, LayoutGrid, Library, MessageSquare, Settings as SettingsIcon, Workflow } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { api, useFetch, type Hardware, type Model, type Settings } from './api'
+import { api, useFetch, type AppUpdate, type Hardware, type Model, type Settings } from './api'
 import ChatPage from './pages/Chat'
 import HomePage from './pages/Home'
 import ImagePage from './pages/ImageStudio'
@@ -26,6 +26,8 @@ interface Ctx {
   reloadCatalog: () => void
   settings: Settings | null
   reloadSettings: () => void
+  update: AppUpdate | null
+  setUpdate: (update: AppUpdate) => void
 }
 
 const AppCtx = createContext<Ctx>(null as unknown as Ctx)
@@ -55,6 +57,14 @@ export default function App() {
   const settings = useFetch<Settings>('/api/settings')
   const [engineDown, setEngineDown] = useState(false)
   const [showWelcome, setShowWelcome] = useState(needsWelcome)
+  const [update, setUpdate] = useState<AppUpdate | null>(null)
+  const [dismissed, setDismissed] = useState(() => localStorage.getItem('dismissedUpdate'))
+
+  useEffect(() => {
+    api.checkUpdates().then((info) => setUpdate((existing) => existing ?? info)).catch(() => {
+      // Startup is silent if the engine is unavailable. Settings can retry.
+    })
+  }, [])
 
   useEffect(() => {
     const on = () => setRoute(parseHash())
@@ -74,6 +84,8 @@ export default function App() {
     reloadCatalog: catalog.reload,
     settings: settings.data,
     reloadSettings: settings.reload,
+    update,
+    setUpdate,
   }
   const hw = ctx.hw
 
@@ -162,7 +174,19 @@ export default function App() {
             </button>
           )}
         </aside>
-        <main className="scroll-thin flex-1 overflow-y-auto">{engineDown ? <EngineDown onRetry={catalog.reload} /> : page}</main>
+        <div className="flex min-w-0 flex-1 flex-col">
+          {update?.update_available && update.url && update.latest_version && update.latest_version !== dismissed && (
+            <div className="flex items-center gap-2 border-b border-line bg-accent/10 px-6 py-2 text-sm">
+              AI Store {update.latest_version} is available —
+              <a className="font-medium underline" href={update.url} target="_blank" rel="noreferrer">Download</a>
+              <button className="ml-auto text-xs text-muted hover:text-text" onClick={() => {
+                setDismissed(update.latest_version)
+                localStorage.setItem('dismissedUpdate', update.latest_version!)
+              }}>Dismiss</button>
+            </div>
+          )}
+          <main className="scroll-thin flex-1 overflow-y-auto">{engineDown ? <EngineDown onRetry={catalog.reload} /> : page}</main>
+        </div>
       </div>
       {settings.data && !settings.data.accepted_disclaimer && <Disclaimer onAccept={settings.reload} />}
       {showWelcome && settings.data?.accepted_disclaimer && <Welcome onDone={() => setShowWelcome(false)} />}

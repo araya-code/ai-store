@@ -8,15 +8,70 @@ its runtime and app template already exist.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any
 
 from . import hardware, paths, state
 
 _catalog: dict[str, Any] | None = None
+REMOTE_BASE = "https://raw.githubusercontent.com/araya-code/ai-store/main/catalog"
+# Keep in sync with openRoute in ModelDetail.tsx.
+_APPS = {"chat", "image", "video", "voice-clone", "image-tool", "image-edit", "speak", "transcribe"}
+
+
+def filter_remote(data: dict[str, Any]) -> list[str]:
+    """Validate before saving and again on startup, filtering incompatible entries in place."""
+    from . import pipelines, runtimes
+
+    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ("models", "pipelines")):
+        raise ValueError("Expected models and pipelines lists")
+    # Python's decoder accepts NaN and Infinity, which cannot be served as JSON.
+    json.dumps(data, allow_nan=False, ensure_ascii=False).encode("utf-8")
+    kept, dropped = [], []
+    for m in data["models"]:
+        if (not isinstance(m, dict) or not isinstance(m.get("variants"), list)
+                or not all(isinstance(m.get(k), str) and m[k] for k in ("id", "name"))):
+            raise ValueError("Each model needs an id, name and variants list")
+        if m.get("runtime") not in runtimes.RUNTIME_FOR or m.get("app") not in _APPS:
+            dropped.append(m["id"])
+            continue
+        for v in m["variants"]:
+            if not isinstance(v, dict) or not isinstance(v.get("id"), str) or not isinstance(v.get("tier", ""), str):
+                raise ValueError(f"Invalid variant for {m['id']}")
+            for field in ("vram_gb", "ram_gb"):
+                float(v.get(field) or 0)
+        kept.append(m)
+    data["models"] = kept
+    data["pipelines"] = [
+        p for p in data["pipelines"]
+        if isinstance(p, dict) and isinstance(p.get("id"), str) and isinstance(p.get("steps"), list)
+        and all(isinstance(s, dict) and s.get("uses") in pipelines.STEP_TYPES for s in p["steps"])
+    ]
+    return dropped
+
+
+def _media_urls(value: Any) -> Any:
+    if isinstance(value, list):
+        return [_media_urls(item) for item in value]
+    if isinstance(value, dict):
+        return {k: _media_urls(v) for k, v in value.items()}
+    if isinstance(value, str) and value.startswith("/catalog-media/"):
+        relative = value.removeprefix("/catalog-media/")
+        if not (paths.CATALOG_DIR / "media" / relative).is_file():
+            return f"{REMOTE_BASE}/media/{relative}"
+    return value
 
 
 def _load_raw() -> dict[str, Any]:
+    try:
+        remote = json.loads((paths.STATE / "catalog-remote.json").read_text(encoding="utf-8"))
+        filter_remote(remote)
+        for model in remote["models"]:
+            if "media" in model:
+                model["media"] = _media_urls(model["media"])
+        return remote
+    except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+        pass
+
     built = paths.CATALOG_DIR / "dist" / "catalog.json"
     if built.exists():
         return json.loads(built.read_text(encoding="utf-8"))

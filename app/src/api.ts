@@ -133,7 +133,27 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
   return r.json()
 }
 
+export interface AppUpdate {
+  current_version: string | null
+  latest_version: string | null
+  update_available: boolean
+  url: string | null
+  notes: string
+  checked_at: number
+  error?: string
+}
+
+interface CatalogUpdate {
+  models_before: number
+  models_after: number
+  added: string[]
+  dropped: string[]
+}
+
 export const api = {
+  checkUpdates: (force = false) => req<AppUpdate>('GET', force ? '/api/updates?force=true' : '/api/updates'),
+  updateCatalog: () => req<CatalogUpdate>('POST', '/api/catalog/update'),
+  resetCatalog: () => req<{ ok: boolean }>('POST', '/api/catalog/reset'),
   get: <T,>(p: string) => req<T>('GET', p),
   post: <T,>(p: string, b?: unknown) => req<T>('POST', p, b ?? {}),
   del: <T,>(p: string) => req<T>('DELETE', p),

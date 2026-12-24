@@ -486,7 +486,7 @@ def export(req: ExportReq) -> dict[str, Any]:
 import importlib  # noqa: E402
 import logging  # noqa: E402
 
-FEATURES = ("voiceclone", "dub", "imagetools", "imageedit")
+FEATURES = ("voiceclone", "dub", "imagetools", "imageedit", "updates")
 for _name in FEATURES:
     try:
         _mod = importlib.import_module(f"{__package__}.{_name}")
