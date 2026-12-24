@@ -156,6 +156,16 @@ Working now (tested on an AMD RX 9060 XT 16 GB with Vulkan):
   answers). Regenerate them with the engine running:
   `uv run --project engine python catalog/tools/make_demos.py --all-installed`, then run `build.py`.
 - MCP server, and export of results into Unity, Godot or Blender projects.
+- Updates: AI Store tells you when a new version is on GitHub, and Settings → Updates can download
+  the newest model list without reinstalling the app (models the app cannot run yet show
+  "Needs a newer AI Store").
+- One-click problem reports: a failed job has a "Report this problem" button that opens a GitHub
+  issue already filled in with your GPU, app version and the error. Model reviews can be shared on
+  GitHub from the model page.
+- Safety nets: leftover model servers from a crash are stopped when the engine starts, and big
+  image models check free memory before they start instead of crashing.
+- Every push is checked on GitHub (catalog, engine tests, UI build), and pushing a version tag
+  builds and publishes the installer automatically (see the developer guide).
 
 GPUs: one app for all PCs. NVIDIA cards get CUDA builds automatically (llama.cpp CUDA 13 needs
 driver 580+ and an RTX 20-series or newer; older cards or drivers fall back to Vulkan
@@ -165,6 +175,6 @@ Next, per the plan in `reports/`:
 
 - A PyTorch / ComfyUI runtime for music (ACE-Step), heavier video, lip-sync and 3D.
 - Multilingual voice cloning and an audible/inaudible watermark.
-- Shared community reviews through GitHub Discussions.
-- A signed remote catalog and auto-update; a code-signed installer.
+- Show shared GitHub reviews inside the app.
+- Signed model lists, one-click app updates and a code-signed installer.
 - Testing on real NVIDIA hardware (the CUDA path is implemented but not yet run on an NVIDIA card).
