@@ -20,6 +20,17 @@ launch the app installs its own Python engine into `%LOCALAPPDATA%\AIStore\engin
 15 seconds plus download time), then opens. Nothing else to install. If setup is interrupted, the
 next launch repairs it. Behind a company proxy, set `HTTPS_PROXY`.
 
+## Help test it (NVIDIA, Intel, no GPU)
+
+AI Store has only been tested on one AMD PC so far. If you have an NVIDIA card, an Intel GPU or a PC
+without a GPU, please pick an open [testing ticket](https://github.com/araya-code/ai-store/issues?q=is%3Aopen+label%3Aneeds-testing)
+and follow the steps in the [testing guide](docs/TESTING.md). It takes 10–30 minutes.
+
+## Change or extend it
+
+The [developer guide](docs/DEVELOPER_GUIDE.md) explains how the app is built and how to add a model,
+a task, a feature or a pipeline, and how to publish a new version.
+
 ## Run it (developers)
 
 Requirements: Windows 11, [uv](https://docs.astral.sh/uv/), Node 20+, and Rust (only for the desktop window).

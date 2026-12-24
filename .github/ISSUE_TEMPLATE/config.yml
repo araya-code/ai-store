@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to test AI Store
+    url: https://github.com/araya-code/ai-store/blob/main/docs/TESTING.md
+    about: Step-by-step tests for NVIDIA, Intel and CPU-only PCs

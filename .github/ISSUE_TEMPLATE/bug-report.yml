@@ -1,0 +1,18 @@
+name: Bug report
+description: Something does not work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What happened?", description: "What you clicked, what you expected, what you got" }
+    validations: { required: true }
+  - type: input
+    id: gpu
+    attributes: { label: "GPU, VRAM, RAM and Windows version", placeholder: "RTX 4070 12 GB, 32 GB RAM, Windows 11" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "AI Store version", placeholder: "0.1.0" }
+  - type: textarea
+    id: logs
+    attributes: { label: "Error text and logs", description: "The red error message. If the first launch failed: %LOCALAPPDATA%\\AIStore\\bootstrap.log. Chat problems: %LOCALAPPDATA%\\AIStore\\state\\llama-*.log" }

@@ -40,7 +40,9 @@
       "--flow-shift",
       "3",
       "--offload-to-cpu",
-      "--vae-tiling"
+      "--vae-tiling",
+      "--max-vram",
+      "-2"
     ],
     "defaults": {
       "steps": 20,

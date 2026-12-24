@@ -1,0 +1,27 @@
+name: Test report
+description: Report the result of testing AI Store on your PC (see docs/TESTING.md)
+title: "[Test] T?: <your GPU>"
+labels: ["test-report"]
+body:
+  - type: input
+    id: test
+    attributes: { label: "Test ID", description: "From docs/TESTING.md, e.g. T1", placeholder: "T1" }
+    validations: { required: true }
+  - type: input
+    id: gpu
+    attributes: { label: "GPU, VRAM and driver", placeholder: "RTX 3060 12 GB, driver 581.15" }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: "Result", options: ["PASS", "PARTIAL", "FAIL"] }
+    validations: { required: true }
+  - type: input
+    id: time
+    attributes: { label: "Time taken (for generation tests)", placeholder: "image: 6 s" }
+  - type: textarea
+    id: hardware
+    attributes: { label: "What http://127.0.0.1:47860/api/hardware shows", render: json }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "What you saw, error text, logs", description: "Paste the red error message, and http://127.0.0.1:47860/api/jobs if something failed" }
