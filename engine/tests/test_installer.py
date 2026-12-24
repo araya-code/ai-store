@@ -43,7 +43,7 @@ def test_resume_needs_only_the_missing_bytes(fake_install):
     # 10 GB model, 7 already here: 3 GB more + 2 GB margin fits in 5.5 GB
     assert fake_install(downloaded=7, free=5.5) == ["w.gguf"]
     record = state.installed.load()["big"]
-    assert record["files"]["model"] == str(paths.MODELS / "big" / "v" / "model" / "w.gguf")
+    assert record["files"]["model"] == str(paths.MODELS.resolve() / "big" / "v" / "model" / "w.gguf")
     assert record["sources"] == [{"repo": "org/repo", "revision": "abc"}]
 
 

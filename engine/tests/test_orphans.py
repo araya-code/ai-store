@@ -28,7 +28,7 @@ class FakeParent:
 
 @pytest.fixture
 def procs(monkeypatch):
-    rt = str(paths.RUNTIMES / "llamacpp" / "vulkan")
+    rt = str(paths.RUNTIMES.resolve() / "llamacpp" / "vulkan")  # psutil reports real (long) paths
     ps = {
         "orphan": FakeProc(1, "llama-server.exe", rt + "\\llama-server.exe", ppid=900),
         "owned": FakeProc(2, "sd-cli.exe", rt + "\\sd-cli.exe", ppid=901),
