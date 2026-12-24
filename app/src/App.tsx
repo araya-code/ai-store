@@ -64,11 +64,25 @@ export default function App() {
 
   useEffect(() => {
     const delays = [1000, 2000, 4000, 8000]
+    const ERROR_RETRY_MS = 5 * 60_000
+    const MAX_ERROR_RETRIES = 12
+    const OK_RECHECK_MS = 6 * 60 * 60_000
     let cancelled = false
     let timer: ReturnType<typeof setTimeout>
+    let errorRetries = 0
     function check(attempt: number) {
       api.checkUpdates().then((info) => {
-        if (!cancelled) setUpdate((existing) => existing ?? info)
+        if (cancelled) return
+        if (info.error) {
+          if (errorRetries < MAX_ERROR_RETRIES) {
+            errorRetries++
+            timer = setTimeout(() => check(0), ERROR_RETRY_MS)
+          }
+          return
+        }
+        errorRetries = 0
+        setUpdate(info)
+        timer = setTimeout(() => check(0), OK_RECHECK_MS)
       }).catch(() => {
         if (!cancelled && attempt < delays.length) timer = setTimeout(() => check(attempt + 1), delays[attempt])
       })
