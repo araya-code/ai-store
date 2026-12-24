@@ -56,7 +56,7 @@ What I saw / error text:
 | T7 | Pipelines "Game asset pack" and "Photo makeover" | 8 GB+ VRAM |
 | T8 | Intel Arc or integrated GPU (Vulkan), and PCs with no GPU (CPU) | Intel GPU or no GPU |
 | T9 | MCP: use AI Store from Claude Desktop or another AI app | anyone |
-| T10 | Make music on NVIDIA (audio.cpp CUDA build) | NVIDIA with 4 GB+ VRAM |
+| T10 | Make music on NVIDIA and Intel (audio.cpp Vulkan build) | any GPU with 4 GB+ VRAM |
 
 ### T1: Chat on NVIDIA
 1. Home → **Chat & write** → **Set up**. Accept the permission box.
@@ -110,11 +110,14 @@ What I saw / error text:
 2. Ask it: "Use AI Store to tell me my hardware tier, then generate an image of a cat."
 3. **Pass** if it calls `get_hardware` and `generate_image` and the image appears in AI Store's outputs.
 
-### T10: Make music on NVIDIA
+### T10: Make music on NVIDIA and Intel
 1. Sidebar → **Music Studio** → **Set up** (Stable Audio 3 Small, about 1.7 GB, plus the music engine).
 2. Describe: `uplifting lo-fi hip hop beat with warm piano chords`. Length 30 seconds. Click **Generate**.
 3. **Pass** if you hear real music (not silence or hiss). Write down the time. On our AMD card it took
-   about 6 seconds. `/api/runtimes` should show `audiocpp` with `cuda`.
+   about 6 seconds. `/api/runtimes` should show `audiocpp` with `vulkan` (music uses Vulkan on every
+   GPU for now, because audio.cpp's CUDA build may crash on CPUs without AVX-512).
+4. Please also write your **CPU model** in the report. If you see "Illegal instruction", that is the
+   CPU problem; tell us.
 
 ## Found a bug that is not in a ticket?
 
