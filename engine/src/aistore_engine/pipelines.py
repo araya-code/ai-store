@@ -282,8 +282,8 @@ def _repair(pipe: dict[str, Any]) -> dict[str, Any]:
         step["id"] = new
 
     def remap(v: str) -> str:
-        v = re.sub(r"\{\{\s*steps\.([^.\s}]+)\.", lambda m: "{{steps.%s." % step_map.get(m.group(1), clean(m.group(1))), v)
-        return re.sub(r"\{\{\s*inputs\.([^.\s}]+)\s*\}\}",
+        v = re.sub(r"\{\{\s*steps\.([^.}]+?)\s*\.", lambda m: "{{steps.%s." % step_map.get(m.group(1), clean(m.group(1))), v)
+        return re.sub(r"\{\{\s*inputs\.([^.}]+?)\s*\}\}",
                       lambda m: "{{inputs.%s}}" % in_map.get(m.group(1), clean(m.group(1))), v)
 
     if any(s["uses"] == "clone-voice" for s in steps):

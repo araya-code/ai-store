@@ -192,7 +192,6 @@ def test_repair_cleans_ids_and_updates_references():
     assert p["inputs"] == [{"id": "my_topic", "type": "text", "label": "my_topic"}]
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: _repair does not remap references to ids that contain spaces")
 def test_repair_updates_references_to_ids_with_spaces():
     p = repair([{"id": "a", "uses": "llm", "with": {"prompt": "About {{inputs.my topic}}"}}],
                [{"id": "my topic", "type": "text"}])

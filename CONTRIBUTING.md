@@ -44,9 +44,12 @@ You do not need to be an expert. Testing on your PC is just as useful as writing
    cd app
    npm run build
    npm run lint
+   cd ..
+
+   # Engine tests (no GPU or internet needed, about 10 seconds)
+   uv run --project engine --group dev pytest engine/tests -q
    ```
-   There are no automated engine tests yet. Please also run the app and click through what you
-   changed.
+   Please also run the app and click through what you changed.
 6. **Open a pull request.** Fill in the template: say what you changed, why, what you tested, and
    on which GPU.
 
