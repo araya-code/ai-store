@@ -46,7 +46,7 @@ def _model_path(model_id: str, *parts: str) -> Path:
     if not catalog.safe_id(model_id):
         raise RuntimeError(f"Unsafe model directory for {model_id!r}")
     try:
-        root = paths.MODELS.parent.resolve() / paths.MODELS.name
+        root = paths.MODELS.resolve()  # the models folder itself may be a junction to another drive
         base = root / model_id
         resolved = base.resolve()
         target = base.joinpath(*parts).resolve()

@@ -30,7 +30,9 @@ _FILE_FLAGS = {
     "sdcpp": {"-m", "--model", "--diffusion-model", "--vae", "--llm", "--llm_vision",
               "--t5xxl", "--clip_l", "--clip_g"},
     "speech": set(),
+    "audiocpp": {"--model"},
 }
+MUSIC_FAMILIES = {"ace_step", "stable_audio"}  # audio.cpp model families AI Store knows how to drive
 # Only pass known tuning options to native tools. Some other options can open paths or URLs.
 _SD_FLAGS = {"--offload-to-cpu", "--vae-tiling", "--diffusion-fa"}
 _SD_NUMBERS = {"--cfg-scale", "--flow-shift", "--max-vram"}
@@ -116,6 +118,8 @@ def _valid_args(args: Any, runtime: str) -> bool:
 
 def _valid_run(run: Any, runtime: str) -> bool:
     if not isinstance(run, dict) or not _valid_args(run.get("args", []), runtime):
+        return False
+    if runtime == "audiocpp" and run.get("family") not in MUSIC_FAMILIES:
         return False
     defaults = run.get("defaults", {})
     if not isinstance(defaults, dict) or not all(
@@ -386,12 +390,29 @@ def _bundled_manifest(model_id: str, record: dict[str, Any],
                  if m["id"] == model_id and _matches_install(m, record)), None)
 
 
+def _file_key(model: dict[str, Any], variant_id: str | None) -> list[tuple[str, str]] | None:
+    v = find_variant(model, variant_id)
+    if v is None:
+        return None
+    return sorted((str(f.get("role")), json.dumps([f.get("repo"), f.get("path"), f.get("include")], sort_keys=True))
+                  for f in v.get("files", []))
+
+
 def installed_manifest(model_id: str, record: dict[str, Any]) -> dict[str, Any] | None:
-    if "manifest" in record:
-        return record["manifest"]
+    """How to run an installed model.
+
+    The current catalog entry wins while it still describes the files on disk (same runtime,
+    variant and files), so fixes such as better run settings reach installed models. If the
+    entry changed its files, was removed, or needs a newer app, the manifest saved at install
+    time keeps the model working.
+    """
     current = get_current(model_id)
-    if current and _matches_install(current, record):
+    stored = record.get("manifest")
+    if (current and not current.get("needs_newer_app") and _matches_install(current, record)
+            and (stored is None or _file_key(current, record.get("variant")) == _file_key(stored, record.get("variant")))):
         return current
+    if stored is not None:
+        return stored
     # A catalog downloaded by an older app may already have removed this variant.
     return _bundled_manifest(model_id, record, _load_bundled()) or current
 

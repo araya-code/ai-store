@@ -33,12 +33,14 @@ def models() -> list[dict]:
             continue
         level = hardware.verdict(variant, hw, model.get("cpu_ok", False))["level"]
         rank = (["great", "ok", "slow", "no"].index(level), -model["quality"], mid)
-        ranked.append((rank, {"id": mid, "name": model["name"], "lyrics": model["run"]["family"] == "ace_step"}))
+        ranked.append((rank, {"id": mid, "name": model["name"], "lyrics": (model.get("run") or {}).get("family") == "ace_step"}))
     return [item for _, item in sorted(ranked)]
 
 
 def _command(model, rec, prompt, lyrics, seconds, seed, out: Path) -> list[str]:
-    family = model["run"]["family"]
+    family = (model.get("run") or {}).get("family")
+    if family not in ("ace_step", "stable_audio"):
+        raise RuntimeError(f"{model.get('name', 'This model')} is not a music model this version of AI Store can run.")
     backend = runtimes.native_backend("audiocpp", rec["backend"])
     files = backends._file_args(model, rec)
     if "--model" not in files:
@@ -60,7 +62,7 @@ async def generate(mid, prompt, lyrics, seconds, seed, job, p0=0.0, p1=1.0) -> d
     seconds = max(5, min(240, seconds))
     out = backends._out_path("audio", "wav", prompt)
     note = ""
-    if lyrics and model["run"]["family"] != "ace_step":
+    if lyrics and (model.get("run") or {}).get("family") != "ace_step":
         note = "This model makes instrumentals only. Lyrics were ignored."
         job.log(note)
         lyrics = ""
