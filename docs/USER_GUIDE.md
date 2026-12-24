@@ -84,6 +84,21 @@ The same **Chat** screen is used by **Write code**, **Translate**, and **Read im
 4. Click **Make video**. Clips take a few minutes; you can keep using the app meanwhile.
 5. Watch the result, or find earlier clips under **Recent videos**.
 
+### Make music
+
+1. Open **Music Studio** in the sidebar. If no music model is installed yet, click **Set up** first.
+2. In **Describe your music**, write a genre, a mood and instruments, for example
+   *Mellow jazz trio, brushed drums and warm upright bass*.
+3. Song models such as ACE-Step also show a **Lyrics** box. Write your own words, with
+   `[Verse]` and `[Chorus]` on their own lines, or leave it empty for an instrumental.
+   Stable Audio makes instrumentals only and works best with English descriptions.
+4. Move the **Length** slider, then click **Generate**. A 30-second instrumental takes a few seconds
+   on a good graphics card; full songs take longer.
+5. Play the result or download the `.wav` file.
+
+Stable Audio's license is free for personal use and for businesses earning less than USD 1 million a
+year; if you publish its music, credit it with "Powered by Stability AI".
+
 ### Text to voice
 
 1. On **Home**, click **Text to voice** → **Voice Studio → Text → speech**.

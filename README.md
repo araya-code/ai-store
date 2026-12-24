@@ -80,6 +80,7 @@ Tools: `get_hardware`, `search_models`, `model_details`, `install_model`, `setup
 | Detect GPU, VRAM and backend | [llmfit](https://github.com/AlexsJones/llmfit) | MIT |
 | Chat, code, vision, translation models | [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` (its built-in web chat UI is embedded) | MIT |
 | Images and video | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | MIT |
+| Music | [audio.cpp](https://github.com/0xShug0/audio.cpp) | Apache-2.0 |
 | Speech to text / text to speech | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Apache-2.0 / MIT |
 | Python environments | [uv](https://github.com/astral-sh/uv) | Apache-2.0 / MIT |
 | Downloads from Hugging Face | [huggingface_hub](https://github.com/huggingface/huggingface_hub) | Apache-2.0 |
@@ -140,6 +141,8 @@ Working now (tested on an AMD RX 9060 XT 16 GB with Vulkan):
 - Image Tools: background removal (BiRefNet lite, MIT), depth maps with a 16-bit PNG for game
   engines (Depth Anything V2 small, Apache-2.0) and 4x upscaling (Real-ESRGAN general x4v3,
   BSD-3). All run on the CPU in seconds.
+- Music Studio: instrumental music from a short description with Stable Audio 3 Small through
+  [audio.cpp](https://github.com/0xShug0/audio.cpp) (30 s of music in about 6 s on a 16 GB card).
 - Image Studio → "Edit a photo": change a picture with an instruction (Qwen-Image-Edit 2511
   through stable-diffusion.cpp, 18.6 GB download, High tier; about 6 minutes per edit on a 16 GB card).
 - Read images & documents: PaddleOCR-VL 1.8 in Chat (attach a photo); reads receipts and scans.
