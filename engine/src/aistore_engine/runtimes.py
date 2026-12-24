@@ -49,6 +49,21 @@ NATIVE: dict[str, dict[str, Any]] = {
             },
         },
     },
+    "audiocpp": {
+        "label": "audio.cpp",
+        "repo": "0xShug0/audio.cpp",
+        "license": "Apache-2.0",
+        "exe": "audiocpp_cli",
+        "pinned": {"tag": "v0.9.9", "win32": {
+            "cuda": ["audio-v0.9.9-bin-windows-x64-cuda12.4.zip", "audio-v0.9.9-cudart-windows-x64-cuda12.4.zip"],
+            "vulkan": ["audio-v0.9.9-bin-windows-x64-vulkan.zip"],
+            "cpu": ["audio-v0.9.9-bin-windows-x64-cpu-portable.zip"]}},
+        "assets": {"win32": {
+            "cuda": [r"^audio-v.*-bin-windows-x64-cuda12\.4\.zip$", r"^audio-v.*-cudart-windows-x64-cuda12\.4\.zip$"],
+            "vulkan": [r"^audio-v.*-bin-windows-x64-vulkan\.zip$"],
+            "cpu": [r"^audio-v.*-bin-windows-x64-cpu-portable\.zip$"],
+        }},
+    },
     "sdcpp": {
         "label": "stable-diffusion.cpp",
         "repo": "leejet/stable-diffusion.cpp",
@@ -79,7 +94,7 @@ RECIPES: dict[str, dict[str, Any]] = {
     },
 }
 
-RUNTIME_FOR = {"llamacpp": "native", "sdcpp": "native", "speech": "recipe"}
+RUNTIME_FOR = {"llamacpp": "native", "sdcpp": "native", "audiocpp": "native", "speech": "recipe"}
 
 
 def _exe(name: str) -> str:
@@ -100,12 +115,12 @@ def native_dir(name: str, backend: str) -> Path:
 def native_backend(name: str, backend: str) -> str:
     """Use the requested backend if a build exists for it (and the driver supports it), else Vulkan/CPU."""
     plat = NATIVE[name]["assets"].get(sys.platform, {})
-    if backend == "cuda" and name == "llamacpp":
+    if backend == "cuda" and name in ("llamacpp", "audiocpp"):
         from . import hardware
 
         nv = hardware.detect().get("nvidia")
-        if nv and not nv.get("cuda13_ok"):
-            backend = "vulkan"  # older NVIDIA card/driver: llama.cpp's CUDA 13 build won't load
+        if nv and not nv.get("cuda13_ok" if name == "llamacpp" else "cuda12_ok"):
+            backend = "vulkan"
     if backend in plat:
         return backend
     return "vulkan" if "vulkan" in plat and backend != "cpu" else "cpu"

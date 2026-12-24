@@ -1,17 +1,17 @@
 {
  "version": "2026.12.24",
- "built": "2026-12-24T21:33:23",
+ "built": "2026-12-24T22:45:47",
  "models": [
   {
    "id": "ace-step-1.5",
-   "name": "ACE-Step 1.5",
+   "name": "ACE-Step 1.5 Turbo",
    "publisher": "ACE Studio",
    "category": "music",
    "app": "music",
-   "runtime": "python",
+   "runtime": "audiocpp",
    "available": false,
-   "summary": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
-   "description": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+   "summary": "Turn a style description and your own lyrics into a song.",
+   "description": "Describe the instruments, mood and singing style. Add lyrics with verse and chorus labels, or leave them blank for an instrumental. Longer songs need more memory.",
    "tags": [
     "music",
     "songs",
@@ -21,35 +21,56 @@
     "id": "mit",
     "commercial": "yes"
    },
-   "homepage": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+   "homepage": "https://huggingface.co/ACE-Step/Ace-Step1.5",
    "status": "P",
-   "cpu_ok": false,
+   "cpu_ok": true,
    "quality": 6,
    "gated": false,
    "io": {
-    "in": [],
-    "out": []
+    "in": [
+     "text"
+    ],
+    "out": [
+     "audio"
+    ]
    },
    "variants": [
     {
-     "id": "default",
-     "label": "Default",
-     "tier": "eco",
-     "vram_gb": 4,
+     "id": "q8",
+     "label": "Q8",
+     "tier": "balanced",
+     "vram_gb": 8,
      "ram_gb": 16,
      "files": [
       {
        "role": "model",
-       "repo": "ACE-Music/Ace-Step1.5",
-       "include": [
-        "*"
-       ]
+       "repo": "audio-cpp/audio.cpp-gguf",
+       "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-q8_0.gguf",
+       "arg": "--model"
+      }
+     ]
+    },
+    {
+     "id": "bf16",
+     "label": "BF16",
+     "tier": "high",
+     "vram_gb": 14,
+     "ram_gb": 24,
+     "files": [
+      {
+       "role": "model",
+       "repo": "audio-cpp/audio.cpp-gguf",
+       "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-bf16.gguf",
+       "arg": "--model"
       }
      ]
     }
    ],
    "media": {
     "images": []
+   },
+   "run": {
+    "family": "ace_step"
    },
    "stats": {
     "likes": 1031,
@@ -267,7 +288,7 @@
     ]
    },
    "stats": {
-    "likes": 97,
+    "likes": 98,
     "downloads": 47107,
     "updated": "2024-07-08"
    }
@@ -329,7 +350,7 @@
     "images": []
    },
    "stats": {
-    "likes": 709,
+    "likes": 710,
     "downloads": 166541,
     "updated": "2026-11-24"
    }
@@ -699,7 +720,7 @@
     ]
    },
    "stats": {
-    "likes": 1409,
+    "likes": 1410,
     "downloads": 127919,
     "updated": "2026-11-19"
    }
@@ -2284,7 +2305,7 @@
     ]
    },
    "stats": {
-    "likes": 7589,
+    "likes": 7590,
     "downloads": 13705166,
     "updated": "2025-04-10"
    }
@@ -2779,7 +2800,7 @@
     "images": []
    },
    "stats": {
-    "likes": 6397,
+    "likes": 6400,
     "downloads": 4931286,
     "updated": "2025-09-29"
    }
@@ -2942,7 +2963,7 @@
     "images": []
    },
    "stats": {
-    "likes": 204,
+    "likes": 205,
     "downloads": 224828,
     "updated": "2024-11-12"
    }
@@ -3296,7 +3317,7 @@
     "images": []
    },
    "stats": {
-    "likes": 1409,
+    "likes": 1412,
     "downloads": 3461979,
     "updated": "2026-03-02"
    }
@@ -3458,7 +3479,7 @@
     "images": []
    },
    "stats": {
-    "likes": 21612,
+    "likes": 21614,
     "downloads": 3235641,
     "updated": "2026-11-07"
    }
@@ -3756,9 +3777,85 @@
     "images": []
    },
    "stats": {
-    "likes": 1106,
+    "likes": 1107,
     "downloads": 178035,
     "updated": "2026-12-15"
+   }
+  },
+  {
+   "id": "stable-audio-3-small-music",
+   "name": "Stable Audio 3 Small Music",
+   "publisher": "Stability AI",
+   "category": "music",
+   "app": "music",
+   "runtime": "audiocpp",
+   "available": false,
+   "summary": "Make instrumental tracks from a short English description.",
+   "description": "Describe a mood, tempo and instruments in English for a backing track or a short theme. This compact model makes instrumentals only. Powered by Stability AI.",
+   "tags": [
+    "music",
+    "instrumental"
+   ],
+   "license": {
+    "id": "stability-ai-community",
+    "commercial": "conditional",
+    "note": "Free commercial use below USD 1 million in annual revenue. Include \"Powered by Stability AI\". Gemma terms apply to the text encoder."
+   },
+   "homepage": "https://huggingface.co/stabilityai/stable-audio-3-small-music",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 5,
+   "gated": true,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "audio"
+    ]
+   },
+   "variants": [
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "eco",
+     "vram_gb": 3,
+     "ram_gb": 8,
+     "files": [
+      {
+       "role": "model",
+       "repo": "audio-cpp/audio.cpp-gguf",
+       "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-q8_0.gguf",
+       "arg": "--model"
+      }
+     ]
+    },
+    {
+     "id": "f16",
+     "label": "F16",
+     "tier": "balanced",
+     "vram_gb": 4,
+     "ram_gb": 8,
+     "files": [
+      {
+       "role": "model",
+       "repo": "audio-cpp/audio.cpp-gguf",
+       "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-f16.gguf",
+       "arg": "--model"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "run": {
+    "family": "stable_audio"
+   },
+   "stats": {
+    "likes": 321,
+    "downloads": 24431,
+    "updated": "2026-10-06"
    }
   },
   {
@@ -4250,7 +4347,7 @@
    },
    "gated": false,
    "stats": {
-    "likes": 1302,
+    "likes": 1303,
     "downloads": 23312,
     "updated": "2025-08-07"
    }
@@ -5492,6 +5589,64 @@
     }
    ],
    "output": "image"
+  },
+  {
+   "id": "song-from-idea",
+   "name": "Song from an idea",
+   "category": "music",
+   "description": "Write lyrics and choose a sound for a 30-second song. Instrumental models use only the style description.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "Song idea",
+     "default": "The last train home after a summer festival"
+    }
+   ],
+   "steps": [
+    {
+     "id": "style",
+     "uses": "llm",
+     "label": "Choose a sound",
+     "model": {
+      "app": "chat"
+     },
+     "with": {
+      "system": "Return only one short English music prompt describing genre, instruments, tempo and mood.",
+      "prompt": "{{inputs.idea}}"
+     }
+    },
+    {
+     "id": "lyrics",
+     "uses": "llm",
+     "label": "Write lyrics",
+     "model": {
+      "app": "chat"
+     },
+     "with": {
+      "system": "Write an original four-line verse and two-line chorus for a 30-second song. Return only lyrics.",
+      "prompt": "{{inputs.idea}}. Style: {{steps.style.text}}"
+     }
+    },
+    {
+     "id": "song",
+     "uses": "music",
+     "label": "Make music",
+     "model": {
+      "app": "music",
+      "prefer": [
+       "ace-step-1.5"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.style.text}}",
+      "lyrics": "{{steps.lyrics.text}}",
+      "seconds": "30"
+     }
+    }
+   ],
+   "output": "song"
   },
   {
    "id": "story-audiobook",

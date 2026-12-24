@@ -6,6 +6,7 @@ import { Badge, Button, Card, JobBox, LicenseBadge, Modal, VerdictBadge } from '
 
 const APP_NAME: Record<string, string> = {
   chat: 'Chat & writing',
+  music: 'Music',
   image: 'Images',
   video: 'Video',
   speak: 'Text to voice',

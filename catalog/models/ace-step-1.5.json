@@ -1,13 +1,13 @@
 {
   "id": "ace-step-1.5",
-  "name": "ACE-Step 1.5",
+  "name": "ACE-Step 1.5 Turbo",
   "publisher": "ACE Studio",
   "category": "music",
   "app": "music",
-  "runtime": "python",
+  "runtime": "audiocpp",
   "available": false,
-  "summary": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
-  "description": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+  "summary": "Turn a style description and your own lyrics into a song.",
+  "description": "Describe the instruments, mood and singing style. Add lyrics with verse and chorus labels, or leave them blank for an instrumental. Longer songs need more memory.",
   "tags": [
     "music",
     "songs",
@@ -17,34 +17,55 @@
     "id": "mit",
     "commercial": "yes"
   },
-  "homepage": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+  "homepage": "https://huggingface.co/ACE-Step/Ace-Step1.5",
   "status": "P",
-  "cpu_ok": false,
+  "cpu_ok": true,
   "quality": 6,
   "gated": false,
   "io": {
-    "in": [],
-    "out": []
+    "in": [
+      "text"
+    ],
+    "out": [
+      "audio"
+    ]
   },
   "variants": [
     {
-      "id": "default",
-      "label": "Default",
-      "tier": "eco",
-      "vram_gb": 4,
+      "id": "q8",
+      "label": "Q8",
+      "tier": "balanced",
+      "vram_gb": 8,
       "ram_gb": 16,
       "files": [
         {
           "role": "model",
-          "repo": "ACE-Music/Ace-Step1.5",
-          "include": [
-            "*"
-          ]
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-q8_0.gguf",
+          "arg": "--model"
+        }
+      ]
+    },
+    {
+      "id": "bf16",
+      "label": "BF16",
+      "tier": "high",
+      "vram_gb": 14,
+      "ram_gb": 24,
+      "files": [
+        {
+          "role": "model",
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-bf16.gguf",
+          "arg": "--model"
         }
       ]
     }
   ],
   "media": {
     "images": []
+  },
+  "run": {
+    "family": "ace_step"
   }
 }
