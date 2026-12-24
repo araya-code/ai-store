@@ -84,7 +84,12 @@ export default function App() {
         setUpdate(info)
         timer = setTimeout(() => check(0), OK_RECHECK_MS)
       }).catch(() => {
-        if (!cancelled && attempt < delays.length) timer = setTimeout(() => check(attempt + 1), delays[attempt])
+        if (cancelled) return
+        if (attempt < delays.length) timer = setTimeout(() => check(attempt + 1), delays[attempt])
+        else if (errorRetries < MAX_ERROR_RETRIES) {
+          errorRetries++
+          timer = setTimeout(() => check(0), ERROR_RETRY_MS)
+        }
       })
     }
     check(0)
