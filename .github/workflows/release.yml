@@ -12,10 +12,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v7
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
           cache-dependency-path: app/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
@@ -28,6 +30,11 @@ jobs:
       - name: Install UI dependencies
         working-directory: app
         run: npm ci
+      - name: Engine tests
+        run: uv run --project engine --group dev pytest engine/tests -q
+      - name: UI lint
+        working-directory: app
+        run: npm run lint
       - name: Verify the tag and build the installer
         run: ./scripts/package.ps1 -VersionTag $env:GITHUB_REF_NAME
       - name: Prepare release files
@@ -49,6 +56,9 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag $installer "$installer.sha256" --clobber
           } else {
-            gh release create $tag $installer "$installer.sha256" --verify-tag --generate-notes
+            # Tags like v0.2.0-rc1 are test builds: publish them as pre-releases so the
+            # download link and the in-app update check keep offering the last stable version.
+            $pre = @(); if ($version.Contains('-')) { $pre = @('--prerelease') }
+            gh release create $tag $installer "$installer.sha256" --verify-tag --generate-notes @pre
           }
           if ($LASTEXITCODE -ne 0) { throw "Publishing release $tag failed with exit code $LASTEXITCODE." }

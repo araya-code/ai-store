@@ -37,12 +37,20 @@ _info: dict[str, object] = {}
 
 def info(repo: str):
     if repo not in _info:
-        try:
-            _info[repo] = api.model_info(repo, files_metadata=True)
-        except GatedRepoError:
-            _info[repo] = "gated"
-        except (RepositoryNotFoundError, HfHubHTTPError) as e:
-            _info[repo] = e
+        for attempt in range(5):
+            try:
+                _info[repo] = api.model_info(repo, files_metadata=True)
+            except GatedRepoError:
+                _info[repo] = "gated"
+            except RepositoryNotFoundError as e:
+                _info[repo] = e
+            except HfHubHTTPError as e:
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if (status == 429 or (status or 0) >= 500) and attempt < 4:
+                    time.sleep(2 ** attempt * 3)  # rate limit or server hiccup: wait and retry
+                    continue
+                _info[repo] = e
+            break
     return _info[repo]
 
 

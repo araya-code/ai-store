@@ -216,15 +216,25 @@ your own PC, and write in the pull request what GPU you tested on.
 ## 7. Publish a new version
 
 1. Set the same version in `engine/pyproject.toml`, `app/src-tauri/tauri.conf.json`, and
-   `app/src-tauri/Cargo.toml` (for example `0.1.1`). Commit the changes and get them into `main`.
+   `app/src-tauri/Cargo.toml` (for example `0.1.1`). Then update the two lock files so they match:
+   ```powershell
+   uv lock --project engine
+   cd app/src-tauri; cargo update -p ai-store; cd ../..
+   ```
+   Commit all five files and get them into `main`. (The engine reads its own version from
+   `engine/pyproject.toml`, so there is nothing else to change.)
 2. Create and push the version tag from the updated `main` commit.
    ```powershell
    git tag v0.1.1
    git push origin v0.1.1
    ```
-3. The **Release Windows installer** workflow checks the tag against all three files, builds the
+3. The **Release Windows installer** workflow runs the tests, checks the tag against all three files, builds the
    installer, and publishes it with a SHA-256 checksum on the Releases page. Check the run in the
    **Actions** tab. If you can, install the release on a clean user account or PC and check the first launch.
+
+   A tag with a dash, such as `v0.2.0-rc1`, is published as a **pre-release**: friends can download it
+   for testing, but the normal download link and the in-app update check keep offering the last
+   stable version.
 
 ### Publish by hand if the workflow is unavailable
 
