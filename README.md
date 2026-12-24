@@ -13,7 +13,9 @@ pipelines, and any MCP-capable AI (Claude, Gemini CLI, Cursor, VS Code) can use 
 
 New to AI? Read the [user guide](docs/USER_GUIDE.md).
 
-Run `AI Store_<version>_x64-setup.exe` (built by `scripts/package.ps1`, about 20 MB). On first
+**[Download the latest installer](https://github.com/araya-code/ai-store/releases/latest)** (`AI-Store_<version>_x64-setup.exe`, about 31 MB) and run it.
+Windows SmartScreen may warn because the app is not code-signed yet: click *More info → Run anyway*.
+To build it yourself, run `scripts/package.ps1`. On first
 launch the app installs its own Python engine into `%LOCALAPPDATA%\AIStore\engine-venv` (about
 15 seconds plus download time), then opens. Nothing else to install. If setup is interrupted, the
 next launch repairs it. Behind a company proxy, set `HTTPS_PROXY`.
