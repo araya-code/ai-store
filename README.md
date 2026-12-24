@@ -141,7 +141,7 @@ Working now (tested on an AMD RX 9060 XT 16 GB with Vulkan):
   engines (Depth Anything V2 small, Apache-2.0) and 4x upscaling (Real-ESRGAN general x4v3,
   BSD-3). All run on the CPU in seconds.
 - Image Studio → "Edit a photo": change a picture with an instruction (Qwen-Image-Edit 2511
-  through stable-diffusion.cpp, 18.6 GB download, High tier).
+  through stable-diffusion.cpp, 18.6 GB download, High tier; about 6 minutes per edit on a 16 GB card).
 - Read images & documents: PaddleOCR-VL 1.8 in Chat (attach a photo); reads receipts and scans.
 - More image models verified on GPU: SDXS-512 and DreamShaper 8 LCM (about 5 s per picture).
 - Pipelines: 18 ready-made workflows (product photo studio, photo makeover, game asset pack,

@@ -82,6 +82,7 @@ What I saw / error text:
 1. Home → **Edit photos** → **Set up** (about 18.6 GB download).
 2. Choose any photo, type the instruction `make it a snowy winter scene` and click **Edit**.
 3. **Pass** if the edited picture keeps the subject and adds snow. Write down the time and your VRAM.
+   On our AMD RX 9060 XT 16 GB it took about 6 minutes.
    If you see `ErrorOutOfDeviceMemory` or `out of memory`, paste the full error.
 
 ### T6: Translate
