@@ -130,6 +130,16 @@ def test_detect_uses_nvidia_smi_vram_when_llmfit_has_none(fake_pc):
     assert (hw["vram_gb"], hw["tier"]) == (16.0, "high")
 
 
-def test_detect_does_not_ask_nvidia_smi_for_amd(fake_pc):
+def test_detect_does_not_ask_nvidia_smi_for_amd(fake_pc, monkeypatch):
     hw = fake_pc("AMD Radeon RX 7800 XT", {"cuda12_ok": False}, vram=16, backend="Vulkan")
     assert (hw["backend"], hw["nvidia"]) == ("vulkan", None)
+    # the nvidia-smi probe must not even be reached for a non-NVIDIA GPU
+    calls = []
+
+    def probe():
+        calls.append("nvidia_info")
+        raise AssertionError("detect() asked nvidia-smi for an AMD GPU")
+
+    monkeypatch.setattr(hardware, "nvidia_info", probe)
+    hardware.detect(force=True)
+    assert calls == []
