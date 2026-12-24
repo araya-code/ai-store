@@ -5,7 +5,7 @@
   "category": "music",
   "app": "music",
   "runtime": "audiocpp",
-  "available": false,
+  "available": true,
   "summary": "Make instrumental tracks from a short English description.",
   "description": "Describe a mood, tempo and instruments in English for a backing track or a short theme. This compact model makes instrumentals only. Powered by Stability AI.",
   "tags": [

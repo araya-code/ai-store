@@ -1,6 +1,6 @@
 {
  "version": "2026.12.24",
- "built": "2026-12-24T22:45:47",
+ "built": "2026-12-24T23:28:45",
  "models": [
   {
    "id": "ace-step-1.5",
@@ -9,7 +9,7 @@
    "category": "music",
    "app": "music",
    "runtime": "audiocpp",
-   "available": false,
+   "available": true,
    "summary": "Turn a style description and your own lyrics into a song.",
    "description": "Describe the instruments, mood and singing style. Add lyrics with verse and chorus labels, or leave them blank for an instrumental. Longer songs need more memory.",
    "tags": [
@@ -48,7 +48,8 @@
        "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-q8_0.gguf",
        "arg": "--model"
       }
-     ]
+     ],
+     "disk_gb": 6.19
     },
     {
      "id": "bf16",
@@ -63,7 +64,8 @@
        "path": "ACE-Step1.5-GGUF/turbo/ace-step-1.5-turbo-bf16.gguf",
        "arg": "--model"
       }
-     ]
+     ],
+     "disk_gb": 10.09
     }
    ],
    "media": {
@@ -1214,7 +1216,7 @@
     "images": []
    },
    "stats": {
-    "likes": 5368,
+    "likes": 5369,
     "downloads": 4883590,
     "updated": "2025-08-26"
    }
@@ -3317,7 +3319,7 @@
     "images": []
    },
    "stats": {
-    "likes": 1412,
+    "likes": 1413,
     "downloads": 3461979,
     "updated": "2026-03-02"
    }
@@ -3789,7 +3791,7 @@
    "category": "music",
    "app": "music",
    "runtime": "audiocpp",
-   "available": false,
+   "available": true,
    "summary": "Make instrumental tracks from a short English description.",
    "description": "Describe a mood, tempo and instruments in English for a backing track or a short theme. This compact model makes instrumentals only. Powered by Stability AI.",
    "tags": [
@@ -3828,7 +3830,8 @@
        "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-q8_0.gguf",
        "arg": "--model"
       }
-     ]
+     ],
+     "disk_gb": 1.68
     },
     {
      "id": "f16",
@@ -3843,7 +3846,8 @@
        "path": "Stable-Audio-3-Small-Music-GGUF/stable-audio-3-small-music-f16.gguf",
        "arg": "--model"
       }
-     ]
+     ],
+     "disk_gb": 2.36
     }
    ],
    "media": {

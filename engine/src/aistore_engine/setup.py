@@ -38,6 +38,8 @@ TASKS: list[dict[str, Any]] = [
      "icon": "Maximize2"},
     {"id": "image-edit", "app": "image-edit", "title": "Edit photos",
      "blurb": "Change a picture by describing the edit you want.", "route": "image/edit", "icon": "Wand2"},
+    {"id": "music", "app": "music", "title": "Make music", "blurb": "Turn a description or your own lyrics into a song.",
+     "route": "music", "icon": "Music"},
     {"id": "code", "app": "chat", "category": "code", "title": "Write code", "blurb": "A coding helper that runs offline.",
      "route": "chat", "icon": "Code"},
     {"id": "translate", "app": "chat", "category": "translate", "title": "Translate", "blurb": "Translate text between 30+ languages.",

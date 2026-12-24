@@ -50,8 +50,9 @@ def _command(model, rec, prompt, lyrics, seconds, seed, out: Path) -> list[str]:
            "--seed", str(secrets.randbits(31) if seed == -1 else seed), "--log", "--load-progress", "1", "--out", str(out)]
     if family == "ace_step":
         cmd += ["--task-route", "text2music", "--lyrics", lyrics or "[Instrumental]"]
-        if (hardware.detect().get("vram_gb") or 0) < 12:
-            cmd += ["--session-option", "ace_step.mem_saver=true"]
+        # Without the memory saver ACE-Step's VAE runs out of memory even on a 16 GB card,
+        # and with it a 30 s song still takes under a minute, so it is always on.
+        cmd += ["--session-option", "ace_step.mem_saver=true"]
     return cmd
 
 

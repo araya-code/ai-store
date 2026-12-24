@@ -5,7 +5,7 @@
   "category": "music",
   "app": "music",
   "runtime": "audiocpp",
-  "available": false,
+  "available": true,
   "summary": "Turn a style description and your own lyrics into a song.",
   "description": "Describe the instruments, mood and singing style. Add lyrics with verse and chorus labels, or leave them blank for an instrumental. Longer songs need more memory.",
   "tags": [
