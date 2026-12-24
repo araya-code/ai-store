@@ -1,0 +1,24 @@
+{
+  "id": "product-photo-studio",
+  "name": "Product photo studio",
+  "category": "marketing",
+  "description": "Describe your product to create a studio shot. Remove the background and upscale the transparent PNG to 4× its original dimensions.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "product", "type": "text", "label": "Describe your product", "default": "A matte white ceramic pour-over coffee dripper with a walnut handle"}
+  ],
+  "steps": [
+    {"id": "prompt", "uses": "llm", "label": "Write the image prompt",
+     "model": {"app": "chat", "prefer": ["qwen3.5-9b", "gemma-4-12b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image-generation prompt (max 50 words) for a professional studio product photo. Show the whole product with space around it, soft studio lighting, and a plain contrasting background. Output only the prompt.",
+              "prompt": "{{inputs.product}}", "max_tokens": "200"}},
+    {"id": "photo", "uses": "image", "label": "Generate the studio shot",
+     "model": {"app": "image", "prefer": ["flux.2-klein-4b", "z-image-turbo"]},
+     "with": {"prompt": "{{steps.prompt.text}}"}},
+    {"id": "cutout", "uses": "remove-bg", "label": "Remove the background",
+     "with": {"image": "{{steps.photo.image}}"}},
+    {"id": "upscale", "uses": "upscale", "label": "Upscale the transparent shot",
+     "with": {"image": "{{steps.cutout.image}}"}}
+  ],
+  "output": "upscale"
+}

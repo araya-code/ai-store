@@ -1,0 +1,51 @@
+{
+  "id": "indextts-2",
+  "name": "IndexTTS-2",
+  "publisher": "bilibili",
+  "category": "text-to-speech",
+  "app": "voice-clone",
+  "runtime": "python",
+  "available": false,
+  "summary": "Cloning TTS with exact duration control — ideal for dubbing videos.",
+  "description": "Cloning TTS with exact duration control — ideal for dubbing videos.",
+  "tags": [
+    "tts",
+    "dubbing",
+    "voice-clone"
+  ],
+  "license": {
+    "id": "bilibili-indextts",
+    "commercial": "conditional",
+    "note": "Free under 100M monthly users / RMB 1B revenue."
+  },
+  "homepage": "https://huggingface.co/IndexTeam/IndexTTS-2",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "balanced",
+      "vram_gb": 8,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "IndexTeam/IndexTTS-2",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

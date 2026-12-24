@@ -1,0 +1,62 @@
+{
+  "id": "parakeet-tdt-0.6b-v3",
+  "name": "Parakeet TDT 0.6B v3",
+  "publisher": "NVIDIA",
+  "category": "speech-to-text",
+  "app": "transcribe",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Leaderboard-class speed and accuracy for English + 24 European languages; runs on CPU.",
+  "description": "Leaderboard-class speed and accuracy for English + 24 European languages; runs on CPU.",
+  "tags": [
+    "transcribe",
+    "european",
+    "fast",
+    "cpu"
+  ],
+  "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Attribution to NVIDIA required."
+  },
+  "homepage": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "audio"
+    ],
+    "out": [
+      "text",
+      "subtitles"
+    ]
+  },
+  "run": {
+    "engine": "parakeet"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "int8",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 4,
+      "disk_gb": 0.67,
+      "files": [
+        {
+          "role": "model",
+          "repo": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+          "include": [
+            "*.onnx",
+            "tokens.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

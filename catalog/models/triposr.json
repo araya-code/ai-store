@@ -1,0 +1,50 @@
+{
+  "id": "triposr",
+  "name": "TripoSR",
+  "publisher": "Stability AI + Tripo",
+  "category": "3d",
+  "app": "3d",
+  "runtime": "python",
+  "available": false,
+  "summary": "Single image to 3D mesh in seconds; even runs on CPU.",
+  "description": "Single image to 3D mesh in seconds; even runs on CPU.",
+  "tags": [
+    "3d",
+    "image-to-3d",
+    "game-assets"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/stabilityai/TripoSR",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "stabilityai/TripoSR",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

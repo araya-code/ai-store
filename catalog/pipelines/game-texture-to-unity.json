@@ -1,0 +1,23 @@
+{
+  "id": "game-texture-to-unity",
+  "name": "Game art straight into Unity",
+  "category": "game",
+  "description": "Describe an asset (icon, background, sprite, texture); a local model writes a strong prompt, the image is generated and copied into your Unity / Godot project.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "asset", "type": "text", "label": "What do you need?", "default": "A glowing blue health potion icon, flat game UI style"},
+    {"id": "target", "type": "text", "label": "Export target (name from Settings)", "default": ""}
+  ],
+  "steps": [
+    {"id": "prompt", "uses": "llm", "label": "Write the image prompt",
+     "model": {"app": "chat", "prefer": ["qwen3.5-9b", "gemma-4-12b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image-generation prompt (max 50 words) for a game asset. Centered subject, clean plain background, consistent game art style. Output the prompt only.",
+              "prompt": "{{inputs.asset}}"}},
+    {"id": "draw", "uses": "image", "label": "Generate",
+     "model": {"app": "image", "prefer": ["flux.2-klein-4b", "z-image-turbo"]},
+     "with": {"prompt": "{{steps.prompt.text}}"}},
+    {"id": "export", "uses": "export", "label": "Send to game engine",
+     "with": {"file": "{{steps.draw.image}}", "target": "{{inputs.target}}"}}
+  ],
+  "output": "export"
+}

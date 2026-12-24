@@ -1,0 +1,73 @@
+{
+  "id": "hy-mt3-7b",
+  "name": "Hy-MT3 7B",
+  "publisher": "Tencent",
+  "category": "translate",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Higher-quality offline translation with context awareness.",
+  "description": "Higher-quality offline translation with context awareness.",
+  "tags": [
+    "translate",
+    "multilingual"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes",
+    "note": "HF card says Apache-2.0; older Hunyuan licenses excluded EU/UK/KR — check the card."
+  },
+  "homepage": "https://huggingface.co/tencent/Hy-MT3-7B",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "balanced",
+      "vram_gb": 6.8,
+      "ram_gb": 8.8,
+      "disk_gb": 5.15,
+      "files": [
+        {
+          "role": "model",
+          "repo": "tencent/Hy-MT3-7B-GGUF",
+          "path": "Hy-MT3-7B-Q4_K_M.gguf",
+          "arg": "-m"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8",
+      "tier": "high",
+      "vram_gb": 10.6,
+      "ram_gb": 12.6,
+      "disk_gb": 8.73,
+      "files": [
+        {
+          "role": "model",
+          "repo": "tencent/Hy-MT3-7B-GGUF",
+          "path": "Hy-MT3-7B-Q8_0.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

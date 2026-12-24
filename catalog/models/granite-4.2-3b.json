@@ -1,0 +1,74 @@
+{
+  "id": "granite-4.2-3b",
+  "name": "Granite 4.2 3B",
+  "publisher": "IBM",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Business-grade small model: reliable tool calls, JSON and summaries on CPU.",
+  "description": "Business-grade small model: reliable tool calls, JSON and summaries on CPU.",
+  "tags": [
+    "chat",
+    "tools",
+    "json",
+    "summaries"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 4,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "eco",
+      "vram_gb": 3.6,
+      "ram_gb": 5.6,
+      "disk_gb": 2.24,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ibm-granite/granite-4.2-3b-GGUF",
+          "path": "granite-4.2-3b-Q4_K_M.gguf",
+          "arg": "-m"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8",
+      "tier": "eco",
+      "vram_gb": 5.4,
+      "ram_gb": 7.4,
+      "disk_gb": 3.89,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ibm-granite/granite-4.2-3b-GGUF",
+          "path": "granite-4.2-3b-Q8_0.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

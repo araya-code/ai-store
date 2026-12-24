@@ -1,0 +1,5828 @@
+{
+ "version": "2026.12.24",
+ "built": "2026-12-24T21:27:22",
+ "models": [
+  {
+   "id": "ace-step-1.5",
+   "name": "ACE-Step 1.5",
+   "publisher": "ACE Studio",
+   "category": "music",
+   "app": "music",
+   "runtime": "python",
+   "available": false,
+   "summary": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+   "description": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+   "tags": [
+    "music",
+    "songs",
+    "lyrics"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 4,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ACE-Music/Ace-Step1.5",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1031,
+    "downloads": 142172,
+    "updated": "2026-02-03"
+   }
+  },
+  {
+   "id": "birefnet",
+   "name": "BiRefNet",
+   "publisher": "ZhengPeng7",
+   "category": "image-tools",
+   "app": "image-tool",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Remove image backgrounds cleanly (commercially safe, unlike RMBG-2.0).",
+   "description": "BiRefNet cuts the subject out of a picture and saves it as a transparent PNG, fully offline. This is the lite model in ONNX format (MIT license). It runs on any CPU, typically in seconds.",
+   "tags": [
+    "background-removal",
+    "cpu"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ZhengPeng7/BiRefNet",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "gated": false,
+   "io": {
+    "in": [
+     "image"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "tool": "remove-bg"
+   },
+   "variants": [
+    {
+     "id": "lite",
+     "label": "Lite",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 8,
+     "disk_gb": 0.22,
+     "files": [
+      {
+       "role": "model",
+       "repo": "onnx-community/BiRefNet_lite-ONNX",
+       "include": [
+        "onnx/model.onnx"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://drive.google.com/thumbnail?id=1ItXaA26iYnE8XQ_GgNLy71MOWePoS2-g&sz=w400",
+     "https://drive.google.com/thumbnail?id=1Z-esCujQF_uEa_YJjkibc3NUrW4aR_d4&sz=w400",
+     "https://drive.google.com/thumbnail?id=12XmDhKtO1o2fEvBu4OE4ULVB2BK0ecWi&sz=w1080"
+    ],
+    "demos": [
+     {
+      "type": "compare",
+      "before": "/catalog-media/birefnet/demo-1-before.png",
+      "after": "/catalog-media/birefnet/demo-1.png",
+      "caption": "Background removed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "compare",
+      "before": "/catalog-media/birefnet/demo-2-before.png",
+      "after": "/catalog-media/birefnet/demo-2.png",
+      "caption": "Background removed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 700,
+    "downloads": 730082,
+    "updated": "2026-12-19"
+   }
+  },
+  {
+   "id": "cosyvoice3-0.5b",
+   "name": "Fun-CosyVoice3 0.5B",
+   "publisher": "FunAudioLLM (Alibaba)",
+   "category": "text-to-speech",
+   "app": "voice-clone",
+   "runtime": "python",
+   "available": false,
+   "summary": "Streaming multilingual TTS with cloning.",
+   "description": "Streaming multilingual TTS with cloning.",
+   "tags": [
+    "tts",
+    "voice-clone",
+    "streaming"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 708,
+    "downloads": 134063,
+    "updated": "2026-02-03"
+   }
+  },
+  {
+   "id": "depth-anything-v2-small",
+   "name": "Depth Anything V2 Small",
+   "publisher": "Depth Anything",
+   "category": "image-tools",
+   "app": "image-tool",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Depth maps from a single photo (for 3D, parallax, Unity, compositing).",
+   "description": "Depth Anything V2 Small estimates how near or far every pixel of a picture is, fully offline, and saves a 16-bit grayscale depth map (white is near) plus a colored preview. Depth is relative, not in metres. This is the small model in ONNX format (Apache 2.0; the larger V2 models are non-commercial and are not used). It runs on any CPU in seconds.",
+   "tags": [
+    "depth",
+    "cpu"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [
+     "image"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "tool": "depth"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 8,
+     "disk_gb": 0.1,
+     "files": [
+      {
+       "role": "model",
+       "repo": "onnx-community/depth-anything-v2-small",
+       "include": [
+        "onnx/model.onnx"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "compare",
+      "before": "/catalog-media/depth-anything-v2-small/demo-1-before.png",
+      "after": "/catalog-media/depth-anything-v2-small/demo-1.png",
+      "caption": "Depth map",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "compare",
+      "before": "/catalog-media/depth-anything-v2-small/demo-2-before.png",
+      "after": "/catalog-media/depth-anything-v2-small/demo-2.png",
+      "caption": "Depth map",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 97,
+    "downloads": 47107,
+    "updated": "2024-07-08"
+   }
+  },
+  {
+   "id": "devstral-small-2",
+   "name": "Devstral Small 2 24B",
+   "publisher": "Mistral AI",
+   "category": "code",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Agentic coding model for multi-file edits (384K context).",
+   "description": "Agentic coding model for multi-file edits (384K context).",
+   "tags": [
+    "code",
+    "agent"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes",
+    "note": "HF card lists 'other'; Mistral states Apache-2.0. Verify."
+   },
+   "homepage": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "high",
+     "vram_gb": 16.7,
+     "ram_gb": 18.7,
+     "disk_gb": 14.33,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+       "path": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 709,
+    "downloads": 166541,
+    "updated": "2026-11-24"
+   }
+  },
+  {
+   "id": "distil-whisper-large-v3",
+   "name": "Distil-Whisper large-v3",
+   "publisher": "Hugging Face",
+   "category": "speech-to-text",
+   "app": "transcribe",
+   "runtime": "speech",
+   "available": true,
+   "summary": "English-only Whisper that is ~6× faster with near-identical accuracy.",
+   "description": "English-only Whisper that is ~6× faster with near-identical accuracy.",
+   "tags": [
+    "transcribe",
+    "english",
+    "fast"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/distil-whisper/distil-large-v3",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "audio"
+    ],
+    "out": [
+     "text",
+     "subtitles"
+    ]
+   },
+   "run": {
+    "engine": "whisper"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "CTranslate2",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 5,
+     "disk_gb": 1.52,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Systran/faster-distil-whisper-large-v3",
+       "include": [
+        "*.bin",
+        "*.json",
+        "*.txt"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 389,
+    "downloads": 460664,
+    "updated": "2026-11-26"
+   }
+  },
+  {
+   "id": "dreamshaper-8-lcm",
+   "name": "DreamShaper 8 LCM",
+   "publisher": "Lykon",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Fast, artistic images on 4 GB cards or the processor.",
+   "description": "A popular all-round Stable Diffusion 1.5 model tuned to need only a few steps. Good at illustrations, fantasy art and portraits at 512x512. Works on small graphics cards, and on the processor if you can wait. It cannot reliably write text inside pictures.",
+   "tags": [
+    "text-to-image",
+    "art",
+    "illustration",
+    "fast",
+    "low-end"
+   ],
+   "license": {
+    "id": "creativeml-openrail-m",
+    "commercial": "conditional"
+   },
+   "homepage": "https://huggingface.co/Lykon/dreamshaper-8-lcm",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--cfg-scale",
+     "2.0",
+     "--sampling-method",
+     "lcm"
+    ],
+    "defaults": {
+     "steps": 8,
+     "width": 512,
+     "height": 512
+    }
+   },
+   "variants": [
+    {
+     "id": "f16",
+     "label": "Standard",
+     "tier": "eco",
+     "vram_gb": 4,
+     "ram_gb": 8,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Lykon/dreamshaper-8-lcm",
+       "path": "DreamShaper8_LCM.safetensors",
+       "arg": "--model"
+      }
+     ],
+     "disk_gb": 2.13
+    }
+   ],
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "image",
+      "src": "/catalog-media/dreamshaper-8-lcm/demo-1.png",
+      "caption": "Game background",
+      "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/dreamshaper-8-lcm/demo-2.png",
+      "caption": "Product photo",
+      "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/dreamshaper-8-lcm/demo-3.png",
+      "caption": "Portrait",
+      "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/dreamshaper-8-lcm/demo-4.png",
+      "caption": "Mascot / logo",
+      "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 17,
+    "downloads": 77259,
+    "updated": "2023-12-07"
+   }
+  },
+  {
+   "id": "ernie-image-turbo",
+   "name": "ERNIE-Image Turbo",
+   "publisher": "Baidu",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Strong 8-step images with good text, posters and comic layouts. Apache-2.0.",
+   "description": "Baidu's 8B image model, distilled to work in 8 steps. It follows detailed descriptions well and is good at posters, infographics, comic panels and words inside pictures. Needs a mid-range graphics card to feel quick.",
+   "tags": [
+    "text-to-image",
+    "poster",
+    "text-rendering",
+    "comics"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/baidu/ERNIE-Image-Turbo",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--cfg-scale",
+     "1.0"
+    ],
+    "defaults": {
+     "steps": 8,
+     "width": 1024,
+     "height": 1024
+    }
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 (8 GB cards)",
+     "tier": "balanced",
+     "vram_gb": 8,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "unsloth/ERNIE-Image-Turbo-GGUF",
+       "path": "ernie-image-turbo-Q4_K_M.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/ERNIE-Image",
+       "path": "vae/flux2-vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+       "path": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ],
+     "disk_gb": 7.5
+    },
+    {
+     "id": "q8",
+     "label": "Q8 (12 GB+ cards, best quality)",
+     "tier": "high",
+     "vram_gb": 12,
+     "ram_gb": 24,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "unsloth/ERNIE-Image-Turbo-GGUF",
+       "path": "ernie-image-turbo-Q8_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/ERNIE-Image",
+       "path": "vae/flux2-vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+       "path": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ],
+     "disk_gb": 11.18
+    }
+   ],
+   "media": {
+    "images": [
+     "https://cdn-uploads.huggingface.co/production/uploads/5f8d780e5d083370c711f575/QRt1mPSU9SCkcxxFWQje2.jpeg"
+    ],
+    "demos": [
+     {
+      "type": "image",
+      "src": "/catalog-media/ernie-image-turbo/demo-1.png",
+      "caption": "Game background",
+      "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/ernie-image-turbo/demo-2.png",
+      "caption": "Product photo",
+      "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/ernie-image-turbo/demo-3.png",
+      "caption": "Portrait",
+      "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/ernie-image-turbo/demo-4.png",
+      "caption": "Mascot / logo",
+      "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 339,
+    "downloads": 1596,
+    "updated": "2026-04-17"
+   }
+  },
+  {
+   "id": "flux-3-image-klein",
+   "name": "FLUX 3 Image Klein",
+   "publisher": "Black Forest Labs",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": false,
+   "summary": "Top-tier 2026 image model (generate + edit).",
+   "description": "Top-tier 2026 image model (generate + edit).",
+   "tags": [
+    "text-to-image"
+   ],
+   "license": {
+    "id": "flux-3-klein",
+    "commercial": "conditional",
+    "note": "Gated. Commercial use of outputs only under US$5M revenue."
+   },
+   "homepage": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": true,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "high",
+     "vram_gb": 14,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "black-forest-labs/flux-3-image-klein",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/black-forest-labs/flux-3-image-klein/resolve/main/launch-gallery.jpg",
+     "https://huggingface.co/black-forest-labs/flux-3-image-klein/resolve/main/teaser.jpg"
+    ]
+   },
+   "stats": {
+    "likes": 1409,
+    "downloads": 127919,
+    "updated": "2026-11-19"
+   }
+  },
+  {
+   "id": "flux.2-klein-4b",
+   "name": "FLUX.2 [klein] 4B",
+   "publisher": "Black Forest Labs",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Black Forest Labs' small FLUX.2: sharp images and image editing on mid-range GPUs. Apache-2.0.",
+   "description": "The 4B klein model is the commercially usable member of FLUX.2 (the 9B and dev are non-commercial). Strong prompt following; a base for pixel-art and sprite-sheet LoRAs.",
+   "tags": [
+    "text-to-image",
+    "illustration",
+    "game-art"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--cfg-scale",
+     "1.0"
+    ],
+    "defaults": {
+     "steps": 4,
+     "width": 1024,
+     "height": 1024
+    }
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "disk_gb": 5.29,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "leejet/FLUX.2-klein-4B-GGUF",
+       "path": "flux-2-klein-4b-Q4_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Flux-2-Klein-4B",
+       "path": "split_files/vae/flux2-vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Qwen3-4B-GGUF",
+       "path": "Qwen3-4B-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8 · best quality",
+     "tier": "high",
+     "vram_gb": 9,
+     "ram_gb": 16,
+     "disk_gb": 7.13,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "leejet/FLUX.2-klein-4B-GGUF",
+       "path": "flux-2-klein-4b-Q8_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Flux-2-Klein-4B",
+       "path": "split_files/vae/flux2-vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Qwen3-4B-GGUF",
+       "path": "Qwen3-4B-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": [
+     "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/realism.jpg",
+     "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/editing.jpg",
+     "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/others.jpg"
+    ],
+    "demos": [
+     {
+      "type": "image",
+      "src": "/catalog-media/flux.2-klein-4b/demo-1.png",
+      "caption": "Game background",
+      "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/flux.2-klein-4b/demo-2.png",
+      "caption": "Product photo",
+      "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/flux.2-klein-4b/demo-3.png",
+      "caption": "Portrait",
+      "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/flux.2-klein-4b/demo-4.png",
+      "caption": "Mascot / logo",
+      "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 1211,
+    "downloads": 554350,
+    "updated": "2026-02-24"
+   }
+  },
+  {
+   "id": "framepack",
+   "name": "FramePack",
+   "publisher": "lllyasviel",
+   "category": "video",
+   "app": "video",
+   "runtime": "comfyui",
+   "available": false,
+   "summary": "Animate an image into long videos with only 6 GB of VRAM.",
+   "description": "Animate an image into long videos with only 6 GB of VRAM.",
+   "tags": [
+    "video",
+    "animation"
+   ],
+   "license": {
+    "id": "tencent-hunyuan",
+    "commercial": "conditional",
+    "note": "Built on HunyuanVideo: excludes EU, UK and South Korea."
+   },
+   "homepage": "https://huggingface.co/lllyasviel/FramePackI2V_HY",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "lllyasviel/FramePackI2V_HY",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 136,
+    "downloads": 395763,
+    "updated": "2025-04-13"
+   }
+  },
+  {
+   "id": "gemma-4-12b",
+   "name": "Gemma 4 12B",
+   "publisher": "Google",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Writers' favourite: natural prose and 140+ languages, with image input.",
+   "description": "Writers' favourite: natural prose and 140+ languages, with image input.",
+   "tags": [
+    "chat",
+    "writing",
+    "story",
+    "multilingual",
+    "vision"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/google/gemma-4-12B-it",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 9.1,
+     "ram_gb": 11.1,
+     "disk_gb": 7.3,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/gemma-4-12b-it-GGUF",
+       "path": "gemma-4-12b-it-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/gemma-4-12b-it-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8 · best quality",
+     "tier": "high",
+     "vram_gb": 15.1,
+     "ram_gb": 17.1,
+     "disk_gb": 12.84,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/gemma-4-12b-it-GGUF",
+       "path": "gemma-4-12b-it-Q8_0.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/gemma-4-12b-it-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1840,
+    "downloads": 1412019,
+    "updated": "2026-10-30"
+   }
+  },
+  {
+   "id": "gemma-4-26b-a4b",
+   "name": "Gemma 4 26B-A4B",
+   "publisher": "Google",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Mixture-of-experts model: big-model quality at small-model speed. Best 24 GB all-rounder.",
+   "description": "Mixture-of-experts model: big-model quality at small-model speed. Best 24 GB all-rounder.",
+   "tags": [
+    "chat",
+    "writing",
+    "reasoning",
+    "vision"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 (UD)",
+     "tier": "high",
+     "vram_gb": 20.7,
+     "ram_gb": 22.7,
+     "disk_gb": 18.14,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+       "path": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1953,
+    "downloads": 2740708,
+    "updated": "2026-07-20"
+   }
+  },
+  {
+   "id": "gemma-4-e4b",
+   "name": "Gemma 4 E4B",
+   "publisher": "Google",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Google's efficient small model (Apache-2.0, not gated): chat and images on modest PCs.",
+   "description": "Google's efficient small model (Apache-2.0, not gated): chat and images on modest PCs.",
+   "tags": [
+    "chat",
+    "vision",
+    "multilingual"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/google/gemma-4-E4B-it",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 7.6,
+     "ram_gb": 9.6,
+     "disk_gb": 5.97,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/gemma-4-E4B-it-GGUF",
+       "path": "gemma-4-E4B-it-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/gemma-4-E4B-it-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 2156,
+    "downloads": 3189147,
+    "updated": "2026-11-03"
+   }
+  },
+  {
+   "id": "gpt-oss-20b",
+   "name": "gpt-oss 20B",
+   "publisher": "OpenAI",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "OpenAI's open-weight reasoning model; good at tools, maths and agentic coding.",
+   "description": "OpenAI's open-weight reasoning model; good at tools, maths and agentic coding.",
+   "tags": [
+    "chat",
+    "reasoning",
+    "coding",
+    "tools"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/openai/gpt-oss-20b",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 16384
+   },
+   "variants": [
+    {
+     "id": "mxfp4",
+     "label": "MXFP4 (native)",
+     "tier": "high",
+     "vram_gb": 14.3,
+     "ram_gb": 16.3,
+     "disk_gb": 12.11,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ggml-org/gpt-oss-20b-GGUF",
+       "path": "gpt-oss-20b-MXFP4.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 5368,
+    "downloads": 4883590,
+    "updated": "2025-08-26"
+   }
+  },
+  {
+   "id": "granite-4.2-3b",
+   "name": "Granite 4.2 3B",
+   "publisher": "IBM",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Business-grade small model: reliable tool calls, JSON and summaries on CPU.",
+   "description": "Business-grade small model: reliable tool calls, JSON and summaries on CPU.",
+   "tags": [
+    "chat",
+    "tools",
+    "json",
+    "summaries"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 4,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 3.6,
+     "ram_gb": 5.6,
+     "disk_gb": 2.24,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ibm-granite/granite-4.2-3b-GGUF",
+       "path": "granite-4.2-3b-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "eco",
+     "vram_gb": 5.4,
+     "ram_gb": 7.4,
+     "disk_gb": 3.89,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ibm-granite/granite-4.2-3b-GGUF",
+       "path": "granite-4.2-3b-Q8_0.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 61,
+    "downloads": 369094,
+    "updated": "2026-09-02"
+   }
+  },
+  {
+   "id": "granite-4.2-8b",
+   "name": "Granite 4.2 8B",
+   "publisher": "IBM",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "512K context and tool calling: reads long reports and extracts data.",
+   "description": "512K context and tool calling: reads long reports and extracts data.",
+   "tags": [
+    "chat",
+    "tools",
+    "long-context",
+    "documents"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 6,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 7.0,
+     "ram_gb": 9.0,
+     "disk_gb": 5.35,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ibm-granite/granite-4.2-8b-GGUF",
+       "path": "granite-4.2-8b-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 60,
+    "downloads": 389256,
+    "updated": "2026-11-30"
+   }
+  },
+  {
+   "id": "granite-vision-5.0-4b",
+   "name": "Granite Vision 5.0 4B",
+   "publisher": "IBM",
+   "category": "vision",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Understands charts, forms and screenshots; extracts data to JSON.",
+   "description": "Understands charts, forms and screenshots; extracts data to JSON.",
+   "tags": [
+    "vision",
+    "charts",
+    "forms"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 4.6,
+     "ram_gb": 6.6,
+     "disk_gb": 3.26,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+       "path": "granite-vision-5.0-4b-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+       "path": "mmproj-model-bf16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "balanced",
+     "vram_gb": 6.3,
+     "ram_gb": 8.3,
+     "disk_gb": 4.78,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+       "path": "granite-vision-5.0-4b-Q8_0.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+       "path": "mmproj-model-bf16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 22,
+    "downloads": 24383,
+    "updated": "2026-12-02"
+   }
+  },
+  {
+   "id": "hunyuan3d-2mini",
+   "name": "Hunyuan3D 2 mini",
+   "publisher": "Tencent",
+   "category": "3d",
+   "app": "3d",
+   "runtime": "python",
+   "available": false,
+   "summary": "Image to detailed 3D shape on ~5 GB VRAM.",
+   "description": "Image to detailed 3D shape on ~5 GB VRAM.",
+   "tags": [
+    "3d",
+    "game-assets"
+   ],
+   "license": {
+    "id": "tencent-hunyuan-community",
+    "commercial": "conditional",
+    "note": "Excludes EU, UK and South Korea."
+   },
+   "homepage": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "tencent/Hunyuan3D-2mini",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/tencent/Hunyuan3D-2/resolve/main/assets/images/teaser.jpg"
+    ]
+   },
+   "stats": {
+    "likes": 165,
+    "downloads": 84378,
+    "updated": "2025-10-17"
+   }
+  },
+  {
+   "id": "hy-mt3-1.8b",
+   "name": "Hy-MT3 1.8B",
+   "publisher": "Tencent",
+   "category": "translate",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Offline translation between 30+ languages on any PC.",
+   "description": "Offline translation between 30+ languages on any PC.",
+   "tags": [
+    "translate",
+    "multilingual"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes",
+    "note": "HF card says Apache-2.0; older Hunyuan licenses excluded EU/UK/KR — check the card."
+   },
+   "homepage": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 2.7,
+     "ram_gb": 4.7,
+     "disk_gb": 1.35,
+     "files": [
+      {
+       "role": "model",
+       "repo": "tencent/Hy-MT3-1.8B-GGUF",
+       "path": "Hy-MT3-1.8B-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "eco",
+     "vram_gb": 3.3,
+     "ram_gb": 5.3,
+     "disk_gb": 1.91,
+     "files": [
+      {
+       "role": "model",
+       "repo": "tencent/Hy-MT3-1.8B-GGUF",
+       "path": "Hy-MT3-1.8B-Q8_0.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 74,
+    "downloads": 9051,
+    "updated": "2026-11-27"
+   }
+  },
+  {
+   "id": "hy-mt3-7b",
+   "name": "Hy-MT3 7B",
+   "publisher": "Tencent",
+   "category": "translate",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Higher-quality offline translation with context awareness.",
+   "description": "Higher-quality offline translation with context awareness.",
+   "tags": [
+    "translate",
+    "multilingual"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes",
+    "note": "HF card says Apache-2.0; older Hunyuan licenses excluded EU/UK/KR — check the card."
+   },
+   "homepage": "https://huggingface.co/tencent/Hy-MT3-7B",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 6.8,
+     "ram_gb": 8.8,
+     "disk_gb": 5.15,
+     "files": [
+      {
+       "role": "model",
+       "repo": "tencent/Hy-MT3-7B-GGUF",
+       "path": "Hy-MT3-7B-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "high",
+     "vram_gb": 10.6,
+     "ram_gb": 12.6,
+     "disk_gb": 8.73,
+     "files": [
+      {
+       "role": "model",
+       "repo": "tencent/Hy-MT3-7B-GGUF",
+       "path": "Hy-MT3-7B-Q8_0.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 46,
+    "downloads": 6773,
+    "updated": "2026-11-27"
+   }
+  },
+  {
+   "id": "indextts-2",
+   "name": "IndexTTS-2",
+   "publisher": "bilibili",
+   "category": "text-to-speech",
+   "app": "voice-clone",
+   "runtime": "python",
+   "available": false,
+   "summary": "Cloning TTS with exact duration control — ideal for dubbing videos.",
+   "description": "Cloning TTS with exact duration control — ideal for dubbing videos.",
+   "tags": [
+    "tts",
+    "dubbing",
+    "voice-clone"
+   ],
+   "license": {
+    "id": "bilibili-indextts",
+    "commercial": "conditional",
+    "note": "Free under 100M monthly users / RMB 1B revenue."
+   },
+   "homepage": "https://huggingface.co/IndexTeam/IndexTTS-2",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 8,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "IndexTeam/IndexTTS-2",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 788,
+    "downloads": 26016,
+    "updated": "2026-01-20"
+   }
+  },
+  {
+   "id": "infinitetalk",
+   "name": "InfiniteTalk",
+   "publisher": "MeiGen-AI",
+   "category": "video",
+   "app": "lipsync",
+   "runtime": "comfyui",
+   "available": false,
+   "summary": "Long audio-driven talking videos (built on Wan 2.1 14B).",
+   "description": "Long audio-driven talking videos (built on Wan 2.1 14B).",
+   "tags": [
+    "talking-head",
+    "avatar"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "high",
+     "vram_gb": 16,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "MeiGen-AI/InfiniteTalk",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 252,
+    "downloads": 294886,
+    "updated": "2025-09-04"
+   }
+  },
+  {
+   "id": "kokoro-82m",
+   "name": "Kokoro 82M",
+   "publisher": "hexgrad",
+   "category": "text-to-speech",
+   "app": "speak",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Natural text-to-speech with 54 preset voices in 9 languages (incl. Hindi). Runs fast on any CPU.",
+   "description": "An 82M-parameter TTS model that rivals much bigger ones. Runs through sherpa-onnx on CPU, faster than real time. Preset voices only (no voice cloning), so it is safe for audiobooks, narration and game dialogue.",
+   "tags": [
+    "tts",
+    "voice",
+    "audiobook",
+    "hindi",
+    "cpu"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "audio"
+    ]
+   },
+   "run": {
+    "voices": [
+     {
+      "id": 0,
+      "name": "af_alloy",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Alloy"
+     },
+     {
+      "id": 1,
+      "name": "af_aoede",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Aoede"
+     },
+     {
+      "id": 2,
+      "name": "af_bella",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Bella"
+     },
+     {
+      "id": 3,
+      "name": "af_heart",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Heart"
+     },
+     {
+      "id": 4,
+      "name": "af_jessica",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Jessica"
+     },
+     {
+      "id": 5,
+      "name": "af_kore",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Kore"
+     },
+     {
+      "id": 6,
+      "name": "af_nicole",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Nicole"
+     },
+     {
+      "id": 7,
+      "name": "af_nova",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Nova"
+     },
+     {
+      "id": 8,
+      "name": "af_river",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "River"
+     },
+     {
+      "id": 9,
+      "name": "af_sarah",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Sarah"
+     },
+     {
+      "id": 10,
+      "name": "af_sky",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "female",
+      "label": "Sky"
+     },
+     {
+      "id": 11,
+      "name": "am_adam",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Adam"
+     },
+     {
+      "id": 12,
+      "name": "am_echo",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Echo"
+     },
+     {
+      "id": 13,
+      "name": "am_eric",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Eric"
+     },
+     {
+      "id": 14,
+      "name": "am_fenrir",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Fenrir"
+     },
+     {
+      "id": 15,
+      "name": "am_liam",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Liam"
+     },
+     {
+      "id": 16,
+      "name": "am_michael",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Michael"
+     },
+     {
+      "id": 17,
+      "name": "am_onyx",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Onyx"
+     },
+     {
+      "id": 18,
+      "name": "am_puck",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Puck"
+     },
+     {
+      "id": 19,
+      "name": "am_santa",
+      "lang": "en-us",
+      "language": "American English",
+      "gender": "male",
+      "label": "Santa"
+     },
+     {
+      "id": 20,
+      "name": "bf_alice",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "female",
+      "label": "Alice"
+     },
+     {
+      "id": 21,
+      "name": "bf_emma",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "female",
+      "label": "Emma"
+     },
+     {
+      "id": 22,
+      "name": "bf_isabella",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "female",
+      "label": "Isabella"
+     },
+     {
+      "id": 23,
+      "name": "bf_lily",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "female",
+      "label": "Lily"
+     },
+     {
+      "id": 24,
+      "name": "bm_daniel",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "male",
+      "label": "Daniel"
+     },
+     {
+      "id": 25,
+      "name": "bm_fable",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "male",
+      "label": "Fable"
+     },
+     {
+      "id": 26,
+      "name": "bm_george",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "male",
+      "label": "George"
+     },
+     {
+      "id": 27,
+      "name": "bm_lewis",
+      "lang": "en-gb",
+      "language": "British English",
+      "gender": "male",
+      "label": "Lewis"
+     },
+     {
+      "id": 28,
+      "name": "ef_dora",
+      "lang": "es",
+      "language": "Spanish",
+      "gender": "female",
+      "label": "Dora"
+     },
+     {
+      "id": 29,
+      "name": "em_alex",
+      "lang": "es",
+      "language": "Spanish",
+      "gender": "male",
+      "label": "Alex"
+     },
+     {
+      "id": 30,
+      "name": "ff_siwis",
+      "lang": "fr-fr",
+      "language": "French",
+      "gender": "female",
+      "label": "Siwis"
+     },
+     {
+      "id": 31,
+      "name": "hf_alpha",
+      "lang": "hi",
+      "language": "Hindi",
+      "gender": "female",
+      "label": "Alpha"
+     },
+     {
+      "id": 32,
+      "name": "hf_beta",
+      "lang": "hi",
+      "language": "Hindi",
+      "gender": "female",
+      "label": "Beta"
+     },
+     {
+      "id": 33,
+      "name": "hm_omega",
+      "lang": "hi",
+      "language": "Hindi",
+      "gender": "male",
+      "label": "Omega"
+     },
+     {
+      "id": 34,
+      "name": "hm_psi",
+      "lang": "hi",
+      "language": "Hindi",
+      "gender": "male",
+      "label": "Psi"
+     },
+     {
+      "id": 35,
+      "name": "if_sara",
+      "lang": "it",
+      "language": "Italian",
+      "gender": "female",
+      "label": "Sara"
+     },
+     {
+      "id": 36,
+      "name": "im_nicola",
+      "lang": "it",
+      "language": "Italian",
+      "gender": "male",
+      "label": "Nicola"
+     },
+     {
+      "id": 37,
+      "name": "jf_alpha",
+      "lang": "ja",
+      "language": "Japanese",
+      "gender": "female",
+      "label": "Alpha"
+     },
+     {
+      "id": 38,
+      "name": "jf_gongitsune",
+      "lang": "ja",
+      "language": "Japanese",
+      "gender": "female",
+      "label": "Gongitsune"
+     },
+     {
+      "id": 39,
+      "name": "jf_nezumi",
+      "lang": "ja",
+      "language": "Japanese",
+      "gender": "female",
+      "label": "Nezumi"
+     },
+     {
+      "id": 40,
+      "name": "jf_tebukuro",
+      "lang": "ja",
+      "language": "Japanese",
+      "gender": "female",
+      "label": "Tebukuro"
+     },
+     {
+      "id": 41,
+      "name": "jm_kumo",
+      "lang": "ja",
+      "language": "Japanese",
+      "gender": "male",
+      "label": "Kumo"
+     },
+     {
+      "id": 42,
+      "name": "pf_dora",
+      "lang": "pt-br",
+      "language": "Portuguese (BR)",
+      "gender": "female",
+      "label": "Dora"
+     },
+     {
+      "id": 43,
+      "name": "pm_alex",
+      "lang": "pt-br",
+      "language": "Portuguese (BR)",
+      "gender": "male",
+      "label": "Alex"
+     },
+     {
+      "id": 44,
+      "name": "pm_santa",
+      "lang": "pt-br",
+      "language": "Portuguese (BR)",
+      "gender": "male",
+      "label": "Santa"
+     },
+     {
+      "id": 45,
+      "name": "zf_xiaobei",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "female",
+      "label": "Xiaobei"
+     },
+     {
+      "id": 46,
+      "name": "zf_xiaoni",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "female",
+      "label": "Xiaoni"
+     },
+     {
+      "id": 47,
+      "name": "zf_xiaoxiao",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "female",
+      "label": "Xiaoxiao"
+     },
+     {
+      "id": 48,
+      "name": "zf_xiaoyi",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "female",
+      "label": "Xiaoyi"
+     },
+     {
+      "id": 49,
+      "name": "zm_yunjian",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "male",
+      "label": "Yunjian"
+     },
+     {
+      "id": 50,
+      "name": "zm_yunxi",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "male",
+      "label": "Yunxi"
+     },
+     {
+      "id": 51,
+      "name": "zm_yunxia",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "male",
+      "label": "Yunxia"
+     },
+     {
+      "id": 52,
+      "name": "zm_yunyang",
+      "lang": "zh",
+      "language": "Chinese",
+      "gender": "male",
+      "label": "Yunyang"
+     },
+     {
+      "id": 53,
+      "name": "em_santa",
+      "lang": "es",
+      "language": "Spanish",
+      "gender": "male",
+      "label": "Santa"
+     }
+    ],
+    "default_voice": 3
+   },
+   "variants": [
+    {
+     "id": "v1.0",
+     "label": "Multilingual v1.0",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 2,
+     "disk_gb": 0.4,
+     "files": [
+      {
+       "role": "model",
+       "repo": "csukuangfj/kokoro-multi-lang-v1_0",
+       "include": [
+        "model.onnx",
+        "voices.bin",
+        "tokens.txt",
+        "lexicon-*.txt",
+        "espeak-ng-data/*",
+        "dict/*",
+        "*.fst"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "audio",
+      "src": "/catalog-media/kokoro-82m/demo-1-af_heart.wav",
+      "caption": "English (US) · af_heart",
+      "prompt": "Welcome to AI Store. Everything you hear was generated offline, right on this computer.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio",
+      "src": "/catalog-media/kokoro-82m/demo-2-bm_george.wav",
+      "caption": "English (UK) · bm_george",
+      "prompt": "Good evening. Tonight's story begins in a small village by the sea.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio",
+      "src": "/catalog-media/kokoro-82m/demo-3-hf_alpha.wav",
+      "caption": "Hindi · hf_alpha",
+      "prompt": "नमस्ते! यह आवाज़ पूरी तरह आपके कंप्यूटर पर, बिना इंटरनेट के बनी है।",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio",
+      "src": "/catalog-media/kokoro-82m/demo-4-ef_dora.wav",
+      "caption": "Spanish · ef_dora",
+      "prompt": "Hola, esta voz se generó sin conexión en tu propio ordenador.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 7589,
+    "downloads": 13705166,
+    "updated": "2025-04-10"
+   }
+  },
+  {
+   "id": "latentsync-1.6",
+   "name": "LatentSync 1.6",
+   "publisher": "ByteDance",
+   "category": "video",
+   "app": "lipsync",
+   "runtime": "python",
+   "available": false,
+   "summary": "Re-sync lips in a video to new (e.g. translated) audio.",
+   "description": "Re-sync lips in a video to new (e.g. translated) audio.",
+   "tags": [
+    "lip-sync",
+    "dubbing"
+   ],
+   "license": {
+    "id": "openrail++",
+    "commercial": "conditional",
+    "note": "License disputed (Apache-2.0 vs OpenRAIL++)."
+   },
+   "homepage": "https://huggingface.co/ByteDance/LatentSync-1.6",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "max",
+     "vram_gb": 18,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ByteDance/LatentSync-1.6",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 95,
+    "downloads": 510554,
+    "updated": "2025-06-12"
+   }
+  },
+  {
+   "id": "ministral-3-8b",
+   "name": "Ministral 3 8B",
+   "publisher": "Mistral AI",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Mistral's compact multilingual assistant with image input.",
+   "description": "Mistral's compact multilingual assistant with image input.",
+   "tags": [
+    "chat",
+    "multilingual",
+    "vision"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 6,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 7.7,
+     "ram_gb": 9.7,
+     "disk_gb": 6.06,
+     "files": [
+      {
+       "role": "model",
+       "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+       "path": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+       "path": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8",
+     "tier": "high",
+     "vram_gb": 11.8,
+     "ram_gb": 13.8,
+     "disk_gb": 9.89,
+     "files": [
+      {
+       "role": "model",
+       "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+       "path": "Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+       "path": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 102,
+    "downloads": 112572,
+    "updated": "2026-01-15"
+   }
+  },
+  {
+   "id": "musetalk-1.5",
+   "name": "MuseTalk 1.5",
+   "publisher": "Tencent Music (TME Lyra)",
+   "category": "video",
+   "app": "lipsync",
+   "runtime": "python",
+   "available": false,
+   "summary": "Fast real-time lip-sync for talking-head videos.",
+   "description": "Fast real-time lip-sync for talking-head videos.",
+   "tags": [
+    "lip-sync",
+    "avatar"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/TMElyralab/MuseTalk",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "TMElyralab/MuseTalk",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/TMElyralab/MuseTalk/resolve/main/assets/figs/musetalk_arc.jpg"
+    ]
+   },
+   "stats": {
+    "likes": 173,
+    "downloads": 0,
+    "updated": "2026-12-07"
+   }
+  },
+  {
+   "id": "paddleocr-vl-1.8",
+   "name": "PaddleOCR-VL 1.8",
+   "publisher": "PaddlePaddle (Baidu)",
+   "category": "vision",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Reads documents, tables and formulas from images (100+ languages). Tiny and accurate.",
+   "description": "Reads documents, tables and formulas from images (100+ languages). Tiny and accurate.",
+   "tags": [
+    "ocr",
+    "documents",
+    "tables",
+    "vision"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 6,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "f16",
+     "label": "Full",
+     "tier": "eco",
+     "vram_gb": 3.1,
+     "ram_gb": 5.1,
+     "disk_gb": 1.82,
+     "files": [
+      {
+       "role": "model",
+       "repo": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+       "path": "PaddleOCR-VL-1.8-GGUF.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF",
+       "path": "PaddleOCR-VL-1.8-GGUF-mmproj.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "image",
+      "src": "/catalog-media/paddleocr-vl-1.8/demo-1-input.png",
+      "caption": "Input: a photo of a receipt",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "text",
+      "caption": "What the model read",
+      "prompt": "OCR:",
+      "output": "SUNRISE BAKERY 24 Dec 2026  10:42\n\nCroissant x2     Rs 180\nMasala chai     Rs  60\nBlueberry muffin  Rs 120\n\nTOTAL     Rs 360\nThank you!",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 761,
+    "downloads": 114460,
+    "updated": "2026-12-17"
+   }
+  },
+  {
+   "id": "parakeet-tdt-0.6b-v3",
+   "name": "Parakeet TDT 0.6B v3",
+   "publisher": "NVIDIA",
+   "category": "speech-to-text",
+   "app": "transcribe",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Leaderboard-class speed and accuracy for English + 24 European languages; runs on CPU.",
+   "description": "Leaderboard-class speed and accuracy for English + 24 European languages; runs on CPU.",
+   "tags": [
+    "transcribe",
+    "european",
+    "fast",
+    "cpu"
+   ],
+   "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Attribution to NVIDIA required."
+   },
+   "homepage": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "audio"
+    ],
+    "out": [
+     "text",
+     "subtitles"
+    ]
+   },
+   "run": {
+    "engine": "parakeet"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "int8",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 4,
+     "disk_gb": 0.67,
+     "files": [
+      {
+       "role": "model",
+       "repo": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+       "include": [
+        "*.onnx",
+        "tokens.txt"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1364,
+    "downloads": 424200,
+    "updated": "2026-08-05"
+   }
+  },
+  {
+   "id": "pocket-tts",
+   "name": "Pocket TTS",
+   "publisher": "Kyutai",
+   "category": "text-to-speech",
+   "app": "voice-clone",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Clones a voice from a 5-15 second clip and reads any English text in it. Runs on any CPU.",
+   "description": "Kyutai's 100M-parameter text-to-speech model with zero-shot voice cloning. Give it a short, clean recording of a voice and it speaks your text in that voice, offline on the CPU. No transcript of the recording is needed. This build speaks English. Only clone your own voice or a voice you have permission to use.",
+   "tags": [
+    "tts",
+    "voice",
+    "voice cloning",
+    "english",
+    "cpu"
+   ],
+   "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Credit Kyutai. Kyutai's terms prohibit cloning a voice without explicit, lawful consent and passing output off as a real recording: see huggingface.co/kyutai/pocket-tts."
+   },
+   "homepage": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text",
+     "audio"
+    ],
+    "out": [
+     "audio"
+    ]
+   },
+   "run": {
+    "engine": "pocket"
+   },
+   "variants": [
+    {
+     "id": "int8",
+     "label": "English, int8",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 2,
+     "disk_gb": 0.2,
+     "files": [
+      {
+       "role": "model",
+       "repo": "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+       "include": [
+        "*.onnx",
+        "vocab.json",
+        "token_scores.json",
+        "LICENSE"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "demos": [
+     {
+      "type": "audio-pair",
+      "src": "/catalog-media/pocket-tts/demo-1.wav",
+      "ref_src": "/catalog-media/pocket-tts/demo-1-reference.wav",
+      "caption": "Voice cloning",
+      "prompt": "Welcome to AI Store, where models run on your own computer.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "audio-pair",
+      "src": "/catalog-media/pocket-tts/demo-2.wav",
+      "ref_src": "/catalog-media/pocket-tts/demo-2-reference.wav",
+      "caption": "Voice cloning",
+      "prompt": "A quiet evening is perfect for sharing a good story.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 3,
+    "downloads": 0,
+    "updated": "2026-11-21"
+   }
+  },
+  {
+   "id": "pyannote-community-1",
+   "name": "pyannote community-1",
+   "publisher": "pyannote",
+   "category": "speech-to-text",
+   "app": "diarize",
+   "runtime": "python",
+   "available": false,
+   "summary": "Who spoke when: splits a recording by speaker (needed for dubbing).",
+   "description": "Who spoke when: splits a recording by speaker (needed for dubbing).",
+   "tags": [
+    "diarization"
+   ],
+   "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Gated: accept terms on Hugging Face with your token."
+   },
+   "homepage": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": true,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "pyannote/speaker-diarization-community-1",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 6396,
+    "downloads": 4931286,
+    "updated": "2025-09-29"
+   }
+  },
+  {
+   "id": "qwen-image-edit-2511",
+   "name": "Qwen-Image-Edit 2511",
+   "publisher": "Qwen (Alibaba)",
+   "category": "image",
+   "app": "image-edit",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Edit pictures with instructions: change clothes, add text, remove objects.",
+   "description": "Edit pictures with instructions: change clothes, add text, remove objects.",
+   "tags": [
+    "image-edit"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [
+     "image",
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--model-args",
+     "qwen_image_zero_cond_t=true",
+     "--cfg-scale",
+     "2.5",
+     "--sampling-method",
+     "euler",
+     "--flow-shift",
+     "3",
+     "--offload-to-cpu",
+     "--vae-tiling"
+    ],
+    "defaults": {
+     "steps": 20,
+     "width": 1024,
+     "height": 1024
+    }
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 (16 GB cards with offload)",
+     "tier": "high",
+     "vram_gb": 12,
+     "ram_gb": 24,
+     "disk_gb": 18.63,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "unsloth/Qwen-Image-Edit-2511-GGUF",
+       "path": "qwen-image-edit-2511-Q4_K_M.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Qwen-Image_ComfyUI",
+       "path": "split_files/vae/qwen_image_vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF",
+       "path": "Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+       "arg": "--llm"
+      },
+      {
+       "role": "llm_vision",
+       "repo": "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF",
+       "path": "Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
+       "arg": "--llm_vision"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen-Image/edit2511/edit2511big.JPG#center",
+     "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/幻灯片1.JPG#center",
+     "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/幻灯片2.JPG#center",
+     "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/幻灯片3.JPG#center"
+    ]
+   },
+   "stats": {
+    "likes": 1619,
+    "downloads": 213112,
+    "updated": "2025-12-23"
+   }
+  },
+  {
+   "id": "qwen2.5-coder-1.5b",
+   "name": "Qwen2.5 Coder 1.5B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "code",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Tiny, fast code autocomplete (fill-in-the-middle) for editors like VS Code + Continue.",
+   "description": "Tiny, fast code autocomplete (fill-in-the-middle) for editors like VS Code + Continue.",
+   "tags": [
+    "code",
+    "autocomplete"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 3,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 2.4,
+     "ram_gb": 4.4,
+     "disk_gb": 1.12,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+       "path": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 204,
+    "downloads": 224828,
+    "updated": "2024-11-12"
+   }
+  },
+  {
+   "id": "qwen3-coder-30b-a3b",
+   "name": "Qwen3 Coder 30B-A3B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "code",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Fast mixture-of-experts coder: writes, explains and fixes code across a repo.",
+   "description": "Fast mixture-of-experts coder: writes, explains and fixes code across a repo.",
+   "tags": [
+    "code",
+    "agent"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 16384
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "max",
+     "vram_gb": 21.2,
+     "ram_gb": 23.2,
+     "disk_gb": 18.56,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+       "path": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1387,
+    "downloads": 1480373,
+    "updated": "2025-12-03"
+   }
+  },
+  {
+   "id": "qwen3-tts-1.7b",
+   "name": "Qwen3-TTS 1.7B (voice cloning)",
+   "publisher": "Qwen (Alibaba)",
+   "category": "text-to-speech",
+   "app": "voice-clone",
+   "runtime": "python",
+   "available": false,
+   "summary": "Clone a voice from 3 seconds of audio in 10 languages. Requires a consent recording.",
+   "description": "Clone a voice from 3 seconds of audio in 10 languages. Requires a consent recording.",
+   "tags": [
+    "tts",
+    "voice-clone",
+    "dubbing"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 656,
+    "downloads": 4530089,
+    "updated": "2026-01-23"
+   }
+  },
+  {
+   "id": "qwen3.5-0.8b",
+   "name": "Qwen3.5 0.8B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Tiny chat model for old laptops; answers, rewrites and simple tasks on any CPU.",
+   "description": "Tiny chat model for old laptops; answers, rewrites and simple tasks on any CPU.",
+   "tags": [
+    "chat",
+    "tiny",
+    "cpu"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 2,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 · smallest",
+     "tier": "eco",
+     "vram_gb": 1.8,
+     "ram_gb": 3.8,
+     "disk_gb": 0.53,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+       "path": "Qwen3.5-0.8B-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "text",
+      "caption": "Example answer",
+      "prompt": "Write a friendly two-sentence message inviting my team to a Friday lunch.",
+      "output": "Hi team, hope everyone is having a great week! I'd love to catch up with you all for lunch on Friday so we can share a quick coffee and chat.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "text",
+      "caption": "Example answer",
+      "prompt": "Explain in three short bullet points why the sky is blue.",
+      "output": "* **Rayleigh Scattering**: Sunlight is made of a spectrum of all colors, including shorter wavelengths (blue/violet) and longer wavelengths (red). As these light rays pass through the atmosphere, shorter wavelengths are scattered much more efficiently by the molecules of air than are longer wavelengths.\n* **Colored View**: When the blue sky is visible, it is because the sun's light is not directly white but is composed of many colors, and only the shorter wavelengths are scattered.\n* **Dominance of Short Waves**: The shorter wavelengths (blue/violet) are scattered much more than the longer wavelengths (red), making the blue color the most dominant for scattered light.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 904,
+    "downloads": 1693788,
+    "updated": "2026-03-02"
+   }
+  },
+  {
+   "id": "qwen3.5-2b",
+   "name": "Qwen3.5 2B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Small chat + vision model that understands images; fast on CPU.",
+   "description": "Small chat + vision model that understands images; fast on CPU.",
+   "tags": [
+    "chat",
+    "vision",
+    "cpu"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 3,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 3.3,
+     "ram_gb": 5.3,
+     "disk_gb": 1.95,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-2B-GGUF",
+       "path": "Qwen3.5-2B-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.5-2B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 537,
+    "downloads": 2182961,
+    "updated": "2026-03-02"
+   }
+  },
+  {
+   "id": "qwen3.5-4b",
+   "name": "Qwen3.5 4B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Best all-rounder for 8 GB RAM PCs: chat, writing, image understanding, simple coding.",
+   "description": "Best all-rounder for 8 GB RAM PCs: chat, writing, image understanding, simple coding.",
+   "tags": [
+    "chat",
+    "vision",
+    "writing"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 · fast",
+     "tier": "eco",
+     "vram_gb": 4.8,
+     "ram_gb": 6.8,
+     "disk_gb": 3.41,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-4B-GGUF",
+       "path": "Qwen3.5-4B-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.5-4B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8 · best quality",
+     "tier": "balanced",
+     "vram_gb": 6.7,
+     "ram_gb": 8.7,
+     "disk_gb": 5.15,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-4B-GGUF",
+       "path": "Qwen3.5-4B-Q8_0.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.5-4B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1409,
+    "downloads": 3461979,
+    "updated": "2026-03-02"
+   }
+  },
+  {
+   "id": "qwen3.5-9b",
+   "name": "Qwen3.5 9B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Strong everyday assistant with vision for 8–16 GB graphics cards.",
+   "description": "Strong everyday assistant with vision for 8–16 GB graphics cards.",
+   "tags": [
+    "chat",
+    "vision",
+    "writing",
+    "reasoning"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 7,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "balanced",
+     "vram_gb": 8.3,
+     "ram_gb": 10.3,
+     "disk_gb": 6.6,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-9B-GGUF",
+       "path": "Qwen3.5-9B-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.5-9B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8 · best quality",
+     "tier": "high",
+     "vram_gb": 12.4,
+     "ram_gb": 14.4,
+     "disk_gb": 10.45,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.5-9B-GGUF",
+       "path": "Qwen3.5-9B-Q8_0.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.5-9B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 2583,
+    "downloads": 3077556,
+    "updated": "2026-03-02"
+   }
+  },
+  {
+   "id": "qwen3.8-27b",
+   "name": "Qwen3.8 27B",
+   "publisher": "Qwen (Alibaba)",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Strongest dense 27B model (Aug 2026): reasoning, coding and long documents (262K context).",
+   "description": "Strongest dense 27B model (Aug 2026): reasoning, coding and long documents (262K context).",
+   "tags": [
+    "chat",
+    "reasoning",
+    "coding",
+    "vision"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 9,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 (UD)",
+     "tier": "max",
+     "vram_gb": 20.0,
+     "ram_gb": 22.0,
+     "disk_gb": 17.49,
+     "files": [
+      {
+       "role": "model",
+       "repo": "unsloth/Qwen3.8-27B-GGUF",
+       "path": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+       "arg": "-m"
+      },
+      {
+       "role": "mmproj",
+       "repo": "unsloth/Qwen3.8-27B-GGUF",
+       "path": "mmproj-F16.gguf",
+       "arg": "--mmproj"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 21612,
+    "downloads": 3235641,
+    "updated": "2026-11-07"
+   }
+  },
+  {
+   "id": "realesr-general-x4v3",
+   "name": "Real-ESRGAN General x4",
+   "publisher": "xinntao",
+   "category": "image-tools",
+   "app": "image-tool",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Make small or blurry pictures sharp and 4x larger.",
+   "description": "Real-ESRGAN General x4 v3 enlarges a picture four times and cleans up blur, noise and JPEG blocks, fully offline. Where detail is lost it draws plausible texture, so don't treat the result as proof of what was in the original. Pictures longer than 1600 px are shrunk to 1600 px first. This is the small general model in ONNX format (BSD 3-Clause, official weights converted to ONNX). It runs on any CPU.",
+   "tags": [
+    "upscale",
+    "cpu"
+   ],
+   "license": {
+    "id": "bsd-3-clause",
+    "commercial": "yes"
+   },
+   "homepage": "https://github.com/xinntao/Real-ESRGAN",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [
+     "image"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "tool": "upscale"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 8,
+     "disk_gb": 0.0,
+     "files": [
+      {
+       "role": "model",
+       "repo": "vlad-grig/realesr-general-x4v3-onnx",
+       "include": [
+        "onnx/model.onnx"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "compare",
+      "before": "/catalog-media/realesr-general-x4v3/demo-1-before.png",
+      "after": "/catalog-media/realesr-general-x4v3/demo-1.jpg",
+      "caption": "Upscaled 4x",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "compare",
+      "before": "/catalog-media/realesr-general-x4v3/demo-2-before.png",
+      "after": "/catalog-media/realesr-general-x4v3/demo-2.jpg",
+      "caption": "Upscaled 4x",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 1,
+    "downloads": 0,
+    "updated": "2026-10-16"
+   }
+  },
+  {
+   "id": "sdxs-512",
+   "name": "SDXS 512 DreamShaper",
+   "publisher": "IDKiro",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Tiny one-step image maker that works even without a graphics card.",
+   "description": "The lightest image model here (under 1 GB). It draws a 512x512 picture in a single step, so it is very fast even on an ordinary processor. Great for quick ideas and drafts; pictures are simpler and have more mistakes than bigger models. Keep steps at 1.",
+   "tags": [
+    "text-to-image",
+    "fast",
+    "low-end"
+   ],
+   "license": {
+    "id": "openrail++",
+    "commercial": "conditional"
+   },
+   "homepage": "https://huggingface.co/IDKiro/sdxs-512-dreamshaper",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 3,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--cfg-scale",
+     "1.0"
+    ],
+    "defaults": {
+     "steps": 1,
+     "width": 512,
+     "height": 512
+    }
+   },
+   "variants": [
+    {
+     "id": "f16",
+     "label": "Standard",
+     "tier": "eco",
+     "vram_gb": 2,
+     "ram_gb": 8,
+     "files": [
+      {
+       "role": "model",
+       "repo": "akleine/sdxs-512",
+       "path": "sdxs.safetensors",
+       "arg": "--model"
+      }
+     ],
+     "disk_gb": 0.88
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/IDKiro/sdxs-512-dreamshaper/resolve/main/output.png"
+    ],
+    "demos": [
+     {
+      "type": "image",
+      "src": "/catalog-media/sdxs-512/demo-1.png",
+      "caption": "Game background",
+      "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/sdxs-512/demo-2.png",
+      "caption": "Product photo",
+      "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/sdxs-512/demo-3.png",
+      "caption": "Portrait",
+      "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "image",
+      "src": "/catalog-media/sdxs-512/demo-4.png",
+      "caption": "Mascot / logo",
+      "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 34,
+    "downloads": 7812,
+    "updated": "2024-04-10"
+   }
+  },
+  {
+   "id": "seedvr2-3b",
+   "name": "SeedVR2 3B",
+   "publisher": "ByteDance Seed",
+   "category": "video",
+   "app": "upscale",
+   "runtime": "comfyui",
+   "available": false,
+   "summary": "Restore and upscale videos and images.",
+   "description": "Restore and upscale videos and images.",
+   "tags": [
+    "upscale",
+    "restore"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "high",
+     "vram_gb": 12,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ByteDance-Seed/SeedVR2-3B",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/ByteDance-Seed/SeedVR2-3B/resolve/main/assets/teaser.png"
+    ]
+   },
+   "stats": {
+    "likes": 155,
+    "downloads": 50936,
+    "updated": "2025-06-22"
+   }
+  },
+  {
+   "id": "smollm3-3b",
+   "name": "SmolLM3 3B",
+   "publisher": "Hugging Face",
+   "category": "chat",
+   "app": "chat",
+   "runtime": "llamacpp",
+   "available": true,
+   "summary": "Fully open (data + training code) small model; dual think / no-think modes.",
+   "description": "Fully open (data + training code) small model; dual think / no-think modes.",
+   "tags": [
+    "chat",
+    "open-data",
+    "cpu"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+   "status": "P",
+   "cpu_ok": true,
+   "quality": 3,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ]
+   },
+   "run": {
+    "ctx": 8192
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4",
+     "tier": "eco",
+     "vram_gb": 3.3,
+     "ram_gb": 5.3,
+     "disk_gb": 1.92,
+     "files": [
+      {
+       "role": "model",
+       "repo": "ggml-org/SmolLM3-3B-GGUF",
+       "path": "SmolLM3-Q4_K_M.gguf",
+       "arg": "-m"
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1106,
+    "downloads": 178035,
+    "updated": "2026-12-15"
+   }
+  },
+  {
+   "id": "trellis.2-4b",
+   "name": "TRELLIS.2 4B",
+   "publisher": "Microsoft",
+   "category": "3d",
+   "app": "3d",
+   "runtime": "python",
+   "available": false,
+   "summary": "High-quality textured 3D (PBR GLB) from one image. 24 GB, Linux-verified.",
+   "description": "High-quality textured 3D (PBR GLB) from one image. 24 GB, Linux-verified.",
+   "tags": [
+    "3d",
+    "pbr",
+    "game-assets"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "max",
+     "vram_gb": 24,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "microsoft/TRELLIS.2-4B",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1703,
+    "downloads": 2741369,
+    "updated": "2025-12-27"
+   }
+  },
+  {
+   "id": "triposr",
+   "name": "TripoSR",
+   "publisher": "Stability AI + Tripo",
+   "category": "3d",
+   "app": "3d",
+   "runtime": "python",
+   "available": false,
+   "summary": "Single image to 3D mesh in seconds; even runs on CPU.",
+   "description": "Single image to 3D mesh in seconds; even runs on CPU.",
+   "tags": [
+    "3d",
+    "image-to-3d",
+    "game-assets"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/stabilityai/TripoSR",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "stabilityai/TripoSR",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/stabilityai/TripoSR/resolve/main/figures/input800.mp4"
+    ]
+   },
+   "stats": {
+    "likes": 714,
+    "downloads": 638241,
+    "updated": "2024-08-09"
+   }
+  },
+  {
+   "id": "unirig",
+   "name": "UniRig",
+   "publisher": "VAST-AI",
+   "category": "3d",
+   "app": "rig",
+   "runtime": "python",
+   "available": false,
+   "summary": "Auto-rig any 3D character with a skeleton and skin weights (FBX out).",
+   "description": "Auto-rig any 3D character with a skeleton and skin weights (FBX out).",
+   "tags": [
+    "rigging",
+    "animation",
+    "game-assets"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/VAST-AI/UniRig",
+   "status": "P",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "balanced",
+     "vram_gb": 8,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "VAST-AI/UniRig",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 111,
+    "downloads": 0,
+    "updated": "2025-08-01"
+   }
+  },
+  {
+   "id": "voxcpm2",
+   "name": "VoxCPM2",
+   "publisher": "OpenBMB",
+   "category": "text-to-speech",
+   "app": "voice-clone",
+   "runtime": "python",
+   "available": false,
+   "summary": "48 kHz speech in 30 languages with zero-shot cloning; CPU-capable.",
+   "description": "48 kHz speech in 30 languages with zero-shot cloning; CPU-capable.",
+   "tags": [
+    "tts",
+    "voice-clone"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "conditional",
+    "note": "Model card forbids impersonation."
+   },
+   "homepage": "https://huggingface.co/openbmb/VoxCPM2",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "gated": false,
+   "io": {
+    "in": [],
+    "out": []
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "Default",
+     "tier": "eco",
+     "vram_gb": 4,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "model",
+       "repo": "openbmb/VoxCPM2",
+       "include": [
+        "*"
+       ]
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 1390,
+    "downloads": 1463165,
+    "updated": "2026-11-09"
+   }
+  },
+  {
+   "id": "wan2.1-t2v-1.3b",
+   "name": "Wan 2.1 T2V 1.3B",
+   "publisher": "Wan-AI (Alibaba)",
+   "category": "video",
+   "app": "video",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Small text-to-video model for 6-8 GB graphics cards. Apache-2.0.",
+   "description": "A compact video model: describe a scene and get a short clip (about 2 seconds by default) at 480p. It is much smaller than the newer Wan 2.2 models, so it suits mid-range graphics cards. Text only: it cannot animate a picture. Expect a few minutes per clip and less detail than bigger models.",
+   "tags": [
+    "video",
+    "text-to-video",
+    "animation"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 5,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "video"
+    ]
+   },
+   "run": {
+    "mode": "video",
+    "args": [
+     "-M",
+     "vid_gen",
+     "--cfg-scale",
+     "6.0",
+     "--sampling-method",
+     "euler",
+     "--flow-shift",
+     "3.0",
+     "--diffusion-fa",
+     "--vae-tiling"
+    ],
+    "defaults": {
+     "steps": 20,
+     "width": 832,
+     "height": 480,
+     "frames": 33,
+     "fps": 16
+    }
+   },
+   "variants": [
+    {
+     "id": "q5",
+     "label": "Q5 (6 GB cards)",
+     "tier": "balanced",
+     "vram_gb": 6,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+       "path": "Wan2.1-T2V-1.3B-Q5_K_M.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+       "path": "split_files/vae/wan_2.1_vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "t5",
+       "repo": "city96/umt5-xxl-encoder-gguf",
+       "path": "umt5-xxl-encoder-Q4_K_S.gguf",
+       "arg": "--t5xxl"
+      }
+     ],
+     "disk_gb": 4.84
+    },
+    {
+     "id": "q8",
+     "label": "Q8 (8 GB cards, best quality)",
+     "tier": "balanced",
+     "vram_gb": 8,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+       "path": "Wan2.1-T2V-1.3B-Q8_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+       "path": "split_files/vae/wan_2.1_vae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "t5",
+       "repo": "city96/umt5-xxl-encoder-gguf",
+       "path": "umt5-xxl-encoder-Q5_K_M.gguf",
+       "arg": "--t5xxl"
+      }
+     ],
+     "disk_gb": 5.94
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/main/assets/vben_1.3b_vs_sota.png",
+     "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/main/assets/comp_effic.png",
+     "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/main/assets/video_vae_res.jpg",
+     "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/main/assets/video_dit_arch.jpg"
+    ],
+    "demos": [
+     {
+      "type": "video",
+      "src": "/catalog-media/wan2.1-t2v-1.3b/demo-1.webm",
+      "caption": "Text to video",
+      "prompt": "A red fox trots through fresh snow in a quiet pine forest at sunrise, soft golden light, slow camera pan",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 725,
+    "downloads": 117148,
+    "updated": "2025-03-01"
+   }
+  },
+  {
+   "id": "wan2.2-ti2v-5b",
+   "name": "Wan 2.2 TI2V 5B",
+   "publisher": "Wan-AI (Alibaba)",
+   "category": "video",
+   "app": "video",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Text or image to short video clips. Runs on 8 GB+ graphics cards.",
+   "description": "Wan 2.2's small text-and-image-to-video model. Type what should happen, or start from a picture, and get a short clip (about 2-5 seconds). Runs through stable-diffusion.cpp, so it works on NVIDIA (CUDA) and AMD/Intel (Vulkan) cards. A 2-second clip takes a few minutes on a mid-range GPU.",
+   "tags": [
+    "video",
+    "animation",
+    "text-to-video",
+    "image-to-video"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+   "status": "V",
+   "cpu_ok": false,
+   "quality": 6,
+   "io": {
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "video"
+    ]
+   },
+   "run": {
+    "mode": "video",
+    "args": [
+     "-M",
+     "vid_gen",
+     "--cfg-scale",
+     "6.0",
+     "--sampling-method",
+     "euler",
+     "--flow-shift",
+     "3.0",
+     "--diffusion-fa",
+     "--vae-tiling"
+    ],
+    "defaults": {
+     "steps": 20,
+     "width": 832,
+     "height": 480,
+     "frames": 33,
+     "fps": 16
+    }
+   },
+   "variants": [
+    {
+     "id": "q4",
+     "label": "Q4 (8 GB cards)",
+     "tier": "balanced",
+     "vram_gb": 8,
+     "ram_gb": 16,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+       "path": "Wan2.2-TI2V-5B-Q4_K_S.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+       "path": "VAE/Wan2.2_VAE.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "t5",
+       "repo": "city96/umt5-xxl-encoder-gguf",
+       "path": "umt5-xxl-encoder-Q4_K_S.gguf",
+       "arg": "--t5xxl"
+      }
+     ],
+     "disk_gb": 8.02
+    },
+    {
+     "id": "q8",
+     "label": "Q8 (12 GB+ cards, best quality)",
+     "tier": "high",
+     "vram_gb": 12,
+     "ram_gb": 24,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+       "path": "Wan2.2-TI2V-5B-Q8_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+       "path": "VAE/Wan2.2_VAE.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "t5",
+       "repo": "city96/umt5-xxl-encoder-gguf",
+       "path": "umt5-xxl-encoder-Q5_K_M.gguf",
+       "arg": "--t5xxl"
+      }
+     ],
+     "disk_gb": 10.96
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/assets/comp_effic.png",
+     "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/assets/moe_arch.png",
+     "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/assets/moe_2.png",
+     "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/assets/vae.png"
+    ],
+    "demos": [
+     {
+      "type": "video",
+      "src": "/catalog-media/wan2.2-ti2v-5b/demo-1.webm",
+      "caption": "Text to video",
+      "prompt": "A red fox trots through fresh snow in a quiet pine forest at sunrise, soft golden light, slow camera pan",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 1302,
+    "downloads": 23312,
+    "updated": "2025-08-07"
+   }
+  },
+  {
+   "id": "whisper-large-v3-turbo",
+   "name": "Whisper large-v3 turbo",
+   "publisher": "OpenAI",
+   "category": "speech-to-text",
+   "app": "transcribe",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Transcribe and subtitle audio/video in ~99 languages, or translate speech to English. The default.",
+   "description": "Transcribe and subtitle audio/video in ~99 languages, or translate speech to English. The default.",
+   "tags": [
+    "transcribe",
+    "subtitles",
+    "99 languages",
+    "translate-to-english"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/openai/whisper-large-v3-turbo",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "audio"
+    ],
+    "out": [
+     "text",
+     "subtitles"
+    ]
+   },
+   "run": {
+    "engine": "whisper"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "CTranslate2",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 6,
+     "disk_gb": 1.62,
+     "files": [
+      {
+       "role": "model",
+       "repo": "deepdml/faster-whisper-large-v3-turbo-ct2",
+       "include": [
+        "*.bin",
+        "*.json",
+        "*.txt"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 3562,
+    "downloads": 4537016,
+    "updated": "2024-10-04"
+   }
+  },
+  {
+   "id": "whisper-large-v3",
+   "name": "Whisper large-v3",
+   "publisher": "OpenAI",
+   "category": "speech-to-text",
+   "app": "transcribe",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Most accurate Whisper for difficult audio and rare languages; slower.",
+   "description": "Most accurate Whisper for difficult audio and rare languages; slower.",
+   "tags": [
+    "transcribe",
+    "subtitles",
+    "accurate"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/openai/whisper-large-v3",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "audio"
+    ],
+    "out": [
+     "text",
+     "subtitles"
+    ]
+   },
+   "run": {
+    "engine": "whisper"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "CTranslate2",
+     "tier": "balanced",
+     "vram_gb": 0,
+     "ram_gb": 8,
+     "disk_gb": 3.09,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Systran/faster-whisper-large-v3",
+       "include": [
+        "*.bin",
+        "*.json",
+        "*.txt"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": []
+   },
+   "stats": {
+    "likes": 6583,
+    "downloads": 3036228,
+    "updated": "2024-08-12"
+   }
+  },
+  {
+   "id": "whisper-small",
+   "name": "Whisper small",
+   "publisher": "OpenAI",
+   "category": "speech-to-text",
+   "app": "transcribe",
+   "runtime": "speech",
+   "available": true,
+   "summary": "Quick, light transcription for older PCs (multilingual, lower accuracy).",
+   "description": "Quick, light transcription for older PCs (multilingual, lower accuracy).",
+   "tags": [
+    "transcribe",
+    "subtitles",
+    "fast"
+   ],
+   "license": {
+    "id": "mit",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/openai/whisper-small",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 4,
+   "io": {
+    "in": [
+     "audio"
+    ],
+    "out": [
+     "text",
+     "subtitles"
+    ]
+   },
+   "run": {
+    "engine": "whisper"
+   },
+   "variants": [
+    {
+     "id": "default",
+     "label": "CTranslate2",
+     "tier": "eco",
+     "vram_gb": 0,
+     "ram_gb": 2,
+     "disk_gb": 0.49,
+     "files": [
+      {
+       "role": "model",
+       "repo": "Systran/faster-whisper-small",
+       "include": [
+        "*.bin",
+        "*.json",
+        "*.txt"
+       ]
+      }
+     ]
+    }
+   ],
+   "gated": false,
+   "media": {
+    "images": [],
+    "demos": [
+     {
+      "type": "audio",
+      "src": "/catalog-media/whisper-small/demo-input.wav",
+      "caption": "Input recording",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     },
+     {
+      "type": "text",
+      "caption": "Transcript",
+      "prompt": "Transcribe the recording above",
+      "output": "Meeting notes, we agreed to ship the new menu on Friday, and Priya will send the final designs.",
+      "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+     }
+    ]
+   },
+   "stats": {
+    "likes": 652,
+    "downloads": 5844153,
+    "updated": "2024-02-29"
+   }
+  },
+  {
+   "id": "z-image-turbo",
+   "name": "Z-Image Turbo",
+   "publisher": "Tongyi-MAI (Alibaba)",
+   "category": "image",
+   "app": "image",
+   "runtime": "sdcpp",
+   "available": true,
+   "summary": "Fast, photoreal text-to-image in 8 steps, with readable text in pictures. Apache-2.0.",
+   "description": "6B-parameter distilled image model. Generates a 1024×1024 image in about 3 s on a top GPU and runs on 4–6 GB cards with offloading. Good at photos, posters and text inside images.",
+   "tags": [
+    "text-to-image",
+    "photo",
+    "poster",
+    "fast"
+   ],
+   "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+   },
+   "homepage": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+   "status": "V",
+   "cpu_ok": true,
+   "quality": 8,
+   "io": {
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ]
+   },
+   "run": {
+    "args": [
+     "--cfg-scale",
+     "1.0",
+     "--attn-type",
+     "auto"
+    ],
+    "defaults": {
+     "steps": 8,
+     "width": 1024,
+     "height": 1024
+    }
+   },
+   "variants": [
+    {
+     "id": "q3",
+     "label": "Q3 · low memory",
+     "tier": "eco",
+     "vram_gb": 4,
+     "ram_gb": 16,
+     "disk_gb": 5.98,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "leejet/Z-Image-Turbo-GGUF",
+       "path": "z_image_turbo-Q3_K.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Z-Image-Turbo",
+       "path": "split_files/vae/ae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+       "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "label": "Q4 · balanced",
+     "tier": "balanced",
+     "vram_gb": 7,
+     "ram_gb": 16,
+     "disk_gb": 6.7,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "leejet/Z-Image-Turbo-GGUF",
+       "path": "z_image_turbo-Q4_K.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Z-Image-Turbo",
+       "path": "split_files/vae/ae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+       "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "label": "Q8 · best quality",
+     "tier": "high",
+     "vram_gb": 10,
+     "ram_gb": 16,
+     "disk_gb": 9.41,
+     "files": [
+      {
+       "role": "diffusion",
+       "repo": "leejet/Z-Image-Turbo-GGUF",
+       "path": "z_image_turbo-Q8_0.gguf",
+       "arg": "--diffusion-model"
+      },
+      {
+       "role": "vae",
+       "repo": "Comfy-Org/Z-Image-Turbo",
+       "path": "split_files/vae/ae.safetensors",
+       "arg": "--vae"
+      },
+      {
+       "role": "llm",
+       "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+       "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+       "arg": "--llm"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "images": [
+     "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image/q8_0.png",
+     "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image/q4_K.png"
+    ]
+   },
+   "gated": false,
+   "stats": {
+    "likes": 5439,
+    "downloads": 861231,
+    "updated": "2026-01-30"
+   }
+  }
+ ],
+ "pipelines": [
+  {
+   "id": "animated-story-scene",
+   "name": "Animated story scene with narration",
+   "category": "video",
+   "description": "A local model writes a short scene and a shot description; the shot is drawn, animated, and the scene is narrated. Combine them in any video editor.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "Story idea",
+     "default": "A tiny robot finds a flower growing on Mars"
+    }
+   ],
+   "steps": [
+    {
+     "id": "write",
+     "uses": "llm",
+     "label": "Write the scene",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write a 60-word narrated scene for a short animated film. Plain text only.",
+      "prompt": "{{inputs.idea}}"
+     }
+    },
+    {
+     "id": "shot",
+     "uses": "llm",
+     "label": "Describe the shot",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image prompt (max 50 words) for the key shot of this scene: subject, setting, lighting, 3D animated film style. Output the prompt only.",
+      "prompt": "{{steps.write.text}}"
+     }
+    },
+    {
+     "id": "draw",
+     "uses": "image",
+     "label": "Draw the shot",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.shot.text}}",
+      "width": "832",
+      "height": "480"
+     }
+    },
+    {
+     "id": "animate",
+     "uses": "video",
+     "label": "Animate",
+     "model": {
+      "app": "video",
+      "prefer": [
+       "wan2.2-ti2v-5b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.shot.text}}, gentle motion",
+      "image": "{{steps.draw.image}}",
+      "seconds": "2"
+     }
+    },
+    {
+     "id": "narrate",
+     "uses": "speak",
+     "label": "Narrate",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.write.text}}",
+      "voice": "am_michael"
+     }
+    }
+   ],
+   "output": "animate"
+  },
+  {
+   "id": "blog-post-with-cover",
+   "name": "Blog post with cover image",
+   "category": "writing",
+   "description": "Type a topic: a local model writes a short blog post, describes a matching cover image, draws the cover, and saves it to your export folder.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "topic",
+     "type": "text",
+     "label": "Blog post topic",
+     "default": "How to start a small herb garden on a balcony"
+    },
+    {
+     "id": "target",
+     "type": "text",
+     "label": "Export folder (name from Settings; leave blank for the first one)",
+     "default": ""
+    }
+   ],
+   "steps": [
+    {
+     "id": "article",
+     "uses": "llm",
+     "label": "Write the blog post",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You are a friendly blogger. Write a blog post of about 300 words with a title, a short intro, 3 simple tips with headings, and a short conclusion. Plain text with simple Markdown headings only.",
+      "prompt": "Topic: {{inputs.topic}}",
+      "max_tokens": "1200"
+     }
+    },
+    {
+     "id": "cover_prompt",
+     "uses": "llm",
+     "label": "Describe the cover image",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for a blog cover photo about the post below. Include the main subject, setting, bright natural lighting and a clean composition. Output the prompt only.",
+      "prompt": "{{steps.article.text}}"
+     }
+    },
+    {
+     "id": "cover",
+     "uses": "image",
+     "label": "Make the cover image",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.cover_prompt.text}}",
+      "width": "832",
+      "height": "480"
+     }
+    },
+    {
+     "id": "export",
+     "uses": "export",
+     "label": "Save the cover to your export folder",
+     "with": {
+      "file": "{{steps.cover.image}}",
+      "target": "{{inputs.target}}"
+     }
+    }
+   ],
+   "output": "export"
+  },
+  {
+   "id": "game-asset-pack",
+   "name": "Game asset pack for Unity",
+   "category": "game",
+   "description": "Turn a game asset idea into a transparent sprite and a 16-bit depth map for parallax. Export both PNGs to your Unity project.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "asset",
+     "type": "text",
+     "label": "Describe your game asset",
+     "default": "A moss-covered stone archway with glowing blue runes, painted fantasy game art"
+    },
+    {
+     "id": "target",
+     "type": "text",
+     "label": "Unity export target (name from Settings)",
+     "default": ""
+    }
+   ],
+   "steps": [
+    {
+     "id": "prompt",
+     "uses": "llm",
+     "label": "Write the image prompt",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "qwen3.5-9b",
+       "gemma-4-12b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for an isolated game sprite. Keep the entire asset centered against a plain contrasting background and use clear depth cues on the asset. Output only the prompt.",
+      "prompt": "{{inputs.asset}}",
+      "max_tokens": "200"
+     }
+    },
+    {
+     "id": "draw",
+     "uses": "image",
+     "label": "Generate the asset",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "flux.2-klein-4b",
+       "z-image-turbo"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.prompt.text}}"
+     }
+    },
+    {
+     "id": "sprite",
+     "uses": "remove-bg",
+     "label": "Make a transparent sprite",
+     "with": {
+      "image": "{{steps.draw.image}}"
+     }
+    },
+    {
+     "id": "depth",
+     "uses": "depth",
+     "label": "Create a depth map for parallax",
+     "with": {
+      "image": "{{steps.draw.image}}"
+     }
+    },
+    {
+     "id": "export_sprite",
+     "uses": "export",
+     "label": "Export sprite to Unity",
+     "with": {
+      "file": "{{steps.sprite.image}}",
+      "target": "{{inputs.target}}"
+     }
+    },
+    {
+     "id": "export_depth",
+     "uses": "export",
+     "label": "Export depth map to Unity",
+     "with": {
+      "file": "{{steps.depth.depth16}}",
+      "target": "{{inputs.target}}"
+     }
+    }
+   ],
+   "output": "export_depth"
+  },
+  {
+   "id": "game-texture-to-unity",
+   "name": "Game art straight into Unity",
+   "category": "game",
+   "description": "Describe an asset (icon, background, sprite, texture); a local model writes a strong prompt, the image is generated and copied into your Unity / Godot project.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "asset",
+     "type": "text",
+     "label": "What do you need?",
+     "default": "A glowing blue health potion icon, flat game UI style"
+    },
+    {
+     "id": "target",
+     "type": "text",
+     "label": "Export target (name from Settings)",
+     "default": ""
+    }
+   ],
+   "steps": [
+    {
+     "id": "prompt",
+     "uses": "llm",
+     "label": "Write the image prompt",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "qwen3.5-9b",
+       "gemma-4-12b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for a game asset. Centered subject, clean plain background, consistent game art style. Output the prompt only.",
+      "prompt": "{{inputs.asset}}"
+     }
+    },
+    {
+     "id": "draw",
+     "uses": "image",
+     "label": "Generate",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "flux.2-klein-4b",
+       "z-image-turbo"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.prompt.text}}"
+     }
+    },
+    {
+     "id": "export",
+     "uses": "export",
+     "label": "Send to game engine",
+     "with": {
+      "file": "{{steps.draw.image}}",
+      "target": "{{inputs.target}}"
+     }
+    }
+   ],
+   "output": "export"
+  },
+  {
+   "id": "idea-to-video",
+   "name": "Idea to video clip",
+   "category": "video",
+   "description": "Type a rough idea; a local model turns it into a detailed scene description, then a video model animates it.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "Your idea",
+     "default": "a paper boat sailing down a rainy city street"
+    }
+   ],
+   "steps": [
+    {
+     "id": "scene",
+     "uses": "llm",
+     "label": "Describe the scene",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Rewrite the idea as one text-to-video prompt (max 70 words): subject, action, setting, camera movement, lighting, style. Output the prompt only.",
+      "prompt": "{{inputs.idea}}"
+     }
+    },
+    {
+     "id": "clip",
+     "uses": "video",
+     "label": "Animate",
+     "model": {
+      "app": "video",
+      "prefer": [
+       "wan2.2-ti2v-5b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.scene.text}}",
+      "seconds": "2"
+     }
+    }
+   ],
+   "output": "clip"
+  },
+  {
+   "id": "lecture-to-quiz",
+   "name": "Lecture to quiz",
+   "category": "study",
+   "description": "Drop in a lecture, class or talk recording: it is transcribed offline, then turned into a multiple-choice quiz with an answer key so you can test yourself.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "recording",
+     "type": "audio",
+     "label": "Lecture or talk recording (audio or video)"
+    }
+   ],
+   "steps": [
+    {
+     "id": "transcribe",
+     "uses": "transcribe",
+     "label": "Transcribe the lecture",
+     "model": {
+      "app": "transcribe",
+      "prefer": [
+       "whisper-large-v3-turbo",
+       "parakeet-tdt-0.6b-v3",
+       "whisper-small"
+      ]
+     },
+     "with": {
+      "input": "{{inputs.recording}}"
+     }
+    },
+    {
+     "id": "quiz",
+     "uses": "llm",
+     "label": "Write the quiz",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "granite-4.2-8b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You are a teacher. Read the lecture transcript and write 5 multiple-choice questions about its main ideas. Each question has options A, B, C and D. After the questions, add an Answer Key giving the correct letter and a one-line reason for each answer. Plain text only.",
+      "prompt": "Lecture transcript:\n\n{{steps.transcribe.text}}",
+      "max_tokens": "2000"
+     }
+    }
+   ],
+   "output": "quiz"
+  },
+  {
+   "id": "meeting-notes",
+   "name": "Recording to notes",
+   "category": "productivity",
+   "description": "Turn a lecture, meeting or call recording into a summary with key points and action items.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "recording",
+     "type": "audio",
+     "label": "Recording (audio or video)"
+    }
+   ],
+   "steps": [
+    {
+     "id": "transcribe",
+     "uses": "transcribe",
+     "label": "Transcribe",
+     "model": {
+      "app": "transcribe",
+      "prefer": [
+       "whisper-large-v3-turbo",
+       "parakeet-tdt-0.6b-v3",
+       "whisper-small"
+      ]
+     },
+     "with": {
+      "input": "{{inputs.recording}}"
+     }
+    },
+    {
+     "id": "notes",
+     "uses": "llm",
+     "label": "Summarize",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "granite-4.2-8b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Summarize the transcript as Markdown: a 3-sentence summary, key points, decisions, and action items with owners if mentioned.",
+      "prompt": "{{steps.transcribe.text}}",
+      "max_tokens": "3000"
+     }
+    }
+   ],
+   "output": "notes"
+  },
+  {
+   "id": "photo-makeover",
+   "name": "Photo makeover",
+   "category": "image",
+   "description": "Upload a photo, describe the changes you want, and get an upscaled version of the edited image.",
+   "tier": "high",
+   "inputs": [
+    {
+     "id": "photo",
+     "type": "image",
+     "label": "Choose a PNG or JPEG"
+    },
+    {
+     "id": "instruction",
+     "type": "text",
+     "label": "How should the photo change?",
+     "default": "Give the photo warm golden-hour lighting and keep the subject and composition intact."
+    }
+   ],
+   "steps": [
+    {
+     "id": "edit",
+     "uses": "edit-image",
+     "label": "Apply your edit",
+     "with": {
+      "image": "{{inputs.photo}}",
+      "instruction": "{{inputs.instruction}}"
+     }
+    },
+    {
+     "id": "upscale",
+     "uses": "upscale",
+     "label": "Upscale the edited photo",
+     "with": {
+      "image": "{{steps.edit.image}}"
+     }
+    }
+   ],
+   "output": "upscale"
+  },
+  {
+   "id": "picture-to-animation",
+   "name": "Picture, then animate it",
+   "category": "video",
+   "description": "Generate a still image of your scene first (fast, so you see the look), then bring it to life as a short video that starts from that picture.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "scene",
+     "type": "text",
+     "label": "Scene",
+     "default": "a cozy pixel-art bakery at dawn, warm light, steam rising from fresh bread"
+    }
+   ],
+   "steps": [
+    {
+     "id": "still",
+     "uses": "image",
+     "label": "Make the picture",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{inputs.scene}}",
+      "width": "832",
+      "height": "480"
+     }
+    },
+    {
+     "id": "move",
+     "uses": "video",
+     "label": "Animate it",
+     "model": {
+      "app": "video",
+      "prefer": [
+       "wan2.2-ti2v-5b"
+      ]
+     },
+     "with": {
+      "prompt": "{{inputs.scene}}, gentle natural motion, subtle camera push-in",
+      "image": "{{steps.still.image}}",
+      "seconds": "2"
+     }
+    }
+   ],
+   "output": "move"
+  },
+  {
+   "id": "podcast-intro",
+   "name": "Podcast intro with voiceover",
+   "category": "audio",
+   "description": "Type what your podcast is about: a local model writes a short spoken intro and a natural voice reads it aloud, ready to put at the start of your show.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "topic",
+     "type": "text",
+     "label": "What is your podcast about?",
+     "default": "A weekly show about small robots fixing old bicycles"
+    },
+    {
+     "id": "voice",
+     "type": "text",
+     "label": "Voice (Kokoro name, e.g. am_michael, af_heart, bm_george)",
+     "default": "am_michael"
+    }
+   ],
+   "steps": [
+    {
+     "id": "script",
+     "uses": "llm",
+     "label": "Write the intro script",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "gemma-4-e4b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write a 60-word spoken intro for a podcast. Use a friendly tone. Say the show topic, what listeners will get from it, and invite them to listen. Plain text for reading aloud only: no headings, no stage directions, no emojis.",
+      "prompt": "Podcast topic: {{inputs.topic}}",
+      "max_tokens": "300"
+     }
+    },
+    {
+     "id": "speak",
+     "uses": "speak",
+     "label": "Read the intro aloud",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.script.text}}",
+      "voice": "{{inputs.voice}}"
+     }
+    }
+   ],
+   "output": "speak"
+  },
+  {
+   "id": "product-ad",
+   "name": "Product ad with voiceover",
+   "category": "marketing",
+   "description": "Describe a product: a local model writes a short ad script, creates a matching ad image, and reads the script aloud as a voiceover.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "product",
+     "type": "text",
+     "label": "Describe your product",
+     "default": "A compact ceramic pour-over coffee dripper that makes one perfect cup at your desk"
+    },
+    {
+     "id": "voice",
+     "type": "text",
+     "label": "Voice (Kokoro name, e.g. af_heart, am_michael, bm_george)",
+     "default": "am_michael"
+    }
+   ],
+   "steps": [
+    {
+     "id": "copy",
+     "uses": "llm",
+     "label": "Write the ad script",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You write short ads. Write a 45-word voiceover ad for the product. Start with a hook, name one main benefit, and end with a call to action. Plain text only: no headings, no emojis.",
+      "prompt": "{{inputs.product}}",
+      "max_tokens": "300"
+     }
+    },
+    {
+     "id": "visual",
+     "uses": "llm",
+     "label": "Describe the ad image",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for a product ad photo. Show the product clearly as the hero, clean simple background, bright studio lighting, professional advertising photography style. Output the prompt only.",
+      "prompt": "Product: {{inputs.product}}",
+      "max_tokens": "200"
+     }
+    },
+    {
+     "id": "image",
+     "uses": "image",
+     "label": "Create the ad image",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.visual.text}}",
+      "width": "832",
+      "height": "832"
+     }
+    },
+    {
+     "id": "voiceover",
+     "uses": "speak",
+     "label": "Read the voiceover",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.copy.text}}",
+      "voice": "{{inputs.voice}}"
+     }
+    }
+   ],
+   "output": "voiceover"
+  },
+  {
+   "id": "product-photo-studio",
+   "name": "Product photo studio",
+   "category": "marketing",
+   "description": "Describe your product to create a studio shot. Remove the background and upscale the transparent PNG to 4× its original dimensions.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "product",
+     "type": "text",
+     "label": "Describe your product",
+     "default": "A matte white ceramic pour-over coffee dripper with a walnut handle"
+    }
+   ],
+   "steps": [
+    {
+     "id": "prompt",
+     "uses": "llm",
+     "label": "Write the image prompt",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "qwen3.5-9b",
+       "gemma-4-12b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for a professional studio product photo. Show the whole product with space around it, soft studio lighting, and a plain contrasting background. Output only the prompt.",
+      "prompt": "{{inputs.product}}",
+      "max_tokens": "200"
+     }
+    },
+    {
+     "id": "photo",
+     "uses": "image",
+     "label": "Generate the studio shot",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "flux.2-klein-4b",
+       "z-image-turbo"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.prompt.text}}"
+     }
+    },
+    {
+     "id": "cutout",
+     "uses": "remove-bg",
+     "label": "Remove the background",
+     "with": {
+      "image": "{{steps.photo.image}}"
+     }
+    },
+    {
+     "id": "upscale",
+     "uses": "upscale",
+     "label": "Upscale the transparent shot",
+     "with": {
+      "image": "{{steps.cutout.image}}"
+     }
+    }
+   ],
+   "output": "upscale"
+  },
+  {
+   "id": "social-post-pack",
+   "name": "Social post captions with image",
+   "category": "social",
+   "description": "Describe what you want to post: a local model writes ready-to-copy captions for Instagram, X and LinkedIn, and creates a matching square picture.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "What is your post about?",
+     "default": "A weekend sale: 20% off handmade ceramic mugs at a small local shop"
+    },
+    {
+     "id": "tone",
+     "type": "text",
+     "label": "Tone (e.g. friendly, funny, professional)",
+     "default": "friendly and upbeat"
+    }
+   ],
+   "steps": [
+    {
+     "id": "captions",
+     "uses": "llm",
+     "label": "Write the captions",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write short social media captions for the post idea. Give one caption for Instagram (with 3 hashtags), one very short caption for X/Twitter (under 20 words), and one caption for LinkedIn (2 sentences). Label each network. Plain text only.",
+      "prompt": "Post idea: {{inputs.idea}}\nTone: {{inputs.tone}}",
+      "max_tokens": "700"
+     }
+    },
+    {
+     "id": "visual",
+     "uses": "llm",
+     "label": "Describe the picture",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 50 words) for a bright, eye-catching social media photo that matches the post idea. Main subject in focus, simple clean background, good lighting. Output the prompt only.",
+      "prompt": "{{inputs.idea}}",
+      "max_tokens": "200"
+     }
+    },
+    {
+     "id": "image",
+     "uses": "image",
+     "label": "Create the picture",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.visual.text}}",
+      "width": "832",
+      "height": "832"
+     }
+    }
+   ],
+   "output": "image"
+  },
+  {
+   "id": "story-audiobook",
+   "name": "Idea to audiobook",
+   "category": "story",
+   "description": "Give an idea; a local model writes a short story and a natural voice narrates it.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "Story idea",
+     "default": "A shy robot who learns to paint at night"
+    },
+    {
+     "id": "voice",
+     "type": "text",
+     "label": "Narrator voice",
+     "default": "bm_george"
+    }
+   ],
+   "steps": [
+    {
+     "id": "write",
+     "uses": "llm",
+     "label": "Write the story",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "gemma-4-e4b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You are a children's author. Write vivid, warm stories of about 300 words. Plain text only, no headings or markdown.",
+      "prompt": "{{inputs.idea}}"
+     }
+    },
+    {
+     "id": "narrate",
+     "uses": "speak",
+     "label": "Narrate",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.write.text}}",
+      "voice": "{{inputs.voice}}"
+     }
+    }
+   ],
+   "output": "narrate"
+  },
+  {
+   "id": "story-picture-book",
+   "name": "Illustrated story page",
+   "category": "story",
+   "description": "A story, an illustration that matches it, and a narration, all generated offline.",
+   "tier": "balanced",
+   "inputs": [
+    {
+     "id": "idea",
+     "type": "text",
+     "label": "Story idea",
+     "default": "A fox who runs a tiny tea shop in the forest"
+    }
+   ],
+   "steps": [
+    {
+     "id": "write",
+     "uses": "llm",
+     "label": "Write the story",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write a 150-word children's story. Plain text only.",
+      "prompt": "{{inputs.idea}}"
+     }
+    },
+    {
+     "id": "prompt",
+     "uses": "llm",
+     "label": "Describe the illustration",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "Write one image-generation prompt (max 60 words) for a storybook illustration of the key scene: subject, setting, lighting, soft watercolor style. Output the prompt only.",
+      "prompt": "{{steps.write.text}}"
+     }
+    },
+    {
+     "id": "draw",
+     "uses": "image",
+     "label": "Illustrate",
+     "model": {
+      "app": "image",
+      "prefer": [
+       "z-image-turbo",
+       "flux.2-klein-4b"
+      ]
+     },
+     "with": {
+      "prompt": "{{steps.prompt.text}}"
+     }
+    },
+    {
+     "id": "narrate",
+     "uses": "speak",
+     "label": "Narrate",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.write.text}}",
+      "voice": "af_heart"
+     }
+    }
+   ],
+   "output": "draw"
+  },
+  {
+   "id": "subtitle-translate",
+   "name": "Subtitles in another language",
+   "category": "voice",
+   "description": "Drop in a video or audio file: it is transcribed offline, then the subtitles are translated with timestamps kept.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "media",
+     "type": "audio",
+     "label": "Video or audio file"
+    },
+    {
+     "id": "language",
+     "type": "text",
+     "label": "Translate subtitles to",
+     "default": "Hindi"
+    }
+   ],
+   "steps": [
+    {
+     "id": "transcribe",
+     "uses": "transcribe",
+     "label": "Transcribe speech",
+     "model": {
+      "app": "transcribe",
+      "prefer": [
+       "whisper-large-v3-turbo",
+       "whisper-small"
+      ]
+     },
+     "with": {
+      "input": "{{inputs.media}}"
+     }
+    },
+    {
+     "id": "translate",
+     "uses": "llm",
+     "label": "Translate subtitles",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You translate SRT subtitle files. Keep every number and timestamp line exactly as is. Translate only the text lines. Output the complete SRT and nothing else.",
+      "prompt": "Translate these subtitles to {{inputs.language}}:\n\n{{steps.transcribe.srt_text}}",
+      "max_tokens": "8000"
+     }
+    }
+   ],
+   "output": "translate"
+  },
+  {
+   "id": "translate-and-speak",
+   "name": "Translate text and hear it",
+   "category": "language",
+   "description": "Type or paste any text, choose a language: a local model translates it, then a natural voice reads the translation aloud in that language.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "text",
+     "type": "text",
+     "label": "Text to translate",
+     "default": "Welcome! Your room is ready and breakfast is served from eight o'clock."
+    },
+    {
+     "id": "language",
+     "type": "text",
+     "label": "Target language",
+     "default": "Spanish"
+    },
+    {
+     "id": "voice",
+     "type": "text",
+     "label": "Voice (Kokoro name: ef_dora Spanish, ff_siwis French, hf_alpha Hindi, af_heart English)",
+     "default": "ef_dora"
+    }
+   ],
+   "steps": [
+    {
+     "id": "translate",
+     "uses": "llm",
+     "label": "Translate",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You are a translator. Reply with the translation only. Do not add notes or explanations.",
+      "prompt": "Translate to {{inputs.language}}:\n\n{{inputs.text}}"
+     }
+    },
+    {
+     "id": "speak",
+     "uses": "speak",
+     "label": "Read the translation aloud",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.translate.text}}",
+      "voice": "{{inputs.voice}}"
+     }
+    }
+   ],
+   "output": "speak"
+  },
+  {
+   "id": "voice-translate",
+   "name": "Speak it in another language",
+   "category": "voice",
+   "description": "Record or pick a voice note: it is transcribed, translated, and read aloud by a natural voice in the target language.",
+   "tier": "eco",
+   "inputs": [
+    {
+     "id": "audio",
+     "type": "audio",
+     "label": "Voice note or audio file"
+    },
+    {
+     "id": "language",
+     "type": "text",
+     "label": "Target language",
+     "default": "Spanish"
+    },
+    {
+     "id": "voice",
+     "type": "text",
+     "label": "Voice (Kokoro name, e.g. ef_dora for Spanish, hf_alpha for Hindi)",
+     "default": "ef_dora"
+    }
+   ],
+   "steps": [
+    {
+     "id": "transcribe",
+     "uses": "transcribe",
+     "label": "Transcribe",
+     "model": {
+      "app": "transcribe",
+      "prefer": [
+       "whisper-large-v3-turbo",
+       "parakeet-tdt-0.6b-v3"
+      ]
+     },
+     "with": {
+      "input": "{{inputs.audio}}"
+     }
+    },
+    {
+     "id": "translate",
+     "uses": "llm",
+     "label": "Translate",
+     "model": {
+      "app": "chat",
+      "prefer": [
+       "gemma-4-12b",
+       "qwen3.5-9b",
+       "qwen3.5-4b"
+      ]
+     },
+     "with": {
+      "system": "You are a translator. Reply with the translation only.",
+      "prompt": "Translate to {{inputs.language}}:\n\n{{steps.transcribe.text}}"
+     }
+    },
+    {
+     "id": "speak",
+     "uses": "speak",
+     "label": "Read it aloud",
+     "model": {
+      "app": "speak",
+      "prefer": [
+       "kokoro-82m"
+      ]
+     },
+     "with": {
+      "text": "{{steps.translate.text}}",
+      "voice": "{{inputs.voice}}"
+     }
+    }
+   ],
+   "output": "speak"
+  }
+ ]
+}

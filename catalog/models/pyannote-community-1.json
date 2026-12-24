@@ -1,0 +1,49 @@
+{
+  "id": "pyannote-community-1",
+  "name": "pyannote community-1",
+  "publisher": "pyannote",
+  "category": "speech-to-text",
+  "app": "diarize",
+  "runtime": "python",
+  "available": false,
+  "summary": "Who spoke when: splits a recording by speaker (needed for dubbing).",
+  "description": "Who spoke when: splits a recording by speaker (needed for dubbing).",
+  "tags": [
+    "diarization"
+  ],
+  "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Gated: accept terms on Hugging Face with your token."
+  },
+  "homepage": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": true,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "pyannote/speaker-diarization-community-1",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

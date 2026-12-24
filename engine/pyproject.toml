@@ -1,0 +1,26 @@
+[project]
+name = "aistore-engine"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Arjun", email = "135985341+araya-code@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168",
+    "httpx>=0.29",
+    "huggingface-hub>=2.8",
+    "llmfit>=1.1.27",
+    "mcp>=2.4",
+    "psutil>=7",
+    "python-multipart>=0.0.37",
+    "uvicorn[standard]>=0.58",
+]
+
+[project.scripts]
+aistore-engine = "aistore_engine:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"

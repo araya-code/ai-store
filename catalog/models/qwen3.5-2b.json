@@ -1,0 +1,64 @@
+{
+  "id": "qwen3.5-2b",
+  "name": "Qwen3.5 2B",
+  "publisher": "Qwen (Alibaba)",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Small chat + vision model that understands images; fast on CPU.",
+  "description": "Small chat + vision model that understands images; fast on CPU.",
+  "tags": [
+    "chat",
+    "vision",
+    "cpu"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Qwen/Qwen3.5-2B",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 3,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "eco",
+      "vram_gb": 3.3,
+      "ram_gb": 5.3,
+      "disk_gb": 1.95,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/Qwen3.5-2B-GGUF",
+          "path": "Qwen3.5-2B-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/Qwen3.5-2B-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+engine/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# team orchestration notes and local logs
+.team/
+*.log

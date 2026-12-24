@@ -1,0 +1,73 @@
+{
+  "id": "realesr-general-x4v3",
+  "name": "Real-ESRGAN General x4",
+  "publisher": "xinntao",
+  "category": "image-tools",
+  "app": "image-tool",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Make small or blurry pictures sharp and 4x larger.",
+  "description": "Real-ESRGAN General x4 v3 enlarges a picture four times and cleans up blur, noise and JPEG blocks, fully offline. Where detail is lost it draws plausible texture, so don't treat the result as proof of what was in the original. Pictures longer than 1600 px are shrunk to 1600 px first. This is the small general model in ONNX format (BSD 3-Clause, official weights converted to ONNX). It runs on any CPU.",
+  "tags": [
+    "upscale",
+    "cpu"
+  ],
+  "license": {
+    "id": "bsd-3-clause",
+    "commercial": "yes"
+  },
+  "homepage": "https://github.com/xinntao/Real-ESRGAN",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [
+      "image"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "tool": "upscale"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 8,
+      "disk_gb": 0.005,
+      "files": [
+        {
+          "role": "model",
+          "repo": "vlad-grig/realesr-general-x4v3-onnx",
+          "include": [
+            "onnx/model.onnx"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "compare",
+        "before": "/catalog-media/realesr-general-x4v3/demo-1-before.png",
+        "after": "/catalog-media/realesr-general-x4v3/demo-1.jpg",
+        "caption": "Upscaled 4x",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "compare",
+        "before": "/catalog-media/realesr-general-x4v3/demo-2-before.png",
+        "after": "/catalog-media/realesr-general-x4v3/demo-2.jpg",
+        "caption": "Upscaled 4x",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

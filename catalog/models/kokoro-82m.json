@@ -1,0 +1,530 @@
+{
+  "id": "kokoro-82m",
+  "name": "Kokoro 82M",
+  "publisher": "hexgrad",
+  "category": "text-to-speech",
+  "app": "speak",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Natural text-to-speech with 54 preset voices in 9 languages (incl. Hindi). Runs fast on any CPU.",
+  "description": "An 82M-parameter TTS model that rivals much bigger ones. Runs through sherpa-onnx on CPU, faster than real time. Preset voices only (no voice cloning), so it is safe for audiobooks, narration and game dialogue.",
+  "tags": [
+    "tts",
+    "voice",
+    "audiobook",
+    "hindi",
+    "cpu"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "audio"
+    ]
+  },
+  "run": {
+    "voices": [
+      {
+        "id": 0,
+        "name": "af_alloy",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Alloy"
+      },
+      {
+        "id": 1,
+        "name": "af_aoede",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Aoede"
+      },
+      {
+        "id": 2,
+        "name": "af_bella",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Bella"
+      },
+      {
+        "id": 3,
+        "name": "af_heart",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Heart"
+      },
+      {
+        "id": 4,
+        "name": "af_jessica",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Jessica"
+      },
+      {
+        "id": 5,
+        "name": "af_kore",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Kore"
+      },
+      {
+        "id": 6,
+        "name": "af_nicole",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Nicole"
+      },
+      {
+        "id": 7,
+        "name": "af_nova",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Nova"
+      },
+      {
+        "id": 8,
+        "name": "af_river",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "River"
+      },
+      {
+        "id": 9,
+        "name": "af_sarah",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Sarah"
+      },
+      {
+        "id": 10,
+        "name": "af_sky",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "female",
+        "label": "Sky"
+      },
+      {
+        "id": 11,
+        "name": "am_adam",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Adam"
+      },
+      {
+        "id": 12,
+        "name": "am_echo",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Echo"
+      },
+      {
+        "id": 13,
+        "name": "am_eric",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Eric"
+      },
+      {
+        "id": 14,
+        "name": "am_fenrir",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Fenrir"
+      },
+      {
+        "id": 15,
+        "name": "am_liam",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Liam"
+      },
+      {
+        "id": 16,
+        "name": "am_michael",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Michael"
+      },
+      {
+        "id": 17,
+        "name": "am_onyx",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Onyx"
+      },
+      {
+        "id": 18,
+        "name": "am_puck",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Puck"
+      },
+      {
+        "id": 19,
+        "name": "am_santa",
+        "lang": "en-us",
+        "language": "American English",
+        "gender": "male",
+        "label": "Santa"
+      },
+      {
+        "id": 20,
+        "name": "bf_alice",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "female",
+        "label": "Alice"
+      },
+      {
+        "id": 21,
+        "name": "bf_emma",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "female",
+        "label": "Emma"
+      },
+      {
+        "id": 22,
+        "name": "bf_isabella",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "female",
+        "label": "Isabella"
+      },
+      {
+        "id": 23,
+        "name": "bf_lily",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "female",
+        "label": "Lily"
+      },
+      {
+        "id": 24,
+        "name": "bm_daniel",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "male",
+        "label": "Daniel"
+      },
+      {
+        "id": 25,
+        "name": "bm_fable",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "male",
+        "label": "Fable"
+      },
+      {
+        "id": 26,
+        "name": "bm_george",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "male",
+        "label": "George"
+      },
+      {
+        "id": 27,
+        "name": "bm_lewis",
+        "lang": "en-gb",
+        "language": "British English",
+        "gender": "male",
+        "label": "Lewis"
+      },
+      {
+        "id": 28,
+        "name": "ef_dora",
+        "lang": "es",
+        "language": "Spanish",
+        "gender": "female",
+        "label": "Dora"
+      },
+      {
+        "id": 29,
+        "name": "em_alex",
+        "lang": "es",
+        "language": "Spanish",
+        "gender": "male",
+        "label": "Alex"
+      },
+      {
+        "id": 30,
+        "name": "ff_siwis",
+        "lang": "fr-fr",
+        "language": "French",
+        "gender": "female",
+        "label": "Siwis"
+      },
+      {
+        "id": 31,
+        "name": "hf_alpha",
+        "lang": "hi",
+        "language": "Hindi",
+        "gender": "female",
+        "label": "Alpha"
+      },
+      {
+        "id": 32,
+        "name": "hf_beta",
+        "lang": "hi",
+        "language": "Hindi",
+        "gender": "female",
+        "label": "Beta"
+      },
+      {
+        "id": 33,
+        "name": "hm_omega",
+        "lang": "hi",
+        "language": "Hindi",
+        "gender": "male",
+        "label": "Omega"
+      },
+      {
+        "id": 34,
+        "name": "hm_psi",
+        "lang": "hi",
+        "language": "Hindi",
+        "gender": "male",
+        "label": "Psi"
+      },
+      {
+        "id": 35,
+        "name": "if_sara",
+        "lang": "it",
+        "language": "Italian",
+        "gender": "female",
+        "label": "Sara"
+      },
+      {
+        "id": 36,
+        "name": "im_nicola",
+        "lang": "it",
+        "language": "Italian",
+        "gender": "male",
+        "label": "Nicola"
+      },
+      {
+        "id": 37,
+        "name": "jf_alpha",
+        "lang": "ja",
+        "language": "Japanese",
+        "gender": "female",
+        "label": "Alpha"
+      },
+      {
+        "id": 38,
+        "name": "jf_gongitsune",
+        "lang": "ja",
+        "language": "Japanese",
+        "gender": "female",
+        "label": "Gongitsune"
+      },
+      {
+        "id": 39,
+        "name": "jf_nezumi",
+        "lang": "ja",
+        "language": "Japanese",
+        "gender": "female",
+        "label": "Nezumi"
+      },
+      {
+        "id": 40,
+        "name": "jf_tebukuro",
+        "lang": "ja",
+        "language": "Japanese",
+        "gender": "female",
+        "label": "Tebukuro"
+      },
+      {
+        "id": 41,
+        "name": "jm_kumo",
+        "lang": "ja",
+        "language": "Japanese",
+        "gender": "male",
+        "label": "Kumo"
+      },
+      {
+        "id": 42,
+        "name": "pf_dora",
+        "lang": "pt-br",
+        "language": "Portuguese (BR)",
+        "gender": "female",
+        "label": "Dora"
+      },
+      {
+        "id": 43,
+        "name": "pm_alex",
+        "lang": "pt-br",
+        "language": "Portuguese (BR)",
+        "gender": "male",
+        "label": "Alex"
+      },
+      {
+        "id": 44,
+        "name": "pm_santa",
+        "lang": "pt-br",
+        "language": "Portuguese (BR)",
+        "gender": "male",
+        "label": "Santa"
+      },
+      {
+        "id": 45,
+        "name": "zf_xiaobei",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "female",
+        "label": "Xiaobei"
+      },
+      {
+        "id": 46,
+        "name": "zf_xiaoni",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "female",
+        "label": "Xiaoni"
+      },
+      {
+        "id": 47,
+        "name": "zf_xiaoxiao",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "female",
+        "label": "Xiaoxiao"
+      },
+      {
+        "id": 48,
+        "name": "zf_xiaoyi",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "female",
+        "label": "Xiaoyi"
+      },
+      {
+        "id": 49,
+        "name": "zm_yunjian",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "male",
+        "label": "Yunjian"
+      },
+      {
+        "id": 50,
+        "name": "zm_yunxi",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "male",
+        "label": "Yunxi"
+      },
+      {
+        "id": 51,
+        "name": "zm_yunxia",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "male",
+        "label": "Yunxia"
+      },
+      {
+        "id": 52,
+        "name": "zm_yunyang",
+        "lang": "zh",
+        "language": "Chinese",
+        "gender": "male",
+        "label": "Yunyang"
+      },
+      {
+        "id": 53,
+        "name": "em_santa",
+        "lang": "es",
+        "language": "Spanish",
+        "gender": "male",
+        "label": "Santa"
+      }
+    ],
+    "default_voice": 3
+  },
+  "variants": [
+    {
+      "id": "v1.0",
+      "label": "Multilingual v1.0",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 2,
+      "disk_gb": 0.36,
+      "files": [
+        {
+          "role": "model",
+          "repo": "csukuangfj/kokoro-multi-lang-v1_0",
+          "include": [
+            "model.onnx",
+            "voices.bin",
+            "tokens.txt",
+            "lexicon-*.txt",
+            "espeak-ng-data/*",
+            "dict/*",
+            "*.fst"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "audio",
+        "src": "/catalog-media/kokoro-82m/demo-1-af_heart.wav",
+        "caption": "English (US) · af_heart",
+        "prompt": "Welcome to AI Store. Everything you hear was generated offline, right on this computer.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio",
+        "src": "/catalog-media/kokoro-82m/demo-2-bm_george.wav",
+        "caption": "English (UK) · bm_george",
+        "prompt": "Good evening. Tonight's story begins in a small village by the sea.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio",
+        "src": "/catalog-media/kokoro-82m/demo-3-hf_alpha.wav",
+        "caption": "Hindi · hf_alpha",
+        "prompt": "नमस्ते! यह आवाज़ पूरी तरह आपके कंप्यूटर पर, बिना इंटरनेट के बनी है।",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio",
+        "src": "/catalog-media/kokoro-82m/demo-4-ef_dora.wav",
+        "caption": "Spanish · ef_dora",
+        "prompt": "Hola, esta voz se generó sin conexión en tu propio ordenador.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

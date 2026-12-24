@@ -1,0 +1,57 @@
+{
+  "id": "devstral-small-2",
+  "name": "Devstral Small 2 24B",
+  "publisher": "Mistral AI",
+  "category": "code",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Agentic coding model for multi-file edits (384K context).",
+  "description": "Agentic coding model for multi-file edits (384K context).",
+  "tags": [
+    "code",
+    "agent"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes",
+    "note": "HF card lists 'other'; Mistral states Apache-2.0. Verify."
+  },
+  "homepage": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "high",
+      "vram_gb": 16.7,
+      "ram_gb": 18.7,
+      "disk_gb": 14.33,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+          "path": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

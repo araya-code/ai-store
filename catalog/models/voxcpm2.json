@@ -1,0 +1,50 @@
+{
+  "id": "voxcpm2",
+  "name": "VoxCPM2",
+  "publisher": "OpenBMB",
+  "category": "text-to-speech",
+  "app": "voice-clone",
+  "runtime": "python",
+  "available": false,
+  "summary": "48 kHz speech in 30 languages with zero-shot cloning; CPU-capable.",
+  "description": "48 kHz speech in 30 languages with zero-shot cloning; CPU-capable.",
+  "tags": [
+    "tts",
+    "voice-clone"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "conditional",
+    "note": "Model card forbids impersonation."
+  },
+  "homepage": "https://huggingface.co/openbmb/VoxCPM2",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 4,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "openbmb/VoxCPM2",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

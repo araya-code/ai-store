@@ -1,0 +1,86 @@
+{
+  "id": "ministral-3-8b",
+  "name": "Ministral 3 8B",
+  "publisher": "Mistral AI",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Mistral's compact multilingual assistant with image input.",
+  "description": "Mistral's compact multilingual assistant with image input.",
+  "tags": [
+    "chat",
+    "multilingual",
+    "vision"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 6,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "balanced",
+      "vram_gb": 7.7,
+      "ram_gb": 9.7,
+      "disk_gb": 6.06,
+      "files": [
+        {
+          "role": "model",
+          "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+          "path": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+          "path": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8",
+      "tier": "high",
+      "vram_gb": 11.8,
+      "ram_gb": 13.8,
+      "disk_gb": 9.89,
+      "files": [
+        {
+          "role": "model",
+          "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+          "path": "Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+          "path": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

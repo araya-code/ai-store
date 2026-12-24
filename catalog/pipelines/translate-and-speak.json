@@ -1,0 +1,22 @@
+{
+  "id": "translate-and-speak",
+  "name": "Translate text and hear it",
+  "category": "language",
+  "description": "Type or paste any text, choose a language: a local model translates it, then a natural voice reads the translation aloud in that language.",
+  "tier": "eco",
+  "inputs": [
+    {"id": "text", "type": "text", "label": "Text to translate", "default": "Welcome! Your room is ready and breakfast is served from eight o'clock."},
+    {"id": "language", "type": "text", "label": "Target language", "default": "Spanish"},
+    {"id": "voice", "type": "text", "label": "Voice (Kokoro name: ef_dora Spanish, ff_siwis French, hf_alpha Hindi, af_heart English)", "default": "ef_dora"}
+  ],
+  "steps": [
+    {"id": "translate", "uses": "llm", "label": "Translate",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "You are a translator. Reply with the translation only. Do not add notes or explanations.",
+              "prompt": "Translate to {{inputs.language}}:\n\n{{inputs.text}}"}},
+    {"id": "speak", "uses": "speak", "label": "Read the translation aloud",
+     "model": {"app": "speak", "prefer": ["kokoro-82m"]},
+     "with": {"text": "{{steps.translate.text}}", "voice": "{{inputs.voice}}"}}
+  ],
+  "output": "speak"
+}

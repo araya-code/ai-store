@@ -1,0 +1,93 @@
+{
+  "id": "sdxs-512",
+  "name": "SDXS 512 DreamShaper",
+  "publisher": "IDKiro",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Tiny one-step image maker that works even without a graphics card.",
+  "description": "The lightest image model here (under 1 GB). It draws a 512x512 picture in a single step, so it is very fast even on an ordinary processor. Great for quick ideas and drafts; pictures are simpler and have more mistakes than bigger models. Keep steps at 1.",
+  "tags": [
+    "text-to-image",
+    "fast",
+    "low-end"
+  ],
+  "license": {
+    "id": "openrail++",
+    "commercial": "conditional"
+  },
+  "homepage": "https://huggingface.co/IDKiro/sdxs-512-dreamshaper",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 3,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "args": [
+      "--cfg-scale",
+      "1.0"
+    ],
+    "defaults": {
+      "steps": 1,
+      "width": 512,
+      "height": 512
+    }
+  },
+  "variants": [
+    {
+      "id": "f16",
+      "label": "Standard",
+      "tier": "eco",
+      "vram_gb": 2,
+      "ram_gb": 8,
+      "files": [
+        {
+          "role": "model",
+          "repo": "akleine/sdxs-512",
+          "path": "sdxs.safetensors",
+          "arg": "--model"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "image",
+        "src": "/catalog-media/sdxs-512/demo-1.png",
+        "caption": "Game background",
+        "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/sdxs-512/demo-2.png",
+        "caption": "Product photo",
+        "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/sdxs-512/demo-3.png",
+        "caption": "Portrait",
+        "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/sdxs-512/demo-4.png",
+        "caption": "Mascot / logo",
+        "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

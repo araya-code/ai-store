@@ -1,0 +1,65 @@
+{
+  "id": "gemma-4-26b-a4b",
+  "name": "Gemma 4 26B-A4B",
+  "publisher": "Google",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Mixture-of-experts model: big-model quality at small-model speed. Best 24 GB all-rounder.",
+  "description": "Mixture-of-experts model: big-model quality at small-model speed. Best 24 GB all-rounder.",
+  "tags": [
+    "chat",
+    "writing",
+    "reasoning",
+    "vision"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4 (UD)",
+      "tier": "high",
+      "vram_gb": 20.7,
+      "ram_gb": 22.7,
+      "disk_gb": 18.14,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "path": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

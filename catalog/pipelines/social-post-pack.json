@@ -1,0 +1,25 @@
+{
+  "id": "social-post-pack",
+  "name": "Social post captions with image",
+  "category": "social",
+  "description": "Describe what you want to post: a local model writes ready-to-copy captions for Instagram, X and LinkedIn, and creates a matching square picture.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "idea", "type": "text", "label": "What is your post about?", "default": "A weekend sale: 20% off handmade ceramic mugs at a small local shop"},
+    {"id": "tone", "type": "text", "label": "Tone (e.g. friendly, funny, professional)", "default": "friendly and upbeat"}
+  ],
+  "steps": [
+    {"id": "captions", "uses": "llm", "label": "Write the captions",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write short social media captions for the post idea. Give one caption for Instagram (with 3 hashtags), one very short caption for X/Twitter (under 20 words), and one caption for LinkedIn (2 sentences). Label each network. Plain text only.",
+              "prompt": "Post idea: {{inputs.idea}}\nTone: {{inputs.tone}}", "max_tokens": "700"}},
+    {"id": "visual", "uses": "llm", "label": "Describe the picture",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image-generation prompt (max 50 words) for a bright, eye-catching social media photo that matches the post idea. Main subject in focus, simple clean background, good lighting. Output the prompt only.",
+              "prompt": "{{inputs.idea}}", "max_tokens": "200"}},
+    {"id": "image", "uses": "image", "label": "Create the picture",
+     "model": {"app": "image", "prefer": ["z-image-turbo", "flux.2-klein-4b"]},
+     "with": {"prompt": "{{steps.visual.text}}", "width": "832", "height": "832"}}
+  ],
+  "output": "image"
+}

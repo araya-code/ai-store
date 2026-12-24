@@ -1,0 +1,65 @@
+{
+  "id": "qwen3.8-27b",
+  "name": "Qwen3.8 27B",
+  "publisher": "Qwen (Alibaba)",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Strongest dense 27B model (Aug 2026): reasoning, coding and long documents (262K context).",
+  "description": "Strongest dense 27B model (Aug 2026): reasoning, coding and long documents (262K context).",
+  "tags": [
+    "chat",
+    "reasoning",
+    "coding",
+    "vision"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Qwen/Qwen3.8-27B",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 9,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4 (UD)",
+      "tier": "max",
+      "vram_gb": 20.0,
+      "ram_gb": 22.0,
+      "disk_gb": 17.49,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/Qwen3.8-27B-GGUF",
+          "path": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/Qwen3.8-27B-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

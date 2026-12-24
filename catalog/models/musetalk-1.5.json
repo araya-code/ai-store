@@ -1,0 +1,49 @@
+{
+  "id": "musetalk-1.5",
+  "name": "MuseTalk 1.5",
+  "publisher": "Tencent Music (TME Lyra)",
+  "category": "video",
+  "app": "lipsync",
+  "runtime": "python",
+  "available": false,
+  "summary": "Fast real-time lip-sync for talking-head videos.",
+  "description": "Fast real-time lip-sync for talking-head videos.",
+  "tags": [
+    "lip-sync",
+    "avatar"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/TMElyralab/MuseTalk",
+  "status": "P",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "balanced",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "TMElyralab/MuseTalk",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

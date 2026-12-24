@@ -1,0 +1,50 @@
+{
+  "id": "trellis.2-4b",
+  "name": "TRELLIS.2 4B",
+  "publisher": "Microsoft",
+  "category": "3d",
+  "app": "3d",
+  "runtime": "python",
+  "available": false,
+  "summary": "High-quality textured 3D (PBR GLB) from one image. 24 GB, Linux-verified.",
+  "description": "High-quality textured 3D (PBR GLB) from one image. 24 GB, Linux-verified.",
+  "tags": [
+    "3d",
+    "pbr",
+    "game-assets"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "max",
+      "vram_gb": 24,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "microsoft/TRELLIS.2-4B",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

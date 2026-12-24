@@ -1,0 +1,50 @@
+{
+  "id": "qwen3-tts-1.7b",
+  "name": "Qwen3-TTS 1.7B (voice cloning)",
+  "publisher": "Qwen (Alibaba)",
+  "category": "text-to-speech",
+  "app": "voice-clone",
+  "runtime": "python",
+  "available": false,
+  "summary": "Clone a voice from 3 seconds of audio in 10 languages. Requires a consent recording.",
+  "description": "Clone a voice from 3 seconds of audio in 10 languages. Requires a consent recording.",
+  "tags": [
+    "tts",
+    "voice-clone",
+    "dubbing"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "balanced",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

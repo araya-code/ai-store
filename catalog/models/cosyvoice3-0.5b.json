@@ -1,0 +1,50 @@
+{
+  "id": "cosyvoice3-0.5b",
+  "name": "Fun-CosyVoice3 0.5B",
+  "publisher": "FunAudioLLM (Alibaba)",
+  "category": "text-to-speech",
+  "app": "voice-clone",
+  "runtime": "python",
+  "available": false,
+  "summary": "Streaming multilingual TTS with cloning.",
+  "description": "Streaming multilingual TTS with cloning.",
+  "tags": [
+    "tts",
+    "voice-clone",
+    "streaming"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "balanced",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

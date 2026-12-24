@@ -1,0 +1,49 @@
+{
+  "id": "flux-3-image-klein",
+  "name": "FLUX 3 Image Klein",
+  "publisher": "Black Forest Labs",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": false,
+  "summary": "Top-tier 2026 image model (generate + edit).",
+  "description": "Top-tier 2026 image model (generate + edit).",
+  "tags": [
+    "text-to-image"
+  ],
+  "license": {
+    "id": "flux-3-klein",
+    "commercial": "conditional",
+    "note": "Gated. Commercial use of outputs only under US$5M revenue."
+  },
+  "homepage": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": true,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "high",
+      "vram_gb": 14,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

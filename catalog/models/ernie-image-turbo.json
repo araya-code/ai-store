@@ -1,0 +1,133 @@
+{
+  "id": "ernie-image-turbo",
+  "name": "ERNIE-Image Turbo",
+  "publisher": "Baidu",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Strong 8-step images with good text, posters and comic layouts. Apache-2.0.",
+  "description": "Baidu's 8B image model, distilled to work in 8 steps. It follows detailed descriptions well and is good at posters, infographics, comic panels and words inside pictures. Needs a mid-range graphics card to feel quick.",
+  "tags": [
+    "text-to-image",
+    "poster",
+    "text-rendering",
+    "comics"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/baidu/ERNIE-Image-Turbo",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "args": [
+      "--cfg-scale",
+      "1.0"
+    ],
+    "defaults": {
+      "steps": 8,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4 (8 GB cards)",
+      "tier": "balanced",
+      "vram_gb": 8,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "unsloth/ERNIE-Image-Turbo-GGUF",
+          "path": "ernie-image-turbo-Q4_K_M.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/ERNIE-Image",
+          "path": "vae/flux2-vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+          "path": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 (12 GB+ cards, best quality)",
+      "tier": "high",
+      "vram_gb": 12,
+      "ram_gb": 24,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "unsloth/ERNIE-Image-Turbo-GGUF",
+          "path": "ernie-image-turbo-Q8_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/ERNIE-Image",
+          "path": "vae/flux2-vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+          "path": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "image",
+        "src": "/catalog-media/ernie-image-turbo/demo-1.png",
+        "caption": "Game background",
+        "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/ernie-image-turbo/demo-2.png",
+        "caption": "Product photo",
+        "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/ernie-image-turbo/demo-3.png",
+        "caption": "Portrait",
+        "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/ernie-image-turbo/demo-4.png",
+        "caption": "Mascot / logo",
+        "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

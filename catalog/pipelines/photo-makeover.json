@@ -1,0 +1,18 @@
+{
+  "id": "photo-makeover",
+  "name": "Photo makeover",
+  "category": "image",
+  "description": "Upload a photo, describe the changes you want, and get an upscaled version of the edited image.",
+  "tier": "high",
+  "inputs": [
+    {"id": "photo", "type": "image", "label": "Choose a PNG or JPEG"},
+    {"id": "instruction", "type": "text", "label": "How should the photo change?", "default": "Give the photo warm golden-hour lighting and keep the subject and composition intact."}
+  ],
+  "steps": [
+    {"id": "edit", "uses": "edit-image", "label": "Apply your edit",
+     "with": {"image": "{{inputs.photo}}", "instruction": "{{inputs.instruction}}"}},
+    {"id": "upscale", "uses": "upscale", "label": "Upscale the edited photo",
+     "with": {"image": "{{steps.edit.image}}"}}
+  ],
+  "output": "upscale"
+}

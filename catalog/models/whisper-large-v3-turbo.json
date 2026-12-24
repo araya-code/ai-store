@@ -1,0 +1,62 @@
+{
+  "id": "whisper-large-v3-turbo",
+  "name": "Whisper large-v3 turbo",
+  "publisher": "OpenAI",
+  "category": "speech-to-text",
+  "app": "transcribe",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Transcribe and subtitle audio/video in ~99 languages, or translate speech to English. The default.",
+  "description": "Transcribe and subtitle audio/video in ~99 languages, or translate speech to English. The default.",
+  "tags": [
+    "transcribe",
+    "subtitles",
+    "99 languages",
+    "translate-to-english"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/openai/whisper-large-v3-turbo",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "audio"
+    ],
+    "out": [
+      "text",
+      "subtitles"
+    ]
+  },
+  "run": {
+    "engine": "whisper"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "CTranslate2",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 6,
+      "disk_gb": 1.62,
+      "files": [
+        {
+          "role": "model",
+          "repo": "deepdml/faster-whisper-large-v3-turbo-ct2",
+          "include": [
+            "*.bin",
+            "*.json",
+            "*.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

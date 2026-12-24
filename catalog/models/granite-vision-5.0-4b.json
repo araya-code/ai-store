@@ -1,0 +1,86 @@
+{
+  "id": "granite-vision-5.0-4b",
+  "name": "Granite Vision 5.0 4B",
+  "publisher": "IBM",
+  "category": "vision",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Understands charts, forms and screenshots; extracts data to JSON.",
+  "description": "Understands charts, forms and screenshots; extracts data to JSON.",
+  "tags": [
+    "vision",
+    "charts",
+    "forms"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 5,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "eco",
+      "vram_gb": 4.6,
+      "ram_gb": 6.6,
+      "disk_gb": 3.26,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+          "path": "granite-vision-5.0-4b-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+          "path": "mmproj-model-bf16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8",
+      "tier": "balanced",
+      "vram_gb": 6.3,
+      "ram_gb": 8.3,
+      "disk_gb": 4.78,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+          "path": "granite-vision-5.0-4b-Q8_0.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "ibm-granite/granite-vision-5.0-4b-GGUF",
+          "path": "mmproj-model-bf16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

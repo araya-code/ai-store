@@ -1,0 +1,19 @@
+{
+  "id": "picture-to-animation",
+  "name": "Picture, then animate it",
+  "category": "video",
+  "description": "Generate a still image of your scene first (fast, so you see the look), then bring it to life as a short video that starts from that picture.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "scene", "type": "text", "label": "Scene", "default": "a cozy pixel-art bakery at dawn, warm light, steam rising from fresh bread"}
+  ],
+  "steps": [
+    {"id": "still", "uses": "image", "label": "Make the picture",
+     "model": {"app": "image", "prefer": ["z-image-turbo", "flux.2-klein-4b"]},
+     "with": {"prompt": "{{inputs.scene}}", "width": "832", "height": "480"}},
+    {"id": "move", "uses": "video", "label": "Animate it",
+     "model": {"app": "video", "prefer": ["wan2.2-ti2v-5b"]},
+     "with": {"prompt": "{{inputs.scene}}, gentle natural motion, subtle camera push-in", "image": "{{steps.still.image}}", "seconds": "2"}}
+  ],
+  "output": "move"
+}

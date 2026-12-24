@@ -1,0 +1,73 @@
+{
+  "id": "birefnet",
+  "name": "BiRefNet",
+  "publisher": "ZhengPeng7",
+  "category": "image-tools",
+  "app": "image-tool",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Remove image backgrounds cleanly (commercially safe, unlike RMBG-2.0).",
+  "description": "BiRefNet cuts the subject out of a picture and saves it as a transparent PNG, fully offline. This is the lite model in ONNX format (MIT license). It runs on any CPU, typically in seconds.",
+  "tags": [
+    "background-removal",
+    "cpu"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/ZhengPeng7/BiRefNet",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 7,
+  "gated": false,
+  "io": {
+    "in": [
+      "image"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "tool": "remove-bg"
+  },
+  "variants": [
+    {
+      "id": "lite",
+      "label": "Lite",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 8,
+      "disk_gb": 0.22,
+      "files": [
+        {
+          "role": "model",
+          "repo": "onnx-community/BiRefNet_lite-ONNX",
+          "include": [
+            "onnx/model.onnx"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "compare",
+        "before": "/catalog-media/birefnet/demo-1-before.png",
+        "after": "/catalog-media/birefnet/demo-1.png",
+        "caption": "Background removed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "compare",
+        "before": "/catalog-media/birefnet/demo-2-before.png",
+        "after": "/catalog-media/birefnet/demo-2.png",
+        "caption": "Background removed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

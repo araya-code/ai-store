@@ -1,0 +1,50 @@
+{
+  "id": "latentsync-1.6",
+  "name": "LatentSync 1.6",
+  "publisher": "ByteDance",
+  "category": "video",
+  "app": "lipsync",
+  "runtime": "python",
+  "available": false,
+  "summary": "Re-sync lips in a video to new (e.g. translated) audio.",
+  "description": "Re-sync lips in a video to new (e.g. translated) audio.",
+  "tags": [
+    "lip-sync",
+    "dubbing"
+  ],
+  "license": {
+    "id": "openrail++",
+    "commercial": "conditional",
+    "note": "License disputed (Apache-2.0 vs OpenRAIL++)."
+  },
+  "homepage": "https://huggingface.co/ByteDance/LatentSync-1.6",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "max",
+      "vram_gb": 18,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ByteDance/LatentSync-1.6",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

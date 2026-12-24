@@ -1,0 +1,26 @@
+{
+  "id": "story-picture-book",
+  "name": "Illustrated story page",
+  "category": "story",
+  "description": "A story, an illustration that matches it, and a narration, all generated offline.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "idea", "type": "text", "label": "Story idea", "default": "A fox who runs a tiny tea shop in the forest"}
+  ],
+  "steps": [
+    {"id": "write", "uses": "llm", "label": "Write the story",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write a 150-word children's story. Plain text only.", "prompt": "{{inputs.idea}}"}},
+    {"id": "prompt", "uses": "llm", "label": "Describe the illustration",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image-generation prompt (max 60 words) for a storybook illustration of the key scene: subject, setting, lighting, soft watercolor style. Output the prompt only.",
+              "prompt": "{{steps.write.text}}"}},
+    {"id": "draw", "uses": "image", "label": "Illustrate",
+     "model": {"app": "image", "prefer": ["z-image-turbo", "flux.2-klein-4b"]},
+     "with": {"prompt": "{{steps.prompt.text}}"}},
+    {"id": "narrate", "uses": "speak", "label": "Narrate",
+     "model": {"app": "speak", "prefer": ["kokoro-82m"]},
+     "with": {"text": "{{steps.write.text}}", "voice": "af_heart"}}
+  ],
+  "output": "draw"
+}

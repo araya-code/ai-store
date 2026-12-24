@@ -1,0 +1,61 @@
+{
+  "id": "whisper-large-v3",
+  "name": "Whisper large-v3",
+  "publisher": "OpenAI",
+  "category": "speech-to-text",
+  "app": "transcribe",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Most accurate Whisper for difficult audio and rare languages; slower.",
+  "description": "Most accurate Whisper for difficult audio and rare languages; slower.",
+  "tags": [
+    "transcribe",
+    "subtitles",
+    "accurate"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/openai/whisper-large-v3",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "audio"
+    ],
+    "out": [
+      "text",
+      "subtitles"
+    ]
+  },
+  "run": {
+    "engine": "whisper"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "CTranslate2",
+      "tier": "balanced",
+      "vram_gb": 0,
+      "ram_gb": 8,
+      "disk_gb": 3.09,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Systran/faster-whisper-large-v3",
+          "include": [
+            "*.bin",
+            "*.json",
+            "*.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

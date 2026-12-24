@@ -1,0 +1,21 @@
+{
+  "id": "podcast-intro",
+  "name": "Podcast intro with voiceover",
+  "category": "audio",
+  "description": "Type what your podcast is about: a local model writes a short spoken intro and a natural voice reads it aloud, ready to put at the start of your show.",
+  "tier": "eco",
+  "inputs": [
+    {"id": "topic", "type": "text", "label": "What is your podcast about?", "default": "A weekly show about small robots fixing old bicycles"},
+    {"id": "voice", "type": "text", "label": "Voice (Kokoro name, e.g. am_michael, af_heart, bm_george)", "default": "am_michael"}
+  ],
+  "steps": [
+    {"id": "script", "uses": "llm", "label": "Write the intro script",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "gemma-4-e4b", "qwen3.5-4b"]},
+     "with": {"system": "Write a 60-word spoken intro for a podcast. Use a friendly tone. Say the show topic, what listeners will get from it, and invite them to listen. Plain text for reading aloud only: no headings, no stage directions, no emojis.",
+              "prompt": "Podcast topic: {{inputs.topic}}", "max_tokens": "300"}},
+    {"id": "speak", "uses": "speak", "label": "Read the intro aloud",
+     "model": {"app": "speak", "prefer": ["kokoro-82m"]},
+     "with": {"text": "{{steps.script.text}}", "voice": "{{inputs.voice}}"}}
+  ],
+  "output": "speak"
+}

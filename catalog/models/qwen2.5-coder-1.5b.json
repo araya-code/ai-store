@@ -1,0 +1,56 @@
+{
+  "id": "qwen2.5-coder-1.5b",
+  "name": "Qwen2.5 Coder 1.5B",
+  "publisher": "Qwen (Alibaba)",
+  "category": "code",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Tiny, fast code autocomplete (fill-in-the-middle) for editors like VS Code + Continue.",
+  "description": "Tiny, fast code autocomplete (fill-in-the-middle) for editors like VS Code + Continue.",
+  "tags": [
+    "code",
+    "autocomplete"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 3,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "eco",
+      "vram_gb": 2.4,
+      "ram_gb": 4.4,
+      "disk_gb": 1.12,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+          "path": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

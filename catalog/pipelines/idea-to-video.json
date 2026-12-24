@@ -1,0 +1,20 @@
+{
+  "id": "idea-to-video",
+  "name": "Idea to video clip",
+  "category": "video",
+  "description": "Type a rough idea; a local model turns it into a detailed scene description, then a video model animates it.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "idea", "type": "text", "label": "Your idea", "default": "a paper boat sailing down a rainy city street"}
+  ],
+  "steps": [
+    {"id": "scene", "uses": "llm", "label": "Describe the scene",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Rewrite the idea as one text-to-video prompt (max 70 words): subject, action, setting, camera movement, lighting, style. Output the prompt only.",
+              "prompt": "{{inputs.idea}}"}},
+    {"id": "clip", "uses": "video", "label": "Animate",
+     "model": {"app": "video", "prefer": ["wan2.2-ti2v-5b"]},
+     "with": {"prompt": "{{steps.scene.text}}", "seconds": "2"}}
+  ],
+  "output": "clip"
+}

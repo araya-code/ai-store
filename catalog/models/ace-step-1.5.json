@@ -1,0 +1,50 @@
+{
+  "id": "ace-step-1.5",
+  "name": "ACE-Step 1.5",
+  "publisher": "ACE Studio",
+  "category": "music",
+  "app": "music",
+  "runtime": "python",
+  "available": false,
+  "summary": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+  "description": "Generate full songs with vocals and lyrics in minutes; under 4 GB VRAM.",
+  "tags": [
+    "music",
+    "songs",
+    "lyrics"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+  "status": "P",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 4,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ACE-Music/Ace-Step1.5",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

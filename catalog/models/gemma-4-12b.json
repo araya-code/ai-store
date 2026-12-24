@@ -1,0 +1,88 @@
+{
+  "id": "gemma-4-12b",
+  "name": "Gemma 4 12B",
+  "publisher": "Google",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Writers' favourite: natural prose and 140+ languages, with image input.",
+  "description": "Writers' favourite: natural prose and 140+ languages, with image input.",
+  "tags": [
+    "chat",
+    "writing",
+    "story",
+    "multilingual",
+    "vision"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/google/gemma-4-12B-it",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "balanced",
+      "vram_gb": 9.1,
+      "ram_gb": 11.1,
+      "disk_gb": 7.3,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/gemma-4-12b-it-GGUF",
+          "path": "gemma-4-12b-it-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/gemma-4-12b-it-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 · best quality",
+      "tier": "high",
+      "vram_gb": 15.1,
+      "ram_gb": 17.1,
+      "disk_gb": 12.85,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/gemma-4-12b-it-GGUF",
+          "path": "gemma-4-12b-it-Q8_0.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/gemma-4-12b-it-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "smollm3-3b",
+  "name": "SmolLM3 3B",
+  "publisher": "Hugging Face",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Fully open (data + training code) small model; dual think / no-think modes.",
+  "description": "Fully open (data + training code) small model; dual think / no-think modes.",
+  "tags": [
+    "chat",
+    "open-data",
+    "cpu"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 3,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "eco",
+      "vram_gb": 3.3,
+      "ram_gb": 5.3,
+      "disk_gb": 1.92,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ggml-org/SmolLM3-3B-GGUF",
+          "path": "SmolLM3-Q4_K_M.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "subtitle-translate",
+  "name": "Subtitles in another language",
+  "category": "voice",
+  "description": "Drop in a video or audio file: it is transcribed offline, then the subtitles are translated with timestamps kept.",
+  "tier": "eco",
+  "inputs": [
+    {"id": "media", "type": "audio", "label": "Video or audio file"},
+    {"id": "language", "type": "text", "label": "Translate subtitles to", "default": "Hindi"}
+  ],
+  "steps": [
+    {"id": "transcribe", "uses": "transcribe", "label": "Transcribe speech",
+     "model": {"app": "transcribe", "prefer": ["whisper-large-v3-turbo", "whisper-small"]},
+     "with": {"input": "{{inputs.media}}"}},
+    {"id": "translate", "uses": "llm", "label": "Translate subtitles",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "You translate SRT subtitle files. Keep every number and timestamp line exactly as is. Translate only the text lines. Output the complete SRT and nothing else.",
+              "prompt": "Translate these subtitles to {{inputs.language}}:\n\n{{steps.transcribe.srt_text}}",
+              "max_tokens": "8000"}}
+  ],
+  "output": "translate"
+}

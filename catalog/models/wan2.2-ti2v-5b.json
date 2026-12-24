@@ -1,0 +1,124 @@
+{
+  "id": "wan2.2-ti2v-5b",
+  "name": "Wan 2.2 TI2V 5B",
+  "publisher": "Wan-AI (Alibaba)",
+  "category": "video",
+  "app": "video",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Text or image to short video clips. Runs on 8 GB+ graphics cards.",
+  "description": "Wan 2.2's small text-and-image-to-video model. Type what should happen, or start from a picture, and get a short clip (about 2-5 seconds). Runs through stable-diffusion.cpp, so it works on NVIDIA (CUDA) and AMD/Intel (Vulkan) cards. A 2-second clip takes a few minutes on a mid-range GPU.",
+  "tags": [
+    "video",
+    "animation",
+    "text-to-video",
+    "image-to-video"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 6,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "video"
+    ]
+  },
+  "run": {
+    "mode": "video",
+    "args": [
+      "-M",
+      "vid_gen",
+      "--cfg-scale",
+      "6.0",
+      "--sampling-method",
+      "euler",
+      "--flow-shift",
+      "3.0",
+      "--diffusion-fa",
+      "--vae-tiling"
+    ],
+    "defaults": {
+      "steps": 20,
+      "width": 832,
+      "height": 480,
+      "frames": 33,
+      "fps": 16
+    }
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4 (8 GB cards)",
+      "tier": "balanced",
+      "vram_gb": 8,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "path": "Wan2.2-TI2V-5B-Q4_K_S.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "path": "VAE/Wan2.2_VAE.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "t5",
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "path": "umt5-xxl-encoder-Q4_K_S.gguf",
+          "arg": "--t5xxl"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 (12 GB+ cards, best quality)",
+      "tier": "high",
+      "vram_gb": 12,
+      "ram_gb": 24,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "path": "Wan2.2-TI2V-5B-Q8_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "path": "VAE/Wan2.2_VAE.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "t5",
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "path": "umt5-xxl-encoder-Q5_K_M.gguf",
+          "arg": "--t5xxl"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "video",
+        "src": "/catalog-media/wan2.2-ti2v-5b/demo-1.webm",
+        "caption": "Text to video",
+        "prompt": "A red fox trots through fresh snow in a quiet pine forest at sunrise, soft golden light, slow camera pan",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "distil-whisper-large-v3",
+  "name": "Distil-Whisper large-v3",
+  "publisher": "Hugging Face",
+  "category": "speech-to-text",
+  "app": "transcribe",
+  "runtime": "speech",
+  "available": true,
+  "summary": "English-only Whisper that is ~6× faster with near-identical accuracy.",
+  "description": "English-only Whisper that is ~6× faster with near-identical accuracy.",
+  "tags": [
+    "transcribe",
+    "english",
+    "fast"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/distil-whisper/distil-large-v3",
+  "status": "P",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "audio"
+    ],
+    "out": [
+      "text",
+      "subtitles"
+    ]
+  },
+  "run": {
+    "engine": "whisper"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "CTranslate2",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 5,
+      "disk_gb": 1.51,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Systran/faster-distil-whisper-large-v3",
+          "include": [
+            "*.bin",
+            "*.json",
+            "*.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

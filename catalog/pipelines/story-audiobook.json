@@ -1,0 +1,21 @@
+{
+  "id": "story-audiobook",
+  "name": "Idea to audiobook",
+  "category": "story",
+  "description": "Give an idea; a local model writes a short story and a natural voice narrates it.",
+  "tier": "eco",
+  "inputs": [
+    {"id": "idea", "type": "text", "label": "Story idea", "default": "A shy robot who learns to paint at night"},
+    {"id": "voice", "type": "text", "label": "Narrator voice", "default": "bm_george"}
+  ],
+  "steps": [
+    {"id": "write", "uses": "llm", "label": "Write the story",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "gemma-4-e4b", "qwen3.5-4b"]},
+     "with": {"system": "You are a children's author. Write vivid, warm stories of about 300 words. Plain text only, no headings or markdown.",
+              "prompt": "{{inputs.idea}}"}},
+    {"id": "narrate", "uses": "speak", "label": "Narrate",
+     "model": {"app": "speak", "prefer": ["kokoro-82m"]},
+     "with": {"text": "{{steps.write.text}}", "voice": "{{inputs.voice}}"}}
+  ],
+  "output": "narrate"
+}

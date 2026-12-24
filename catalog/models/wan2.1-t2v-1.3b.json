@@ -1,0 +1,122 @@
+{
+  "id": "wan2.1-t2v-1.3b",
+  "name": "Wan 2.1 T2V 1.3B",
+  "publisher": "Wan-AI (Alibaba)",
+  "category": "video",
+  "app": "video",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Small text-to-video model for 6-8 GB graphics cards. Apache-2.0.",
+  "description": "A compact video model: describe a scene and get a short clip (about 2 seconds by default) at 480p. It is much smaller than the newer Wan 2.2 models, so it suits mid-range graphics cards. Text only: it cannot animate a picture. Expect a few minutes per clip and less detail than bigger models.",
+  "tags": [
+    "video",
+    "text-to-video",
+    "animation"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+  "status": "V",
+  "cpu_ok": false,
+  "quality": 5,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "video"
+    ]
+  },
+  "run": {
+    "mode": "video",
+    "args": [
+      "-M",
+      "vid_gen",
+      "--cfg-scale",
+      "6.0",
+      "--sampling-method",
+      "euler",
+      "--flow-shift",
+      "3.0",
+      "--diffusion-fa",
+      "--vae-tiling"
+    ],
+    "defaults": {
+      "steps": 20,
+      "width": 832,
+      "height": 480,
+      "frames": 33,
+      "fps": 16
+    }
+  },
+  "variants": [
+    {
+      "id": "q5",
+      "label": "Q5 (6 GB cards)",
+      "tier": "balanced",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+          "path": "Wan2.1-T2V-1.3B-Q5_K_M.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "path": "split_files/vae/wan_2.1_vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "t5",
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "path": "umt5-xxl-encoder-Q4_K_S.gguf",
+          "arg": "--t5xxl"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 (8 GB cards, best quality)",
+      "tier": "balanced",
+      "vram_gb": 8,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+          "path": "Wan2.1-T2V-1.3B-Q8_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "path": "split_files/vae/wan_2.1_vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "t5",
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "path": "umt5-xxl-encoder-Q5_K_M.gguf",
+          "arg": "--t5xxl"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "video",
+        "src": "/catalog-media/wan2.1-t2v-1.3b/demo-1.webm",
+        "caption": "Text to video",
+        "prompt": "A red fox trots through fresh snow in a quiet pine forest at sunrise, soft golden light, slow camera pan",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

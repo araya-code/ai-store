@@ -1,0 +1,20 @@
+{
+  "id": "lecture-to-quiz",
+  "name": "Lecture to quiz",
+  "category": "study",
+  "description": "Drop in a lecture, class or talk recording: it is transcribed offline, then turned into a multiple-choice quiz with an answer key so you can test yourself.",
+  "tier": "eco",
+  "inputs": [
+    {"id": "recording", "type": "audio", "label": "Lecture or talk recording (audio or video)"}
+  ],
+  "steps": [
+    {"id": "transcribe", "uses": "transcribe", "label": "Transcribe the lecture",
+     "model": {"app": "transcribe", "prefer": ["whisper-large-v3-turbo", "parakeet-tdt-0.6b-v3", "whisper-small"]},
+     "with": {"input": "{{inputs.recording}}"}},
+    {"id": "quiz", "uses": "llm", "label": "Write the quiz",
+     "model": {"app": "chat", "prefer": ["granite-4.2-8b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "You are a teacher. Read the lecture transcript and write 5 multiple-choice questions about its main ideas. Each question has options A, B, C and D. After the questions, add an Answer Key giving the correct letter and a one-line reason for each answer. Plain text only.",
+              "prompt": "Lecture transcript:\n\n{{steps.transcribe.text}}", "max_tokens": "2000"}}
+  ],
+  "output": "quiz"
+}

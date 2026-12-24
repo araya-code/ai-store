@@ -1,0 +1,58 @@
+{
+  "id": "gpt-oss-20b",
+  "name": "gpt-oss 20B",
+  "publisher": "OpenAI",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "OpenAI's open-weight reasoning model; good at tools, maths and agentic coding.",
+  "description": "OpenAI's open-weight reasoning model; good at tools, maths and agentic coding.",
+  "tags": [
+    "chat",
+    "reasoning",
+    "coding",
+    "tools"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/openai/gpt-oss-20b",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 16384
+  },
+  "variants": [
+    {
+      "id": "mxfp4",
+      "label": "MXFP4 (native)",
+      "tier": "high",
+      "vram_gb": 14.3,
+      "ram_gb": 16.3,
+      "disk_gb": 12.11,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ggml-org/gpt-oss-20b-GGUF",
+          "path": "gpt-oss-20b-MXFP4.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

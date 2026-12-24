@@ -1,0 +1,97 @@
+{
+  "id": "dreamshaper-8-lcm",
+  "name": "DreamShaper 8 LCM",
+  "publisher": "Lykon",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Fast, artistic images on 4 GB cards or the processor.",
+  "description": "A popular all-round Stable Diffusion 1.5 model tuned to need only a few steps. Good at illustrations, fantasy art and portraits at 512x512. Works on small graphics cards, and on the processor if you can wait. It cannot reliably write text inside pictures.",
+  "tags": [
+    "text-to-image",
+    "art",
+    "illustration",
+    "fast",
+    "low-end"
+  ],
+  "license": {
+    "id": "creativeml-openrail-m",
+    "commercial": "conditional"
+  },
+  "homepage": "https://huggingface.co/Lykon/dreamshaper-8-lcm",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 5,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "args": [
+      "--cfg-scale",
+      "2.0",
+      "--sampling-method",
+      "lcm"
+    ],
+    "defaults": {
+      "steps": 8,
+      "width": 512,
+      "height": 512
+    }
+  },
+  "variants": [
+    {
+      "id": "f16",
+      "label": "Standard",
+      "tier": "eco",
+      "vram_gb": 4,
+      "ram_gb": 8,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Lykon/dreamshaper-8-lcm",
+          "path": "DreamShaper8_LCM.safetensors",
+          "arg": "--model"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "image",
+        "src": "/catalog-media/dreamshaper-8-lcm/demo-1.png",
+        "caption": "Game background",
+        "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/dreamshaper-8-lcm/demo-2.png",
+        "caption": "Product photo",
+        "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/dreamshaper-8-lcm/demo-3.png",
+        "caption": "Portrait",
+        "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/dreamshaper-8-lcm/demo-4.png",
+        "caption": "Mascot / logo",
+        "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

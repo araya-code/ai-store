@@ -1,0 +1,139 @@
+{
+  "id": "z-image-turbo",
+  "name": "Z-Image Turbo",
+  "publisher": "Tongyi-MAI (Alibaba)",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Fast, photoreal text-to-image in 8 steps, with readable text in pictures. Apache-2.0.",
+  "description": "6B-parameter distilled image model. Generates a 1024×1024 image in about 3 s on a top GPU and runs on 4–6 GB cards with offloading. Good at photos, posters and text inside images.",
+  "tags": [
+    "text-to-image",
+    "photo",
+    "poster",
+    "fast"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 8,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "args": [
+      "--cfg-scale",
+      "1.0",
+      "--attn-type",
+      "auto"
+    ],
+    "defaults": {
+      "steps": 8,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "variants": [
+    {
+      "id": "q3",
+      "label": "Q3 · low memory",
+      "tier": "eco",
+      "vram_gb": 4,
+      "ram_gb": 16,
+      "disk_gb": 5.98,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/Z-Image-Turbo-GGUF",
+          "path": "z_image_turbo-Q3_K.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Z-Image-Turbo",
+          "path": "split_files/vae/ae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "label": "Q4 · balanced",
+      "tier": "balanced",
+      "vram_gb": 7,
+      "ram_gb": 16,
+      "disk_gb": 6.7,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/Z-Image-Turbo-GGUF",
+          "path": "z_image_turbo-Q4_K.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Z-Image-Turbo",
+          "path": "split_files/vae/ae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 · best quality",
+      "tier": "high",
+      "vram_gb": 10,
+      "ram_gb": 16,
+      "disk_gb": 9.42,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/Z-Image-Turbo-GGUF",
+          "path": "z_image_turbo-Q8_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Z-Image-Turbo",
+          "path": "split_files/vae/ae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [
+      "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image/q8_0.png",
+      "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image/q4_K.png"
+    ]
+  },
+  "gated": false
+}

@@ -1,0 +1,86 @@
+{
+  "id": "qwen3.5-4b",
+  "name": "Qwen3.5 4B",
+  "publisher": "Qwen (Alibaba)",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "Best all-rounder for 8 GB RAM PCs: chat, writing, image understanding, simple coding.",
+  "description": "Best all-rounder for 8 GB RAM PCs: chat, writing, image understanding, simple coding.",
+  "tags": [
+    "chat",
+    "vision",
+    "writing"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/Qwen/Qwen3.5-4B",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 5,
+  "io": {
+    "in": [
+      "text",
+      "image"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4 · fast",
+      "tier": "eco",
+      "vram_gb": 4.8,
+      "ram_gb": 6.8,
+      "disk_gb": 3.41,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/Qwen3.5-4B-GGUF",
+          "path": "Qwen3.5-4B-Q4_K_M.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/Qwen3.5-4B-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 · best quality",
+      "tier": "balanced",
+      "vram_gb": 6.7,
+      "ram_gb": 8.7,
+      "disk_gb": 5.15,
+      "files": [
+        {
+          "role": "model",
+          "repo": "unsloth/Qwen3.5-4B-GGUF",
+          "path": "Qwen3.5-4B-Q8_0.gguf",
+          "arg": "-m"
+        },
+        {
+          "role": "mmproj",
+          "repo": "unsloth/Qwen3.5-4B-GGUF",
+          "path": "mmproj-F16.gguf",
+          "arg": "--mmproj"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

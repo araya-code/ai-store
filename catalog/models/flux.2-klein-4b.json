@@ -1,0 +1,135 @@
+{
+  "id": "flux.2-klein-4b",
+  "name": "FLUX.2 [klein] 4B",
+  "publisher": "Black Forest Labs",
+  "category": "image",
+  "app": "image",
+  "runtime": "sdcpp",
+  "available": true,
+  "summary": "Black Forest Labs' small FLUX.2: sharp images and image editing on mid-range GPUs. Apache-2.0.",
+  "description": "The 4B klein model is the commercially usable member of FLUX.2 (the 9B and dev are non-commercial). Strong prompt following; a base for pixel-art and sprite-sheet LoRAs.",
+  "tags": [
+    "text-to-image",
+    "illustration",
+    "game-art"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "args": [
+      "--cfg-scale",
+      "1.0"
+    ],
+    "defaults": {
+      "steps": 4,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "balanced",
+      "vram_gb": 6,
+      "ram_gb": 16,
+      "disk_gb": 5.3,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/FLUX.2-klein-4B-GGUF",
+          "path": "flux-2-klein-4b-Q4_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Flux-2-Klein-4B",
+          "path": "split_files/vae/flux2-vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-GGUF",
+          "path": "Qwen3-4B-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "label": "Q8 · best quality",
+      "tier": "high",
+      "vram_gb": 9,
+      "ram_gb": 16,
+      "disk_gb": 7.1,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/FLUX.2-klein-4B-GGUF",
+          "path": "flux-2-klein-4b-Q8_0.gguf",
+          "arg": "--diffusion-model"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/Flux-2-Klein-4B",
+          "path": "split_files/vae/flux2-vae.safetensors",
+          "arg": "--vae"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-GGUF",
+          "path": "Qwen3-4B-Q4_K_M.gguf",
+          "arg": "--llm"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "image",
+        "src": "/catalog-media/flux.2-klein-4b/demo-1.png",
+        "caption": "Game background",
+        "prompt": "A cozy pixel-art bakery at dawn, warm light, steam from fresh bread, game background, detailed",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/flux.2-klein-4b/demo-2.png",
+        "caption": "Product photo",
+        "prompt": "Product photo of a handmade ceramic coffee mug on a wooden table, soft morning window light, shallow depth of field",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/flux.2-klein-4b/demo-3.png",
+        "caption": "Portrait",
+        "prompt": "Portrait of an elderly fisherman wearing a knitted cap, weathered face, dramatic side light, photorealistic",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "image",
+        "src": "/catalog-media/flux.2-klein-4b/demo-4.png",
+        "caption": "Mascot / logo",
+        "prompt": "Cute cartoon dragon mascot, flat vector illustration, bold outlines, plain white background",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

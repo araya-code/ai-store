@@ -1,0 +1,50 @@
+{
+  "id": "unirig",
+  "name": "UniRig",
+  "publisher": "VAST-AI",
+  "category": "3d",
+  "app": "rig",
+  "runtime": "python",
+  "available": false,
+  "summary": "Auto-rig any 3D character with a skeleton and skin weights (FBX out).",
+  "description": "Auto-rig any 3D character with a skeleton and skin weights (FBX out).",
+  "tags": [
+    "rigging",
+    "animation",
+    "game-assets"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/VAST-AI/UniRig",
+  "status": "P",
+  "cpu_ok": false,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [],
+    "out": []
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "balanced",
+      "vram_gb": 8,
+      "ram_gb": 16,
+      "files": [
+        {
+          "role": "model",
+          "repo": "VAST-AI/UniRig",
+          "include": [
+            "*"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": []
+  }
+}

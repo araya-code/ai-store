@@ -1,0 +1,73 @@
+{
+  "id": "depth-anything-v2-small",
+  "name": "Depth Anything V2 Small",
+  "publisher": "Depth Anything",
+  "category": "image-tools",
+  "app": "image-tool",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Depth maps from a single photo (for 3D, parallax, Unity, compositing).",
+  "description": "Depth Anything V2 Small estimates how near or far every pixel of a picture is, fully offline, and saves a 16-bit grayscale depth map (white is near) plus a colored preview. Depth is relative, not in metres. This is the small model in ONNX format (Apache 2.0; the larger V2 models are non-commercial and are not used). It runs on any CPU in seconds.",
+  "tags": [
+    "depth",
+    "cpu"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 6,
+  "gated": false,
+  "io": {
+    "in": [
+      "image"
+    ],
+    "out": [
+      "image"
+    ]
+  },
+  "run": {
+    "tool": "depth"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "Default",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 8,
+      "disk_gb": 0.1,
+      "files": [
+        {
+          "role": "model",
+          "repo": "onnx-community/depth-anything-v2-small",
+          "include": [
+            "onnx/model.onnx"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "compare",
+        "before": "/catalog-media/depth-anything-v2-small/demo-1-before.png",
+        "after": "/catalog-media/depth-anything-v2-small/demo-1.png",
+        "caption": "Depth map",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "compare",
+        "before": "/catalog-media/depth-anything-v2-small/demo-2-before.png",
+        "after": "/catalog-media/depth-anything-v2-small/demo-2.png",
+        "caption": "Depth map",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

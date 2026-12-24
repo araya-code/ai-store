@@ -1,0 +1,29 @@
+{
+  "id": "animated-story-scene",
+  "name": "Animated story scene with narration",
+  "category": "video",
+  "description": "A local model writes a short scene and a shot description; the shot is drawn, animated, and the scene is narrated. Combine them in any video editor.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "idea", "type": "text", "label": "Story idea", "default": "A tiny robot finds a flower growing on Mars"}
+  ],
+  "steps": [
+    {"id": "write", "uses": "llm", "label": "Write the scene",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write a 60-word narrated scene for a short animated film. Plain text only.", "prompt": "{{inputs.idea}}"}},
+    {"id": "shot", "uses": "llm", "label": "Describe the shot",
+     "model": {"app": "chat", "prefer": ["gemma-4-12b", "qwen3.5-9b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image prompt (max 50 words) for the key shot of this scene: subject, setting, lighting, 3D animated film style. Output the prompt only.",
+              "prompt": "{{steps.write.text}}"}},
+    {"id": "draw", "uses": "image", "label": "Draw the shot",
+     "model": {"app": "image", "prefer": ["z-image-turbo", "flux.2-klein-4b"]},
+     "with": {"prompt": "{{steps.shot.text}}", "width": "832", "height": "480"}},
+    {"id": "animate", "uses": "video", "label": "Animate",
+     "model": {"app": "video", "prefer": ["wan2.2-ti2v-5b"]},
+     "with": {"prompt": "{{steps.shot.text}}, gentle motion", "image": "{{steps.draw.image}}", "seconds": "2"}},
+    {"id": "narrate", "uses": "speak", "label": "Narrate",
+     "model": {"app": "speak", "prefer": ["kokoro-82m"]},
+     "with": {"text": "{{steps.write.text}}", "voice": "am_michael"}}
+  ],
+  "output": "animate"
+}

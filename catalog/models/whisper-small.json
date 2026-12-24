@@ -1,0 +1,76 @@
+{
+  "id": "whisper-small",
+  "name": "Whisper small",
+  "publisher": "OpenAI",
+  "category": "speech-to-text",
+  "app": "transcribe",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Quick, light transcription for older PCs (multilingual, lower accuracy).",
+  "description": "Quick, light transcription for older PCs (multilingual, lower accuracy).",
+  "tags": [
+    "transcribe",
+    "subtitles",
+    "fast"
+  ],
+  "license": {
+    "id": "mit",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/openai/whisper-small",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 4,
+  "io": {
+    "in": [
+      "audio"
+    ],
+    "out": [
+      "text",
+      "subtitles"
+    ]
+  },
+  "run": {
+    "engine": "whisper"
+  },
+  "variants": [
+    {
+      "id": "default",
+      "label": "CTranslate2",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 2,
+      "disk_gb": 0.48,
+      "files": [
+        {
+          "role": "model",
+          "repo": "Systran/faster-whisper-small",
+          "include": [
+            "*.bin",
+            "*.json",
+            "*.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": [],
+    "demos": [
+      {
+        "type": "audio",
+        "src": "/catalog-media/whisper-small/demo-input.wav",
+        "caption": "Input recording",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "text",
+        "caption": "Transcript",
+        "prompt": "Transcribe the recording above",
+        "output": "Meeting notes, we agreed to ship the new menu on Friday, and Priya will send the final designs.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

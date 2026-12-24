@@ -1,0 +1,29 @@
+{
+  "id": "game-asset-pack",
+  "name": "Game asset pack for Unity",
+  "category": "game",
+  "description": "Turn a game asset idea into a transparent sprite and a 16-bit depth map for parallax. Export both PNGs to your Unity project.",
+  "tier": "balanced",
+  "inputs": [
+    {"id": "asset", "type": "text", "label": "Describe your game asset", "default": "A moss-covered stone archway with glowing blue runes, painted fantasy game art"},
+    {"id": "target", "type": "text", "label": "Unity export target (name from Settings)", "default": ""}
+  ],
+  "steps": [
+    {"id": "prompt", "uses": "llm", "label": "Write the image prompt",
+     "model": {"app": "chat", "prefer": ["qwen3.5-9b", "gemma-4-12b", "qwen3.5-4b"]},
+     "with": {"system": "Write one image-generation prompt (max 50 words) for an isolated game sprite. Keep the entire asset centered against a plain contrasting background and use clear depth cues on the asset. Output only the prompt.",
+              "prompt": "{{inputs.asset}}", "max_tokens": "200"}},
+    {"id": "draw", "uses": "image", "label": "Generate the asset",
+     "model": {"app": "image", "prefer": ["flux.2-klein-4b", "z-image-turbo"]},
+     "with": {"prompt": "{{steps.prompt.text}}"}},
+    {"id": "sprite", "uses": "remove-bg", "label": "Make a transparent sprite",
+     "with": {"image": "{{steps.draw.image}}"}},
+    {"id": "depth", "uses": "depth", "label": "Create a depth map for parallax",
+     "with": {"image": "{{steps.draw.image}}"}},
+    {"id": "export_sprite", "uses": "export", "label": "Export sprite to Unity",
+     "with": {"file": "{{steps.sprite.image}}", "target": "{{inputs.target}}"}},
+    {"id": "export_depth", "uses": "export", "label": "Export depth map to Unity",
+     "with": {"file": "{{steps.depth.depth16}}", "target": "{{inputs.target}}"}}
+  ],
+  "output": "export_depth"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "pocket-tts",
+  "name": "Pocket TTS",
+  "publisher": "Kyutai",
+  "category": "text-to-speech",
+  "app": "voice-clone",
+  "runtime": "speech",
+  "available": true,
+  "summary": "Clones a voice from a 5-15 second clip and reads any English text in it. Runs on any CPU.",
+  "description": "Kyutai's 100M-parameter text-to-speech model with zero-shot voice cloning. Give it a short, clean recording of a voice and it speaks your text in that voice, offline on the CPU. No transcript of the recording is needed. This build speaks English. Only clone your own voice or a voice you have permission to use.",
+  "tags": [
+    "tts",
+    "voice",
+    "voice cloning",
+    "english",
+    "cpu"
+  ],
+  "license": {
+    "id": "cc-by-4.0",
+    "commercial": "conditional",
+    "note": "Credit Kyutai. Kyutai's terms prohibit cloning a voice without explicit, lawful consent and passing output off as a real recording: see huggingface.co/kyutai/pocket-tts."
+  },
+  "homepage": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 7,
+  "io": {
+    "in": [
+      "text",
+      "audio"
+    ],
+    "out": [
+      "audio"
+    ]
+  },
+  "run": {
+    "engine": "pocket"
+  },
+  "variants": [
+    {
+      "id": "int8",
+      "label": "English, int8",
+      "tier": "eco",
+      "vram_gb": 0,
+      "ram_gb": 2,
+      "disk_gb": 0.2,
+      "files": [
+        {
+          "role": "model",
+          "repo": "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+          "include": [
+            "*.onnx",
+            "vocab.json",
+            "token_scores.json",
+            "LICENSE"
+          ]
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "demos": [
+      {
+        "type": "audio-pair",
+        "src": "/catalog-media/pocket-tts/demo-1.wav",
+        "ref_src": "/catalog-media/pocket-tts/demo-1-reference.wav",
+        "caption": "Voice cloning",
+        "prompt": "Welcome to AI Store, where models run on your own computer.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      },
+      {
+        "type": "audio-pair",
+        "src": "/catalog-media/pocket-tts/demo-2.wav",
+        "ref_src": "/catalog-media/pocket-tts/demo-2-reference.wav",
+        "caption": "Voice cloning",
+        "prompt": "A quiet evening is perfect for sharing a good story.",
+        "made_on": "Made with AI Store on AMD Radeon RX 9060 XT"
+      }
+    ]
+  }
+}

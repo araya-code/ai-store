@@ -1,0 +1,58 @@
+{
+  "id": "granite-4.2-8b",
+  "name": "Granite 4.2 8B",
+  "publisher": "IBM",
+  "category": "chat",
+  "app": "chat",
+  "runtime": "llamacpp",
+  "available": true,
+  "summary": "512K context and tool calling: reads long reports and extracts data.",
+  "description": "512K context and tool calling: reads long reports and extracts data.",
+  "tags": [
+    "chat",
+    "tools",
+    "long-context",
+    "documents"
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercial": "yes"
+  },
+  "homepage": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF",
+  "status": "V",
+  "cpu_ok": true,
+  "quality": 6,
+  "io": {
+    "in": [
+      "text"
+    ],
+    "out": [
+      "text"
+    ]
+  },
+  "run": {
+    "ctx": 8192
+  },
+  "variants": [
+    {
+      "id": "q4",
+      "label": "Q4",
+      "tier": "balanced",
+      "vram_gb": 7.0,
+      "ram_gb": 9.0,
+      "disk_gb": 5.35,
+      "files": [
+        {
+          "role": "model",
+          "repo": "ibm-granite/granite-4.2-8b-GGUF",
+          "path": "granite-4.2-8b-Q4_K_M.gguf",
+          "arg": "-m"
+        }
+      ]
+    }
+  ],
+  "gated": false,
+  "media": {
+    "images": []
+  }
+}

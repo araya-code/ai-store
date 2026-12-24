@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AI Store",
+  "version": "0.1.0",
+  "identifier": "app.aistore.desktop",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "../../engine/pyproject.toml": "engine/pyproject.toml",
+      "../../engine/README.md": "engine/README.md",
+      "../../engine/uv.lock": "engine/uv.lock",
+      "../../engine/src": "engine/src",
+      "../../catalog/dist/catalog.json": "catalog/dist/catalog.json",
+      "../../catalog/media": "catalog/media",
+      "../dist": "app/dist"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"]
+  }
+}
